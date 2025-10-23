@@ -1,6 +1,7 @@
 'use client';
 
-import { COLORS } from '@/lib/constants';
+import { Loader2, CheckCircle2, Sparkles, Upload } from 'lucide-react';
+import { COLORS, GRADIENTS } from '@/lib/constants';
 
 interface ProcessingModalProps {
   isOpen: boolean;
@@ -32,86 +33,45 @@ export default function ProcessingModal({ isOpen, stage, progress, onClose }: Pr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-lg"
       style={{
-        backgroundColor: 'rgba(0, 0, 0, 0.6)',
-        backdropFilter: 'blur(8px)'
+        backgroundColor: 'rgba(0, 0, 0, 0.7)',
       }}
     >
-      <div
-        className="w-full max-w-md rounded-2xl p-8 shadow-2xl"
+      <div className="w-full max-w-md rounded-3xl p-8 shadow-2xl border backdrop-blur-sm animate-fade-in"
         style={{
-          backgroundColor: COLORS.white,
-          border: `2px solid ${COLORS.primary}`
+          backgroundColor: 'rgba(255, 255, 255, 0.98)',
+          borderColor: COLORS.border,
         }}
       >
         {/* Icon */}
         <div className="flex justify-center mb-6">
-          <div
-            className={`p-5 rounded-2xl relative ${!isComplete ? 'ai-glow' : ''}`}
-            style={{ backgroundColor: COLORS.gray50 }}
-          >
-            {!isComplete ? (
-              <svg
-                className="w-12 h-12 animate-spin"
-                style={{ color: COLORS.primary }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                />
-              </svg>
-            ) : (
-              <svg
-                className="w-12 h-12"
-                style={{ color: COLORS.accent }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            )}
+          <div className={`relative p-6 rounded-2xl ${!isComplete ? 'ai-glow' : ''}`}>
+            {/* Gradient background */}
+            <div className={`absolute inset-0 bg-gradient-to-br ${!isComplete ? GRADIENTS.iconLight : 'from-green-400 to-emerald-400'} rounded-2xl blur-xl opacity-50`}></div>
+
+            <div className={`relative w-16 h-16 bg-gradient-to-br ${!isComplete ? GRADIENTS.iconLight : 'from-green-500 to-emerald-500'} rounded-2xl flex items-center justify-center shadow-lg`}>
+              {stage === 'uploading' && <Upload className="w-8 h-8 text-white animate-bounce" strokeWidth={2} />}
+              {stage === 'processing' && <Loader2 className="w-8 h-8 text-white animate-spin" strokeWidth={2} />}
+              {isComplete && <CheckCircle2 className="w-8 h-8 text-white" strokeWidth={2} />}
+            </div>
           </div>
         </div>
 
         {/* Title */}
         <h2
-          className="text-2xl font-bold text-center mb-2 flex items-center justify-center gap-2"
+          className="text-2xl font-display font-bold text-center mb-2 flex items-center justify-center gap-2"
           style={{ color: COLORS.secondary }}
         >
           {currentStage.title}
           {stage === 'processing' && (
-            <svg
-              className="w-5 h-5 animate-pulse"
-              style={{ color: COLORS.primary }}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-              />
-            </svg>
+            <Sparkles className="w-5 h-5 animate-pulse text-purple-500" strokeWidth={2} />
           )}
         </h2>
 
         {/* Description */}
         <p
-          className="text-center mb-6"
+          className="text-center mb-6 font-inter"
           style={{ color: COLORS.textSecondary }}
         >
           {currentStage.description}
@@ -136,43 +96,29 @@ export default function ProcessingModal({ isOpen, stage, progress, onClose }: Pr
         {/* What AI will do - Show during processing stage */}
         {stage === 'processing' && (
           <div
-            className="mb-6 p-4 rounded-xl"
+            className={`mb-6 p-4 rounded-xl bg-gradient-to-br ${GRADIENTS.bgLight} border`}
             style={{
-              backgroundColor: COLORS.gray50,
-              border: `1px solid ${COLORS.border}`
+              borderColor: COLORS.border
             }}
           >
             <h3
-              className="text-sm font-bold mb-3 flex items-center gap-2"
+              className="text-sm font-display font-bold mb-3 flex items-center gap-2"
               style={{ color: COLORS.secondary }}
             >
-              <svg
-                className="w-4 h-4"
-                style={{ color: COLORS.primary }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                />
-              </svg>
+              <Sparkles className="w-4 h-4 text-purple-500" strokeWidth={2} />
               Getting your PDF ready:
             </h3>
-            <ul className="text-xs space-y-2" style={{ color: COLORS.textSecondary }}>
+            <ul className="text-xs space-y-2 font-inter" style={{ color: COLORS.textSecondary }}>
               <li className="flex items-start gap-2">
-                <span style={{ color: COLORS.accent }}>✓</span>
+                <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" strokeWidth={2} />
                 <span><strong>Reading Document</strong> - Loading all pages</span>
               </li>
               <li className="flex items-start gap-2">
-                <span style={{ color: COLORS.accent }}>✓</span>
+                <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" strokeWidth={2} />
                 <span><strong>Preparing Preview</strong> - Rendering PDF viewer</span>
               </li>
               <li className="flex items-start gap-2">
-                <span style={{ color: COLORS.accent }}>✓</span>
+                <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" strokeWidth={2} />
                 <span><strong>Initializing Chat</strong> - Setting up AI interface</span>
               </li>
             </ul>
@@ -190,16 +136,15 @@ export default function ProcessingModal({ isOpen, stage, progress, onClose }: Pr
               }}
             >
               <div
-                className="h-full rounded-full transition-all duration-300 ease-out"
+                className={`h-full rounded-full transition-all duration-300 ease-out bg-gradient-to-r ${GRADIENTS.primaryLight}`}
                 style={{
                   width: `${Math.max(0, Math.min(100, progress))}%`,
-                  backgroundColor: COLORS.primary,
-                  boxShadow: `0 0 10px ${COLORS.primary}40`,
+                  boxShadow: '0 0 10px rgba(147, 51, 234, 0.4)',
                 }}
               />
             </div>
             <p
-              className="text-sm text-center mt-2"
+              className="text-sm font-display font-medium text-center mt-2"
               style={{ color: COLORS.textSecondary }}
             >
               {Math.round(progress)}% complete
@@ -211,33 +156,15 @@ export default function ProcessingModal({ isOpen, stage, progress, onClose }: Pr
         {isComplete && (
           <div className="text-center">
             <p
-              className="text-lg font-semibold mb-4"
+              className="text-lg font-display font-semibold mb-4"
               style={{ color: COLORS.secondary }}
             >
               Ready to chat with your PDF!
             </p>
-            <div className="flex justify-center gap-1">
-              <div
-                className="w-2 h-2 rounded-full animate-bounce"
-                style={{
-                  backgroundColor: COLORS.primary,
-                  animationDelay: '0ms'
-                }}
-              />
-              <div
-                className="w-2 h-2 rounded-full animate-bounce"
-                style={{
-                  backgroundColor: COLORS.primary,
-                  animationDelay: '150ms'
-                }}
-              />
-              <div
-                className="w-2 h-2 rounded-full animate-bounce"
-                style={{
-                  backgroundColor: COLORS.primary,
-                  animationDelay: '300ms'
-                }}
-              />
+            <div className="flex justify-center gap-2">
+              <Sparkles className="w-5 h-5 text-purple-500 animate-pulse" strokeWidth={2} />
+              <Sparkles className="w-5 h-5 text-blue-500 animate-pulse" strokeWidth={2} style={{ animationDelay: '0.3s' }} />
+              <Sparkles className="w-5 h-5 text-cyan-500 animate-pulse" strokeWidth={2} style={{ animationDelay: '0.6s' }} />
             </div>
           </div>
         )}

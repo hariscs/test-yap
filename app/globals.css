@@ -4,7 +4,7 @@
 
 :root {
   /* Primary colors */
-  --color-primary: #3B82F6;
+  --color-primary: #545454;
   --color-secondary: #1E293B;
   --color-accent: #10B981;
 
@@ -24,7 +24,7 @@
   --color-success: #10B981;
   --color-error: #EF4444;
   --color-warning: #F59E0B;
-  --color-info: #3B82F6;
+  --color-info: #545454;
 
   /* Grays */
   --color-gray-50: #F8FAFC;
@@ -48,11 +48,17 @@
 body {
   color: var(--color-text-primary);
   background: var(--color-background);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-space-grotesk), monospace;
 }
 
 @layer utilities {
@@ -105,7 +111,7 @@ body {
   .input-field:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(84, 84, 84, 0.1);
   }
 
   .card {
@@ -124,14 +130,14 @@ body {
 /* Glowing pulse effect */
 @keyframes glow-pulse {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3),
-                0 0 40px rgba(59, 130, 246, 0.2),
-                0 0 60px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 20px rgba(84, 84, 84, 0.3),
+                0 0 40px rgba(84, 84, 84, 0.2),
+                0 0 60px rgba(84, 84, 84, 0.1);
   }
   50% {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5),
-                0 0 60px rgba(59, 130, 246, 0.3),
-                0 0 90px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 30px rgba(84, 84, 84, 0.5),
+                0 0 60px rgba(84, 84, 84, 0.3),
+                0 0 90px rgba(84, 84, 84, 0.2);
   }
 }
 
@@ -232,4 +238,31 @@ body {
 
 .animate-bounce {
   animation: bounce-dot 0.6s ease-in-out infinite;
+}
+
+/* Floating animation for background elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  66% {
+    transform: translateY(20px) translateX(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 10s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-float-slow {
+  animation: float 12s ease-in-out infinite;
+  animation-delay: 2s;
 }

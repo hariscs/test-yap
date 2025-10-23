@@ -1,0 +1,11 @@
+# robots.txt for YapPDF.ai
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /chat
+
+# Sitemap location
+Sitemap: https://yappdf.ai/sitemap.xml
+
+# Crawl-delay for politeness
+Crawl-delay: 1

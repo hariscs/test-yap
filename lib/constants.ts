@@ -3,12 +3,12 @@
 
 export const COLORS = {
   // Primary colors
-  primary: '#3B82F6',        // Bright Blue - intelligence, clarity, trust
+  primary: '#545454',        // Dark Gray - professional, modern, minimalist
   secondary: '#1E293B',      // Slate Blue-Grey - headings, darker backgrounds
   accent: '#10B981',         // Emerald Green - success/confirmation
 
   // Background colors
-  background: '#F8FAFC',     // Soft off-white
+  background: '#F8FAFC',     // Soft off-white - main background
   white: '#FFFFFF',
 
   // Text colors
@@ -23,7 +23,7 @@ export const COLORS = {
   success: '#10B981',
   error: '#EF4444',
   warning: '#F59E0B',
-  info: '#3B82F6',
+  info: '#545454',
 
   // Grays
   gray50: '#F8FAFC',
@@ -36,6 +36,45 @@ export const COLORS = {
   gray700: '#334155',
   gray800: '#1E293B',
   gray900: '#0F172A',
+} as const;
+
+// Centralized gradient definitions
+export const GRADIENTS = {
+  // Primary AI gradients
+  primary: 'from-purple-600 via-blue-600 to-cyan-600',
+  primaryLight: 'from-purple-500 to-blue-500',
+  primaryDark: 'from-purple-700 to-blue-700',
+
+  // Secondary gradients
+  secondary: 'from-indigo-600 via-purple-600 to-pink-600',
+
+  // Background gradients
+  bgLight: 'from-purple-50/50 to-blue-50/50',
+  bgDark: 'from-gray-900 via-gray-800 to-gray-900',
+
+  // CTA/Hero gradients
+  cta: 'from-purple-600 via-blue-600 to-cyan-600',
+
+  // Card hover gradients
+  cardHover: 'from-gray-50 to-gray-100/50',
+  cardHoverPurple: 'from-purple-50 to-blue-50',
+
+  // Icon gradients
+  iconDark: 'from-gray-800 to-gray-900',
+  iconLight: 'from-purple-400 to-blue-400',
+
+  // Text gradients
+  textPrimary: 'from-purple-600 to-blue-600',
+  textSecondary: 'from-gray-900 via-gray-800 to-gray-900',
+
+  // Badge gradients
+  badgeBg: 'from-purple-100 to-blue-100',
+  badgeText: 'from-purple-600 to-blue-600',
+
+  // Floating orbs (for backgrounds)
+  orbPurple: 'from-purple-400/20 to-pink-400/20',
+  orbBlue: 'from-blue-400/20 to-cyan-400/20',
+  orbIndigo: 'from-indigo-400/20 to-purple-400/20',
 } as const;
 
 export const TOOL_TYPES = {
@@ -116,7 +155,8 @@ export const SITE_CONFIG = {
   tagline: 'Because even PDFs love to chat.',
   description: 'Upload any PDF and talk to it instantly. Contracts, research papers, invoices, or resumes — just upload and ask questions. The AI understands your document and gives clear, human-like answers.',
   url: 'https://yappdf.ai',
-  ogImage: 'https://yappdf.ai/og-image.png',
+  ogImage: 'https://yappdf.ai/yap-logo.png',
+  logo: '/yap-logo.png',
 } as const;
 
 export const LEGAL_PAGES = {

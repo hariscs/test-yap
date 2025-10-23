@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { COLORS } from '@/lib/constants';
+import { AlertCircle, X } from 'lucide-react';
+import { COLORS, GRADIENTS } from '@/lib/constants';
 
 export default function AdBlockDetector() {
   const [isAdBlockEnabled, setIsAdBlockEnabled] = useState(false);
@@ -40,58 +41,38 @@ export default function AdBlockDetector() {
 
   return (
     <div
-      className="fixed bottom-4 right-4 max-w-sm rounded-lg shadow-2xl p-6 z-50 border"
+      className="fixed bottom-4 right-4 max-w-sm rounded-2xl shadow-2xl p-6 z-50 border backdrop-blur-sm animate-fade-in"
       style={{
-        backgroundColor: COLORS.white,
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
         borderColor: COLORS.border,
       }}
     >
       <div className="flex items-start gap-4">
-        <div
-          className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center"
-          style={{ backgroundColor: COLORS.primary }}
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            style={{ color: COLORS.white }}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
+        <div className={`flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${GRADIENTS.iconLight} flex items-center justify-center shadow-lg`}>
+          <AlertCircle className="w-6 h-6 text-white" strokeWidth={2} />
         </div>
 
         <div className="flex-1">
           <h3
-            className="text-lg font-semibold mb-2"
+            className="text-lg font-display font-bold mb-2"
             style={{ color: COLORS.textPrimary }}
           >
             Ad Blocker Detected
           </h3>
-          <p className="text-sm mb-4" style={{ color: COLORS.textSecondary }}>
-            We noticed you are using an ad blocker. While we respect your choice, ads
+          <p className="text-sm mb-4 font-inter leading-relaxed" style={{ color: COLORS.textSecondary }}>
+            We noticed you're using an ad blocker. While we respect your choice, ads
             help us keep our service free and accessible to everyone.
           </p>
           <div className="flex gap-2">
             <button
               onClick={() => setShowMessage(false)}
-              className="text-sm px-4 py-2 rounded-lg font-medium transition-colors"
-              style={{
-                backgroundColor: COLORS.primary,
-                color: COLORS.white,
-              }}
+              className={`text-sm px-5 py-2.5 rounded-xl font-display font-semibold text-white bg-gradient-to-r ${GRADIENTS.primaryLight} hover:${GRADIENTS.primaryDark} transition-all hover:scale-105 shadow-lg`}
             >
               Got it
             </button>
             <button
               onClick={() => setShowMessage(false)}
-              className="text-sm px-4 py-2 rounded-lg font-medium transition-colors"
+              className="text-sm px-5 py-2.5 rounded-xl font-display font-medium transition-all hover:bg-gray-200"
               style={{
                 backgroundColor: COLORS.gray100,
                 color: COLORS.textPrimary,
@@ -104,23 +85,11 @@ export default function AdBlockDetector() {
 
         <button
           onClick={() => setShowMessage(false)}
-          className="flex-shrink-0 p-1 rounded-lg hover:bg-gray-100 transition-colors"
+          className="flex-shrink-0 p-1.5 rounded-xl hover:bg-gray-100 transition-colors"
           style={{ color: COLORS.textSecondary }}
           aria-label="Close"
         >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          <X className="w-5 h-5" />
         </button>
       </div>
     </div>
