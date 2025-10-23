@@ -237,7 +237,7 @@ export default function Home() {
             >
               <label
                 htmlFor="question"
-                className="block text-base font-display font-bold mb-3 flex items-center gap-2"
+                className="flex items-center gap-2 text-base font-display font-bold mb-3"
                 style={{ color: COLORS.textPrimary }}
               >
                 <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
