@@ -1,333 +1,209 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { COLORS, SITE_CONFIG } from '@/lib/constants';
+import { Mail, Bug, Wrench, Handshake, Sparkles, MessageSquare } from "lucide-react";
+import Link from "next/link";
+import { SITE_CONFIG, LEGAL_PAGES } from "@/lib/constants";
+import { useEmailCopy } from "@/lib/utils/emailCopy";
+import Toast from "@/app/components/Toast";
 
-export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+export default function Contact() {
+    const { copyEmail, showToast, toastMessage } = useEmailCopy();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
+    return (
+        <>
+            <div className="min-h-screen py-16 md:py-24 relative overflow-hidden">
+                {/* Animated Gradient Background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-purple-50/30 to-blue-50/30"></div>
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus('idle');
+                {/* Floating Orbs */}
+                <div className="absolute top-20 right-10 w-72 h-72 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse"></div>
+                <div className="absolute bottom-20 left-10 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    {/* Header Section */}
+                    <div className="text-center mb-16">
+                        <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 bg-gradient-to-r from-purple-100 to-blue-100 border border-purple-200/50 shadow-lg">
+                            <Mail className="w-4 h-4 text-purple-600" />
+                            <span className="text-sm font-bold tracking-wider uppercase bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                                Get In Touch
+                            </span>
+                        </div>
 
-    // In production, replace this with actual form submission logic
-    console.log('Form submitted:', formData);
+                        <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-purple-900 to-blue-900 bg-clip-text text-transparent leading-tight">
+                            Contact {SITE_CONFIG.name}
+                        </h1>
 
-    setIsSubmitting(false);
-    setSubmitStatus('success');
+                        <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed text-gray-600">
+                            Have a question, suggestion, or want to report an issue? We'd love to hear from you.
+                        </p>
+                    </div>
 
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    });
+                    {/* Main Email Card */}
+                    <div className="mb-16">
+                        <div className="relative p-10 md:p-12 rounded-3xl bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-500 overflow-hidden shadow-2xl">
+                            {/* Pattern Overlay */}
+                            <div className="absolute inset-0 opacity-10">
+                                <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
+                            </div>
 
-    // Reset success message after 5 seconds
-    setTimeout(() => {
-      setSubmitStatus('idle');
-    }, 5000);
-  };
+                            <div className="relative z-10 text-center">
+                                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-md mb-6 shadow-lg">
+                                    <Mail className="w-10 h-10 text-white" strokeWidth={2.5} />
+                                </div>
 
-  return (
-    <main
-      className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8"
-      style={{ backgroundColor: COLORS.background }}
-    >
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1
-            className="text-4xl md:text-5xl font-bold mb-4"
-            style={{ color: COLORS.secondary }}
-          >
-            Contact Us
-          </h1>
-          <p
-            className="text-lg max-w-2xl mx-auto"
-            style={{ color: COLORS.textSecondary }}
-          >
-            Have questions or feedback? We would love to hear from you. Fill out the form below and we will get back to you as soon as possible.
-          </p>
-        </div>
+                                <h2 className="text-3xl font-bold mb-4 text-white">General Contact</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Contact Form */}
-          <div
-            className="md:col-span-2 rounded-xl shadow-lg p-8"
-            style={{ backgroundColor: COLORS.white }}
-          >
-            <h2
-              className="text-2xl font-semibold mb-6"
-              style={{ color: COLORS.secondary }}
-            >
-              Send us a Message
-            </h2>
+                                <button
+                                    onClick={() => {
+                                        console.log("Email button clicked, copying:", SITE_CONFIG.email);
+                                        copyEmail(SITE_CONFIG.email);
+                                    }}
+                                    className="group inline-flex items-center gap-3 text-2xl md:text-3xl font-bold text-white transition-all cursor-pointer px-6 py-3 rounded-2xl hover:bg-white/20 backdrop-blur-sm"
+                                >
+                                    <Mail className="w-7 h-7 group-hover:scale-110 transition-transform" />
+                                    {SITE_CONFIG.email}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
-            {submitStatus === 'success' && (
-              <div
-                className="mb-6 p-4 rounded-lg"
-                style={{
-                  backgroundColor: `${COLORS.accent}20`,
-                  border: `1px solid ${COLORS.accent}`,
-                }}
-              >
-                <p
-                  className="text-sm font-medium flex items-center gap-2"
-                  style={{ color: COLORS.accent }}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  Message sent successfully! We will get back to you soon.
-                </p>
-              </div>
-            )}
+                    {/* Contact Options Grid */}
+                    <div className="mb-16">
+                        <h2 className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-gray-900 via-purple-900 to-blue-900 bg-clip-text text-transparent">
+                            How Can We Help?
+                        </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium mb-2"
-                    style={{ color: COLORS.secondary }}
-                  >
-                    Name <span style={{ color: COLORS.error }}>*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="input-field"
-                    placeholder="John Doe"
-                    required
-                  />
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {/* Bug Report */}
+                            <div className="group relative p-8 rounded-3xl bg-white/80 backdrop-blur-sm border border-gray-200/50 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+                                <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-red-500/0 to-orange-500/0 group-hover:from-red-500/10 group-hover:to-orange-500/10 transition-all duration-500"></div>
+
+                                <div className="relative flex flex-col items-center text-center">
+                                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-500">
+                                        <Bug className="w-8 h-8 text-white" strokeWidth={2.5} />
+                                    </div>
+
+                                    <h3 className="text-xl font-bold mb-3 text-gray-900">Report a Bug</h3>
+                                    <p className="mb-6 text-gray-600 leading-relaxed">
+                                        Found an issue? Help us improve by reporting bugs and technical problems.
+                                    </p>
+
+                                    <button
+                                        onClick={() => copyEmail(SITE_CONFIG.email)}
+                                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-red-500 to-orange-500 text-white hover:from-red-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+                                    >
+                                        Report Now
+                                        <Mail className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Feature Request */}
+                            <div className="group relative p-8 rounded-3xl bg-white/80 backdrop-blur-sm border border-gray-200/50 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+                                <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-500/0 to-purple-500/0 group-hover:from-blue-500/10 group-hover:to-purple-500/10 transition-all duration-500"></div>
+
+                                <div className="relative flex flex-col items-center text-center">
+                                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-500">
+                                        <Wrench className="w-8 h-8 text-white" strokeWidth={2.5} />
+                                    </div>
+
+                                    <h3 className="text-xl font-bold mb-3 text-gray-900">Request Feature</h3>
+                                    <p className="mb-6 text-gray-600 leading-relaxed">
+                                        Have ideas for new features? Share your suggestions to help us grow.
+                                    </p>
+
+                                    <button
+                                        onClick={() => copyEmail(SITE_CONFIG.email)}
+                                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+                                    >
+                                        Share Idea
+                                        <Mail className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Partnership */}
+                            <div className="group relative p-8 rounded-3xl bg-white/80 backdrop-blur-sm border border-gray-200/50 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
+                                <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-green-500/0 to-emerald-500/0 group-hover:from-green-500/10 group-hover:to-emerald-500/10 transition-all duration-500"></div>
+
+                                <div className="relative flex flex-col items-center text-center">
+                                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-500">
+                                        <Handshake className="w-8 h-8 text-white" strokeWidth={2.5} />
+                                    </div>
+
+                                    <h3 className="text-xl font-bold mb-3 text-gray-900">Partner With Us</h3>
+                                    <p className="mb-6 text-gray-600 leading-relaxed">
+                                        Interested in collaboration? Let's discuss partnership opportunities.
+                                    </p>
+
+                                    <button
+                                        onClick={() => copyEmail(SITE_CONFIG.email)}
+                                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-green-500 to-emerald-500 text-white hover:from-green-600 hover:to-emerald-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+                                    >
+                                        Let's Talk
+                                        <Mail className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* General Inquiry Card */}
+                    <div className="mb-16">
+                        <div className="relative p-10 rounded-3xl bg-white/80 backdrop-blur-sm border border-gray-200/50 shadow-xl overflow-hidden">
+                            <div className="flex flex-col md:flex-row items-center gap-8">
+                                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shrink-0">
+                                    <MessageSquare className="w-8 h-8 text-white" strokeWidth={2.5} />
+                                </div>
+
+                                <div className="flex-1 text-center md:text-left">
+                                    <h3 className="text-2xl font-bold mb-2 text-gray-900">General Inquiry</h3>
+                                    <p className="text-gray-600 text-lg">
+                                        For any other questions or concerns, feel free to reach out. We typically respond within 24 hours.
+                                    </p>
+                                </div>
+
+                                <button
+                                    onClick={() => copyEmail(SITE_CONFIG.email)}
+                                    className="shrink-0 inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                                >
+                                    <Mail className="w-5 h-5" />
+                                    Contact Us
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Footer Links */}
+                    <div className="text-center p-8 rounded-2xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100">
+                        <p className="text-gray-700 mb-4 font-medium">
+                            Learn more about our policies and services
+                        </p>
+                        <div className="flex flex-wrap justify-center gap-6">
+                            <Link
+                                href={LEGAL_PAGES.privacy}
+                                className="text-purple-600 hover:text-purple-700 font-semibold transition-colors hover:underline"
+                            >
+                                Privacy Policy
+                            </Link>
+                            <Link
+                                href={LEGAL_PAGES.terms}
+                                className="text-purple-600 hover:text-purple-700 font-semibold transition-colors hover:underline"
+                            >
+                                Terms & Conditions
+                            </Link>
+                            <Link
+                                href={LEGAL_PAGES.disclaimer}
+                                className="text-purple-600 hover:text-purple-700 font-semibold transition-colors hover:underline"
+                            >
+                                Disclaimer
+                            </Link>
+                        </div>
+                    </div>
                 </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium mb-2"
-                    style={{ color: COLORS.secondary }}
-                  >
-                    Email <span style={{ color: COLORS.error }}>*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="input-field"
-                    placeholder="john@example.com"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium mb-2"
-                  style={{ color: COLORS.secondary }}
-                >
-                  Subject <span style={{ color: COLORS.error }}>*</span>
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="input-field"
-                  placeholder="How can we help you?"
-                  required
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                  style={{ color: COLORS.secondary }}
-                >
-                  Message <span style={{ color: COLORS.error }}>*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={6}
-                  className="input-field resize-none"
-                  placeholder="Tell us more about your inquiry..."
-                  required
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary w-full md:w-auto px-8"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                    Sending...
-                  </span>
-                ) : (
-                  'Send Message'
-                )}
-              </button>
-            </form>
-          </div>
-
-          {/* Contact Information */}
-          <div className="space-y-6">
-            {/* Get in Touch Card */}
-            <div
-              className="rounded-xl p-6"
-              style={{ backgroundColor: COLORS.white, boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)' }}
-            >
-              <h3
-                className="text-xl font-semibold mb-4"
-                style={{ color: COLORS.secondary }}
-              >
-                Get in Touch
-              </h3>
-              <div className="space-y-4" style={{ color: COLORS.textSecondary }}>
-                <div className="flex items-start gap-3">
-                  <svg
-                    className="w-5 h-5 mt-0.5 flex-shrink-0"
-                    style={{ color: COLORS.primary }}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                  <div>
-                    <p className="text-sm font-semibold" style={{ color: COLORS.textPrimary }}>
-                      Email
-                    </p>
-                    <p className="text-sm">hello@yappdf.ai</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <svg
-                    className="w-5 h-5 mt-0.5 flex-shrink-0"
-                    style={{ color: COLORS.primary }}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <div>
-                    <p className="text-sm font-semibold" style={{ color: COLORS.textPrimary }}>
-                      Response Time
-                    </p>
-                    <p className="text-sm">Within 24-48 hours</p>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Support Card */}
-            <div
-              className="rounded-xl p-6"
-              style={{ backgroundColor: COLORS.gray50 }}
-            >
-              <h3
-                className="text-xl font-semibold mb-4"
-                style={{ color: COLORS.secondary }}
-              >
-                Other Ways to Reach Us
-              </h3>
-              <div className="space-y-3 text-sm" style={{ color: COLORS.textSecondary }}>
-                <div>
-                  <p className="font-semibold" style={{ color: COLORS.textPrimary }}>
-                    General Inquiries
-                  </p>
-                  <p>hello@yappdf.ai</p>
-                </div>
-                <div>
-                  <p className="font-semibold" style={{ color: COLORS.textPrimary }}>
-                    Technical Support
-                  </p>
-                  <p>support@yappdf.ai</p>
-                </div>
-                <div>
-                  <p className="font-semibold" style={{ color: COLORS.textPrimary }}>
-                    Business Partnerships
-                  </p>
-                  <p>business@yappdf.ai</p>
-                </div>
-                <div>
-                  <p className="font-semibold" style={{ color: COLORS.textPrimary }}>
-                    Press & Media
-                  </p>
-                  <p>press@yappdf.ai</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+            <Toast message={toastMessage} isVisible={showToast} />
+        </>
+    );
 }

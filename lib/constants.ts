@@ -157,11 +157,30 @@ export const SITE_CONFIG = {
   url: 'https://yappdf.ai',
   ogImage: 'https://yappdf.ai/yap-logo.png',
   logo: '/yap-logo.png',
+  email: 'support@yappdf.ai', // Update this with your actual support email
+  features: {
+    aiPowered: {
+      icon: 'Sparkles',
+      title: 'AI-Powered Intelligence',
+      description: 'Advanced AI models understand context and provide accurate, human-like responses to your questions about any PDF document.',
+    },
+    instantChat: {
+      icon: 'Zap',
+      title: 'Instant Answers',
+      description: 'Get immediate responses to your questions. No waiting, no complex setup - just upload and start chatting with your documents.',
+    },
+    secure: {
+      icon: 'Lock',
+      title: 'Secure Processing',
+      description: 'Your documents are processed securely and temporarily. We prioritize your privacy and data security at every step.',
+    },
+  },
 } as const;
 
 export const LEGAL_PAGES = {
   privacy: '/privacy',
   terms: '/terms',
-  cookies: '/cookies',
+  disclaimer: '/disclaimer',
   contact: '/contact',
+  howItWorks: '/how-it-works',
 } as const;

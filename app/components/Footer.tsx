@@ -68,11 +68,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href="/about"
+                  href={LEGAL_PAGES.howItWorks}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  About Us
+                  How It Works
                 </Link>
               </li>
               <li>
@@ -113,11 +113,11 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={LEGAL_PAGES.cookies}
+                  href={LEGAL_PAGES.disclaimer}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Cookie Policy
+                  Disclaimer
                 </Link>
               </li>
             </ul>

@@ -61,11 +61,11 @@ export default function NavBar() {
               Home
             </Link>
             <Link
-              href="/about"
+              href="/how-it-works"
               className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
             >
-              About
+              How It Works
             </Link>
             <Link
               href="/contact"
@@ -118,12 +118,12 @@ export default function NavBar() {
               Home
             </Link>
             <Link
-              href="/about"
+              href="/how-it-works"
               className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
               onClick={() => setIsMenuOpen(false)}
             >
-              About
+              How It Works
             </Link>
             <Link
               href="/contact"
