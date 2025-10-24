@@ -20,7 +20,11 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       <NavBar />
       <main className="flex-1">{children}</main>
       <Footer />
-      <AdBlockDetector />
+      <AdBlockDetector
+        title="Ad Blocker Detected"
+        message="You can keep your ad blocker enabled for other sites, but please pause it just for YapPDF.ai. Click your ad blocker extension icon and select 'Pause on this site' or 'Disable on this site only.' This helps us keep our service free and accessible to everyone."
+        blockScreen={true}
+      />
     </>
   );
 }

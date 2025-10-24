@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.ogImage,
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: SITE_CONFIG.name + ' - Chat with your PDFs using AI',
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_CONFIG.name + ' - AI-Powered PDF Chat',
     description: SITE_CONFIG.description,
-    images: [SITE_CONFIG.ogImage],
+    images: ['/og-image.png'],
     creator: '@yappdf',
   },
   verification: {
@@ -96,8 +96,38 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+    url: SITE_CONFIG.url,
+    applicationCategory: 'BusinessApplication',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    image: `${SITE_CONFIG.url}/yap-logo.png`,
+    logo: `${SITE_CONFIG.url}/yap-logo.png`,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_CONFIG.url}/yap-logo.png`,
+      },
+    },
+  };
+
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="antialiased flex flex-col min-h-screen font-inter">
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>

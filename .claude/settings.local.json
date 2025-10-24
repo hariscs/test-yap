@@ -4,7 +4,10 @@
       "Bash(test:*)",
       "Bash(cat:*)",
       "Bash(npx create-next-app@latest:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(sips:*)",
+      "Bash(ls:*)",
+      "Read(//private/var/folders/f8/nsywwgc15vb6d01kwv_sfr9w0000gn/T/**)"
     ],
     "deny": [],
     "ask": []
