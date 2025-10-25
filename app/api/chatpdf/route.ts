@@ -7,10 +7,11 @@
  *
  * Flow:
  * 1. Receive user question and session ID
- * 2. Check cache for matching Q&A pair
- * 3. If match found → return cached answer instantly
- * 4. If no match → call Claude Haiku for new response
- * 5. Return response with metadata
+ * 2. Validate that question is related to the PDF (queryValidator)
+ * 3. Check cache for matching Q&A pair
+ * 4. If match found → return cached answer instantly
+ * 5. If no match → call Claude Haiku for new response
+ * 6. Return response with metadata
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -18,6 +19,7 @@ import { cacheManager } from '@/lib/cacheManager';
 import { getChatResponseWithHaiku } from '@/lib/claudeService';
 import { ChatRequest, ChatResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
+import { validateQuery } from '@/lib/utils/queryValidator';
 
 export async function POST(request: NextRequest) {
   try {
@@ -37,7 +39,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Step 1: Try to find matching Q&A in cache
+    // Step 1: Validate query is PDF-related (BEFORE cache lookup or Claude call)
+    const validation = validateQuery(message);
+
+    if (!validation.isValid) {
+      // Return canned response immediately - no cache lookup, no Claude call
+      return NextResponse.json({
+        success: true,
+        response: validation.response || 'Please ask a question about your uploaded PDF.',
+        isFromCache: false,
+        validationRejected: true,
+      } as ChatResponse & { validationRejected?: boolean });
+    }
+
+    // Step 2: Try to find matching Q&A in cache
     const matchedQnA = cacheManager.findMatchingQnA(pdfSessionId, message, 0.75);
 
     if (matchedQnA) {
@@ -51,7 +66,7 @@ export async function POST(request: NextRequest) {
       } as ChatResponse);
     }
 
-    // Step 2: No cache match - call Claude Haiku for new response
+    // Step 3: No cache match - call Claude Haiku for new response
     // Get cached PDF data for context
     const cacheData = cacheManager.get(pdfSessionId);
 
