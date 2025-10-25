@@ -7,10 +7,12 @@ import { Message } from '../components/ChatBox';
 import { QnAPair } from '@/lib/types/cache';
 import { extractPDFText, validatePDFFile } from '@/lib/pdfExtractor';
 import { useAuth } from '@/lib/contexts/AuthContext';
+import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
 
 export default function ChatPage() {
   const router = useRouter();
   const { user, loading } = useAuth();
+  const [toolConfig, setToolConfig] = useState<ToolConfig | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -70,8 +72,16 @@ export default function ChatPage() {
     return selectedIndices.map(idx => allQuestions[idx]);
   };
 
+  // Load tool config on mount
+  useEffect(() => {
+    const config = getToolConfigClient();
+    setToolConfig(config);
+  }, []);
+
   // Load file and start analysis on mount
   useEffect(() => {
+    if (!toolConfig) return;
+
     const storedFileName = sessionStorage.getItem('pdfFileName');
     const storedFileSize = sessionStorage.getItem('pdfFileSize');
     const storedFileData = sessionStorage.getItem('pdfFileData');
@@ -105,7 +115,7 @@ export default function ChatPage() {
       // No file found, redirect to home
       router.push('/');
     }
-  }, []);
+  }, [toolConfig]);
 
   /**
    * Analyze PDF with Claude Sonnet 4.5 and cache results
@@ -136,6 +146,7 @@ export default function ChatPage() {
           pdfText,
           userId: user?.uid,
           userEmail: user?.email,
+          toolConfigId: toolConfig?.id || 'general',
         }),
       });
 
@@ -170,7 +181,7 @@ export default function ChatPage() {
         // Show summary as first message
         const summaryMessage: Message = {
           role: 'assistant',
-          content: `📄 **Document Summary**\n\n${result.data.summary}`,
+          content: `**Document Summary**\n\n${result.data.summary}`,
         };
         setMessages([summaryMessage]);
 
@@ -351,17 +362,17 @@ export default function ChatPage() {
           {/* Marketing copy */}
           <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-purple-100 animate-fade-in" style={{ animationDelay: '1s' }}>
             <p className="text-sm text-gray-600 mb-3">
-              💡 <strong>Did you know?</strong> YapPDF.ai understands context, relationships, and even complex technical terms in your documents.
+              <strong>Did you know?</strong> YapPDF.ai understands context, relationships, and even complex technical terms in your documents.
             </p>
             <p className="text-xs text-gray-500">
-              This usually takes 30-60 seconds • Powered by advanced AI
+              This usually takes 30-60 seconds - Powered by advanced AI
             </p>
           </div>
 
           {/* Fun fact carousel could go here */}
           <div className="mt-6 animate-fade-in" style={{ animationDelay: '1.5s' }}>
             <p className="text-sm text-gray-500 italic">
-              "The smarter way to read PDFs" 🚀
+              "The smarter way to read PDFs"
             </p>
           </div>
         </div>
@@ -379,6 +390,7 @@ export default function ChatPage() {
       suggestedQuestions={suggestedQuestions}
       onSuggestedQuestionClick={handleSuggestedQuestion}
       pdfSessionId={pdfSessionId}
+      agentName={toolConfig?.agentName || 'Yap AI'}
     />
   );
 }

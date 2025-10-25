@@ -1,17 +1,26 @@
 /**
  * Usage Tracking Service
  *
- * This service implements the abuse prevention strategy:
+ * This service implements the abuse prevention strategy with PER-TOOL tracking:
  * 1. Server-side enforcement with Firestore
- * 2. Daily reset at midnight (1 free analysis per day)
+ * 2. Daily reset at midnight (1 free analysis per tool per day)
  * 3. Timeout protection (5 seconds)
  * 4. User-specific tracking (authenticated users only)
+ * 5. Separate limits per tool (user can use 11 tools = 11 PDFs/day total)
  *
- * Limits per authenticated user:
- * - 1 PDF analysis per day
+ * Limits per authenticated user PER TOOL:
+ * - 1 PDF analysis per tool per day (e.g., 1 for general, 1 for legal, 1 for medical)
  * - Resets at midnight UTC
  * - Max file size: 2MB
  * - Max pages: 3 pages
+ *
+ * Firestore structure:
+ * users/{userId}/
+ *   ├── profile: { email, displayName, photoURL }
+ *   ├── usage/
+ *       ├── general: { dailyCount: 0, lastReset: "2025-10-25", analyses: [...] }
+ *       ├── legal: { dailyCount: 0, lastReset: "2025-10-25", analyses: [...] }
+ *       └── medical: { dailyCount: 0, lastReset: "2025-10-25", analyses: [...] }
  */
 
 import {
@@ -24,27 +33,45 @@ import {
 import { db } from './firebase';
 
 /**
- * User usage data structure in Firestore
+ * User profile data structure in Firestore
  */
-export interface UserUsageData {
+export interface UserProfile {
   userId: string;
   email: string;
-  dailyAnalysisCount: number;
-  lastAnalysisDate: string; // YYYY-MM-DD format
-  totalAnalyses: number;
+  displayName?: string;
+  photoURL?: string;
   createdAt: any; // Firestore timestamp
   updatedAt: any; // Firestore timestamp
 }
 
 /**
- * Check if user has exceeded daily limit
+ * Per-tool usage data structure
+ */
+export interface ToolUsageData {
+  dailyCount: number;
+  lastReset: string; // YYYY-MM-DD format
+  totalAnalyses: number;
+  analyses: {
+    timestamp: any; // Firestore timestamp
+    fileName: string;
+    fileSize: number;
+  }[];
+}
+
+/**
+ * Check if user has exceeded daily limit FOR A SPECIFIC TOOL
  * Returns true if user can proceed, false if limit exceeded
  *
  * TIMEOUT PROTECTION: Uses Promise.race with 5-second timeout
+ *
+ * @param userId - Firebase user ID
+ * @param email - User email
+ * @param toolId - Tool identifier (e.g., 'general', 'legal', 'medical')
  */
 export async function checkUserUsageLimit(
   userId: string,
-  email: string
+  email: string,
+  toolId: string = 'general'
 ): Promise<{
   canProceed: boolean;
   remainingAnalyses: number;
@@ -53,7 +80,7 @@ export async function checkUserUsageLimit(
 }> {
   // DEVELOPMENT MODE: If Firebase is not configured, allow all requests
   if (!db) {
-    console.warn('⚠️  Firebase not configured - usage tracking disabled');
+    console.warn('WARNING: Firebase not configured - usage tracking disabled');
     return {
       canProceed: true,
       remainingAnalyses: 999,
@@ -67,39 +94,36 @@ export async function checkUserUsageLimit(
     );
 
     const checkPromise = async () => {
-      const userDocRef = doc(db, 'users', userId);
-      const userDoc = await getDoc(userDocRef);
+      // Reference to user's profile doc
+      const profileRef = doc(db, 'users', userId);
+
+      // Reference to tool-specific usage doc
+      const usageRef = doc(db, 'users', userId, 'usage', toolId);
 
       const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-      const dailyLimit = 1; // 1 free analysis per day
+      const dailyLimit = 1; // 1 free analysis per tool per day
 
-      if (!userDoc.exists()) {
-        // New user - create document
-        await setDoc(userDocRef, {
+      // Check if profile exists, create if not
+      const profileDoc = await getDoc(profileRef);
+      if (!profileDoc.exists()) {
+        await setDoc(profileRef, {
           userId,
           email,
-          dailyAnalysisCount: 0,
-          lastAnalysisDate: today,
-          totalAnalyses: 0,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
-
-        return {
-          canProceed: true,
-          remainingAnalyses: dailyLimit,
-        };
       }
 
-      const userData = userDoc.data() as UserUsageData;
+      // Check tool-specific usage
+      const usageDoc = await getDoc(usageRef);
 
-      // Check if we need to reset (new day)
-      if (userData.lastAnalysisDate !== today) {
-        // Reset daily count for new day
-        await updateDoc(userDocRef, {
-          dailyAnalysisCount: 0,
-          lastAnalysisDate: today,
-          updatedAt: serverTimestamp(),
+      if (!usageDoc.exists()) {
+        // New tool for this user - create usage doc
+        await setDoc(usageRef, {
+          dailyCount: 0,
+          lastReset: today,
+          totalAnalyses: 0,
+          analyses: [],
         });
 
         return {
@@ -108,8 +132,24 @@ export async function checkUserUsageLimit(
         };
       }
 
-      // Check if user has exceeded limit
-      if (userData.dailyAnalysisCount >= dailyLimit) {
+      const toolUsage = usageDoc.data() as ToolUsageData;
+
+      // Check if we need to reset (new day)
+      if (toolUsage.lastReset !== today) {
+        // Reset daily count for new day
+        await updateDoc(usageRef, {
+          dailyCount: 0,
+          lastReset: today,
+        });
+
+        return {
+          canProceed: true,
+          remainingAnalyses: dailyLimit,
+        };
+      }
+
+      // Check if user has exceeded limit for THIS TOOL
+      if (toolUsage.dailyCount >= dailyLimit) {
         // Calculate reset time (midnight UTC)
         const tomorrow = new Date();
         tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
@@ -122,10 +162,10 @@ export async function checkUserUsageLimit(
         };
       }
 
-      // User can proceed
+      // User can proceed with this tool
       return {
         canProceed: true,
-        remainingAnalyses: dailyLimit - userData.dailyAnalysisCount,
+        remainingAnalyses: dailyLimit - toolUsage.dailyCount,
       };
     };
 
@@ -141,7 +181,7 @@ export async function checkUserUsageLimit(
       errorMessage.includes('Missing or insufficient permissions') ||
       errorMessage.includes('PERMISSION_DENIED')
     ) {
-      console.warn('⚠️  Firestore database not created yet - allowing access for development');
+      console.warn('WARNING: Firestore database not created yet - allowing access for development');
       return {
         canProceed: true,
         remainingAnalyses: 999,
@@ -159,18 +199,27 @@ export async function checkUserUsageLimit(
 }
 
 /**
- * Increment user's analysis count after successful analysis
+ * Increment user's analysis count after successful analysis FOR A SPECIFIC TOOL
  * Called after Claude API call succeeds
  *
  * TIMEOUT PROTECTION: Uses Promise.race with 5-second timeout
+ *
+ * @param userId - Firebase user ID
+ * @param email - User email
+ * @param toolId - Tool identifier (e.g., 'general', 'legal', 'medical')
+ * @param fileName - PDF file name
+ * @param fileSize - PDF file size in bytes
  */
 export async function incrementUserUsage(
   userId: string,
-  email: string
+  email: string,
+  toolId: string = 'general',
+  fileName: string = '',
+  fileSize: number = 0
 ): Promise<{ success: boolean; error?: string }> {
   // DEVELOPMENT MODE: If Firebase is not configured, skip tracking
   if (!db) {
-    console.warn('⚠️  Firebase not configured - usage tracking skipped');
+    console.warn('WARNING: Firebase not configured - usage tracking skipped');
     return { success: true };
   }
 
@@ -181,38 +230,74 @@ export async function incrementUserUsage(
     );
 
     const incrementPromise = async () => {
-      const userDocRef = doc(db, 'users', userId);
-      const userDoc = await getDoc(userDocRef);
+      // Reference to user's profile doc
+      const profileRef = doc(db, 'users', userId);
+
+      // Reference to tool-specific usage doc
+      const usageRef = doc(db, 'users', userId, 'usage', toolId);
 
       const today = new Date().toISOString().split('T')[0];
 
-      if (!userDoc.exists()) {
-        // Create new user document
-        await setDoc(userDocRef, {
+      // Ensure profile exists
+      const profileDoc = await getDoc(profileRef);
+      if (!profileDoc.exists()) {
+        await setDoc(profileRef, {
           userId,
           email,
-          dailyAnalysisCount: 1,
-          lastAnalysisDate: today,
-          totalAnalyses: 1,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
+      }
+
+      // Update tool-specific usage
+      const usageDoc = await getDoc(usageRef);
+
+      if (!usageDoc.exists()) {
+        // Create new tool usage doc
+        await setDoc(usageRef, {
+          dailyCount: 1,
+          lastReset: today,
+          totalAnalyses: 1,
+          analyses: [
+            {
+              timestamp: serverTimestamp(),
+              fileName,
+              fileSize,
+            },
+          ],
+        });
       } else {
-        const userData = userDoc.data() as UserUsageData;
+        const toolUsage = usageDoc.data() as ToolUsageData;
 
         // Check if we need to reset for new day
-        if (userData.lastAnalysisDate !== today) {
-          await updateDoc(userDocRef, {
-            dailyAnalysisCount: 1,
-            lastAnalysisDate: today,
-            totalAnalyses: (userData.totalAnalyses || 0) + 1,
-            updatedAt: serverTimestamp(),
+        if (toolUsage.lastReset !== today) {
+          await updateDoc(usageRef, {
+            dailyCount: 1,
+            lastReset: today,
+            totalAnalyses: (toolUsage.totalAnalyses || 0) + 1,
+            analyses: [
+              {
+                timestamp: serverTimestamp(),
+                fileName,
+                fileSize,
+              },
+            ],
           });
         } else {
-          await updateDoc(userDocRef, {
-            dailyAnalysisCount: userData.dailyAnalysisCount + 1,
-            totalAnalyses: (userData.totalAnalyses || 0) + 1,
-            updatedAt: serverTimestamp(),
+          // Append to existing analyses (keep last 10)
+          const updatedAnalyses = [
+            ...toolUsage.analyses.slice(-9), // Keep last 9
+            {
+              timestamp: serverTimestamp(),
+              fileName,
+              fileSize,
+            },
+          ];
+
+          await updateDoc(usageRef, {
+            dailyCount: toolUsage.dailyCount + 1,
+            totalAnalyses: (toolUsage.totalAnalyses || 0) + 1,
+            analyses: updatedAnalyses,
           });
         }
       }
@@ -232,24 +317,48 @@ export async function incrementUserUsage(
 }
 
 /**
- * Get user's current usage statistics
+ * Get user's current usage statistics FOR A SPECIFIC TOOL
  * Used for displaying remaining analyses to user
+ *
+ * @param userId - Firebase user ID
+ * @param toolId - Tool identifier (e.g., 'general', 'legal', 'medical')
  */
 export async function getUserUsageStats(
-  userId: string
-): Promise<UserUsageData | null> {
+  userId: string,
+  toolId: string = 'general'
+): Promise<ToolUsageData | null> {
   try {
-    const userDocRef = doc(db, 'users', userId);
-    const userDoc = await getDoc(userDocRef);
+    const usageRef = doc(db, 'users', userId, 'usage', toolId);
+    const usageDoc = await getDoc(usageRef);
 
-    if (!userDoc.exists()) {
+    if (!usageDoc.exists()) {
       return null;
     }
 
-    return userDoc.data() as UserUsageData;
+    return usageDoc.data() as ToolUsageData;
   } catch (error) {
     console.error('Failed to get usage stats:', error);
     return null;
+  }
+}
+
+/**
+ * Get all tools usage for a user
+ * Returns usage data for all tools the user has accessed
+ *
+ * @param userId - Firebase user ID
+ */
+export async function getAllToolsUsageStats(
+  userId: string
+): Promise<Record<string, ToolUsageData>> {
+  try {
+    // For now, return empty object
+    // In future, we could query all subcollections
+    // But Firestore doesn't support root collection group queries easily
+    return {};
+  } catch (error) {
+    console.error('Failed to get all tools usage:', error);
+    return {};
   }
 }
 

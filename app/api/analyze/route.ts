@@ -31,6 +31,7 @@ import { cacheManager } from '@/lib/cacheManager';
 import { analyzePDFWithHaiku } from '@/lib/claudeService';
 import { checkUserUsageLimit, incrementUserUsage } from '@/lib/usageTracking';
 import { AnalyzePDFRequest, AnalyzePDFResponse } from '@/lib/types/cache';
+import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 
 export async function POST(request: NextRequest) {
   try {
@@ -48,8 +49,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Parse JSON request body
-    const body: AnalyzePDFRequest & { userId?: string; userEmail?: string } = await request.json();
-    const { pdfSessionId, fileName, fileSize, pdfText, userId, userEmail } = body;
+    const body: AnalyzePDFRequest & { userId?: string; userEmail?: string; toolConfigId?: string } = await request.json();
+    const { pdfSessionId, fileName, fileSize, pdfText, userId, userEmail, toolConfigId = 'general' } = body;
 
     // 1. AUTHENTICATION CHECK - Require user to be authenticated
     if (!userId || !userEmail) {
@@ -62,14 +63,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. DAILY LIMIT CHECK - Verify user hasn't exceeded daily limit
-    const usageCheck = await checkUserUsageLimit(userId, userEmail);
+    // 2. DAILY LIMIT CHECK - Verify user hasn't exceeded daily limit FOR THIS TOOL
+    const usageCheck = await checkUserUsageLimit(userId, userEmail, toolConfigId);
 
     if (!usageCheck.canProceed) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Daily limit reached. You can analyze 1 PDF per day.',
+          error: `Daily limit reached for ${toolConfigId}. You can analyze 1 PDF per tool per day.`,
           dailyLimitReached: true,
           resetTime: usageCheck.resetTime,
         },
@@ -97,18 +98,25 @@ export async function POST(request: NextRequest) {
       } as AnalyzePDFResponse);
     }
 
-    // 3. Call Claude Haiku 3.5 for optimized analysis
-    const analysisResult = await analyzePDFWithHaiku(pdfText, fileName);
+    // 3. Get tool-specific prompts
+    const toolConfig = TOOL_CONFIGS[toolConfigId] || TOOL_CONFIGS.general;
+    const analysisPromptConfig = toolConfig.analysisPrompt;
+
+    // 4. Call Claude Haiku 3.5 for optimized analysis with tool-specific prompts
+    const analysisResult = await analyzePDFWithHaiku(pdfText, fileName, analysisPromptConfig);
 
     // Add session metadata
     analysisResult.pdfSessionId = pdfSessionId;
     analysisResult.fileSize = fileSize;
 
-    // 4. INCREMENT USAGE COUNTER - Track in Firestore
-    await incrementUserUsage(userId, userEmail);
+    // 5. INCREMENT USAGE COUNTER - Track in Firestore FOR THIS TOOL
+    await incrementUserUsage(userId, userEmail, toolConfigId, fileName, fileSize);
 
-    // 5. Store in cache
+    // 6. Store in cache with tool config ID
     cacheManager.set(pdfSessionId, analysisResult);
+
+    // Store tool config ID separately for chat API
+    cacheManager.setToolConfig(pdfSessionId, toolConfigId);
 
     // Return successful response
     return NextResponse.json({

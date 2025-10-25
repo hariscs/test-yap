@@ -1,12 +1,17 @@
 "use client";
 
 import { Shield } from "lucide-react";
+import { getToolConfigClient } from "@/lib/toolConfigs";
+import { getLegalContent } from "@/lib/legalContent";
 import { SITE_CONFIG } from "@/lib/constants";
 import { useEmailCopy } from "@/lib/utils/emailCopy";
 import Toast from "@/app/components/Toast";
 
-export default function PrivacyPolicy() {
+export default function ToolPrivacyPolicy() {
     const { copyEmail, showToast, toastMessage } = useEmailCopy();
+
+    const toolConfig = getToolConfigClient();
+    const legalContent = getLegalContent(toolConfig.id);
 
     return (
         <>
@@ -25,7 +30,7 @@ export default function PrivacyPolicy() {
                     </h1>
 
                     <p className="text-xl leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-                        Your privacy matters to us. Learn how we handle your information at {SITE_CONFIG.name}.
+                        Your privacy matters to us. Learn how we handle your information at {toolConfig.name}.
                     </p>
 
                     <div className="text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -35,158 +40,105 @@ export default function PrivacyPolicy() {
 
                 {/* Privacy Policy Content */}
                 <div className="space-y-12">
-                    {/* Section 1 */}
+                    {/* Introduction */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            1. How We Handle Your PDF Files
+                            1. Introduction
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                <strong>{SITE_CONFIG.name}</strong> uses AI to analyze and chat with your PDF documents. When you upload a PDF:
-                            </p>
-                            <ul className="list-disc pl-6 space-y-2">
-                                <li>Your PDF is temporarily processed by our AI service to extract and understand the content</li>
-                                <li>We do not permanently store your uploaded PDF files on our servers</li>
-                                <li>PDF content is processed securely and deleted after your session ends</li>
-                                <li>Chat conversations may be temporarily stored to provide you with context during your session</li>
-                            </ul>
-                            <p className="leading-relaxed">
-                                <strong>Important:</strong> Do not upload highly confidential or sensitive documents that you wouldn&apos;t want processed by third-party AI services.
-                            </p>
+                            <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: legalContent.privacy.introduction }} />
                         </div>
                     </section>
 
-                    {/* Section 2 */}
+                    {/* Data Collection */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            2. Information We May Collect Automatically
+                            2. Information We Collect
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                When you use our site, basic information such as your browser type, device, and pages visited may be collected through cookies or similar technologies for analytics purposes.
-                            </p>
-                            <p className="leading-relaxed">
-                                These are non-identifiable and used to improve user experience and site performance.
-                            </p>
-                        </div>
-                    </section>
-
-                    {/* Section 3 */}
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            3. Google Authentication
-                        </h2>
-                        <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                <strong>{SITE_CONFIG.name}</strong> uses <strong>Google Sign-In</strong> for user authentication. When you choose to sign in with Google:
-                            </p>
+                            <p className="leading-relaxed">We collect the following information:</p>
                             <ul className="list-disc pl-6 space-y-2">
-                                <li>We collect your Google account email address, name, and profile picture</li>
-                                <li>This information is used solely for authentication and account management</li>
-                                <li>We use Firebase Authentication (a Google service) to securely manage user sessions</li>
-                                <li>Your Google credentials are never stored on our servers</li>
-                                <li>You can revoke access at any time through your Google Account settings</li>
-                            </ul>
-                            <p className="leading-relaxed">
-                                By using Google Sign-In, you agree to Google&apos;s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline" style={{ color: 'var(--primary)' }}>Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline" style={{ color: 'var(--primary)' }}>Terms of Service</a>.
-                            </p>
-                        </div>
-                    </section>
-
-                    {/* Section 4 */}
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            4. Third-Party Services & AI Processing
-                        </h2>
-                        <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                We use the following third-party services:
-                            </p>
-                            <ul className="list-disc pl-6 space-y-2">
-                                <li><strong>AI Services:</strong> Your PDF content is processed by third-party AI services to enable chat functionality and document understanding</li>
-                                <li><strong>Firebase (Google):</strong> For authentication and session management</li>
-                                <li><strong>Analytics tools:</strong> To understand how users interact with our site and improve user experience</li>
-                            </ul>
-                            <p className="leading-relaxed">
-                                Any third-party services we use are carefully selected to respect user privacy and comply with applicable data protection regulations. However, when you upload a PDF, your document content is shared with AI processing services.
-                            </p>
-                        </div>
-                    </section>
-
-                    {/* Section 5 */}
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            5. Use of Information
-                        </h2>
-                        <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">Any automatically collected information may be used for:</p>
-                            <ul className="list-disc pl-6 space-y-2">
-                                <li>Improving our website performance and usability</li>
-                                <li>Understanding user behavior and preferences</li>
-                                <li>Monitoring site traffic and usage patterns</li>
-                                <li>Identifying and fixing technical issues</li>
+                                {legalContent.privacy.dataCollection.map((item, index) => (
+                                    <li key={index}>{item}</li>
+                                ))}
                             </ul>
                         </div>
                     </section>
 
-                    {/* Section 6 */}
+                    {/* Data Usage */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            6. Data Security
+                            3. How We Use Your Information
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                We take reasonable measures to protect your data during transmission and processing. However, no method of transmission over the internet is 100% secure.
-                            </p>
-                            <p className="leading-relaxed">
-                                Your PDF files are processed through secure connections and are not permanently stored. Session data and conversations are automatically deleted after your session expires.
-                            </p>
-                            <p className="leading-relaxed">
-                                Third-party analytics providers may collect anonymized data according to their privacy policies.
-                            </p>
+                            <p className="leading-relaxed">We use your information for:</p>
+                            <ul className="list-disc pl-6 space-y-2">
+                                {legalContent.privacy.dataUsage.map((item, index) => (
+                                    <li key={index}>{item}</li>
+                                ))}
+                            </ul>
                         </div>
                     </section>
 
-                    {/* Section 7 */}
+                    {/* Data Storage */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            7. External Links
+                            4. Data Storage and Retention
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                Our website may contain links to external websites. We are not responsible for the content or privacy practices of those third-party sites. Please review their privacy policies before sharing any information.
-                            </p>
+                            <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: legalContent.privacy.dataStorage }} />
                         </div>
                     </section>
 
-                    {/* Section 8 */}
+                    {/* Data Sharing */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            8. Children&apos;s Privacy
+                            5. Data Sharing
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                <strong>{SITE_CONFIG.name}</strong> is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us immediately.
-                            </p>
+                            <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: legalContent.privacy.dataSharing }} />
                         </div>
                     </section>
 
-                    {/* Section 9 */}
+                    {/* User Rights */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            9. Changes to this Policy
+                            6. Your Rights
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
-                            <p className="leading-relaxed">
-                                We may update this Privacy Policy at any time to reflect changes in our practices or for legal, operational, or regulatory reasons. Changes will be posted on this page with an updated &quot;Last updated&quot; date.
-                            </p>
+                            <p className="leading-relaxed">You have the following rights:</p>
+                            <ul className="list-disc pl-6 space-y-2">
+                                {legalContent.privacy.userRights.map((item, index) => (
+                                    <li key={index}>{item}</li>
+                                ))}
+                            </ul>
                         </div>
                     </section>
 
-                    {/* Section 10 - Contact */}
+                    {/* Cookies */}
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                            10. Contact Us
+                            7. Cookies and Tracking
+                        </h2>
+                        <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
+                            <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: legalContent.privacy.cookies }} />
+                        </div>
+                    </section>
+
+                    {/* GDPR Compliance */}
+                    <section>
+                        <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
+                            8. GDPR Compliance (EU Users)
+                        </h2>
+                        <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
+                            <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: legalContent.privacy.gdprCompliance }} />
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section>
+                        <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
+                            Contact Us
                         </h2>
                         <div className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
                             <p className="leading-relaxed">

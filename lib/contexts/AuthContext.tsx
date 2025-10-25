@@ -16,6 +16,8 @@ import {
   signInWithPopup,
   signOut as firebaseSignOut,
   onAuthStateChanged,
+  setPersistence,
+  browserLocalPersistence,
 } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 
@@ -41,6 +43,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Set persistence to LOCAL (persists across browser tabs and sessions)
+    // This ensures auth state is shared across all subdomains
+    const initAuth = async () => {
+      try {
+        if (auth) {
+          await setPersistence(auth, browserLocalPersistence);
+        }
+      } catch (error) {
+        console.error('Error setting persistence:', error);
+      }
+    };
+
+    initAuth();
+
     // Listen for auth state changes
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);

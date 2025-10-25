@@ -94,6 +94,13 @@ export default function NavBar() {
               Home
             </Link>
             <Link
+              href="/about"
+              className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              style={{ color: COLORS.textSecondary }}
+            >
+              About
+            </Link>
+            <Link
               href="/how-it-works"
               className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
@@ -120,10 +127,13 @@ export default function NavBar() {
                       aria-label="User menu"
                     >
                       {user.photoURL ? (
-                        <img
+                        <Image
                           src={user.photoURL}
                           alt={user.displayName || 'User'}
+                          width={40}
+                          height={40}
                           className="w-10 h-10 rounded-full border-2 border-purple-500 hover:border-purple-600 transition-all"
+                          unoptimized
                         />
                       ) : (
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-semibold">
@@ -201,10 +211,13 @@ export default function NavBar() {
               <div className="px-4 py-3 mb-2 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
                 <div className="flex items-center gap-3">
                   {user.photoURL ? (
-                    <img
+                    <Image
                       src={user.photoURL}
                       alt={user.displayName || 'User'}
+                      width={48}
+                      height={48}
                       className="w-12 h-12 rounded-full border-2 border-purple-500"
+                      unoptimized
                     />
                   ) : (
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-semibold">
@@ -230,6 +243,14 @@ export default function NavBar() {
               onClick={() => setIsMenuOpen(false)}
             >
               Home
+            </Link>
+            <Link
+              href="/about"
+              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              style={{ color: COLORS.textSecondary }}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              About
             </Link>
             <Link
               href="/how-it-works"

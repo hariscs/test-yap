@@ -17,6 +17,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { cacheManager } from '@/lib/cacheManager';
 import { getChatResponseWithHaiku } from '@/lib/claudeService';
 import { ChatRequest, ChatResponse } from '@/lib/types/cache';
+import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 
 export async function POST(request: NextRequest) {
   try {
@@ -64,6 +65,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Get tool-specific chat prompts
+    const toolConfigId = cacheManager.getToolConfig(pdfSessionId);
+    const toolConfig = TOOL_CONFIGS[toolConfigId] || TOOL_CONFIGS.general;
+    const chatPromptConfig = toolConfig.chatPrompt;
+
     // Prepare context for Haiku (optimized - no detailedAnalysis to save tokens)
     const pdfContext = {
       fileName: cacheData.fileName,
@@ -73,11 +79,12 @@ export async function POST(request: NextRequest) {
       // Summary + keyPoints provide sufficient context for most questions
     };
 
-    // Call Claude Haiku for response
+    // Call Claude Haiku for response with tool-specific prompts
     const haikuResponse = await getChatResponseWithHaiku(
       message,
       pdfContext,
-      conversationHistory
+      conversationHistory,
+      chatPromptConfig
     );
 
     // Return response

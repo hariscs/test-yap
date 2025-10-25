@@ -23,10 +23,12 @@ interface CacheEntry {
 
 class CacheManager {
   private cache: Map<string, CacheEntry>;
+  private toolConfigs: Map<string, string>; // sessionId -> toolConfigId mapping
   private defaultTTL: number; // Time-to-live in milliseconds
 
   constructor(ttlMinutes: number = 60) {
     this.cache = new Map();
+    this.toolConfigs = new Map();
     this.defaultTTL = ttlMinutes * 60 * 1000; // Convert to milliseconds
 
     // Clean up expired entries every 5 minutes
@@ -90,11 +92,30 @@ class CacheManager {
   }
 
   /**
+   * Store tool config ID for a session
+   * @param sessionId - Unique identifier for the PDF session
+   * @param toolConfigId - Tool config ID (e.g., 'general', 'legal')
+   */
+  setToolConfig(sessionId: string, toolConfigId: string): void {
+    this.toolConfigs.set(sessionId, toolConfigId);
+  }
+
+  /**
+   * Get tool config ID for a session
+   * @param sessionId - Unique identifier for the PDF session
+   * @returns Tool config ID or 'general' as default
+   */
+  getToolConfig(sessionId: string): string {
+    return this.toolConfigs.get(sessionId) || 'general';
+  }
+
+  /**
    * Remove a specific session from cache
    * @param sessionId - Unique identifier for the PDF session
    * @returns True if entry was deleted
    */
   delete(sessionId: string): boolean {
+    this.toolConfigs.delete(sessionId);
     return this.cache.delete(sessionId);
   }
 
@@ -103,6 +124,7 @@ class CacheManager {
    */
   clear(): void {
     this.cache.clear();
+    this.toolConfigs.clear();
   }
 
   /**

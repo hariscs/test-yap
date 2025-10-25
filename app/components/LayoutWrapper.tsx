@@ -1,18 +1,50 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useState, useEffect } from 'react';
 import NavBar from './NavBar';
 import Footer from './Footer';
 import AdBlockDetector from './AdBlockDetector';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [is404, setIs404] = useState(false);
 
   // Hide navbar and footer on /chat page
   const isChatPage = pathname === '/chat';
 
+  useEffect(() => {
+    // Check for 404 flag set by not-found page
+    const checkNotFound = () => {
+      setIs404(document.body.hasAttribute('data-not-found'));
+    };
+
+    checkNotFound();
+
+    // Use MutationObserver to detect changes
+    const observer = new MutationObserver(checkNotFound);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-not-found'] });
+
+    return () => observer.disconnect();
+  }, []);
+
   if (isChatPage) {
     return <>{children}</>;
+  }
+
+  // On 404 page: hide navbar, show footer
+  if (is404) {
+    return (
+      <>
+        {children}
+        <Footer />
+        <AdBlockDetector
+          title="Ad Blocker Detected"
+          message="You can keep your ad blocker enabled for other sites, but please pause it just for YapPDF.ai. Click your ad blocker extension icon and select 'Pause on this site' or 'Disable on this site only.' This helps us keep our service free and accessible to everyone."
+          blockScreen={true}
+        />
+      </>
+    );
   }
 
   return (

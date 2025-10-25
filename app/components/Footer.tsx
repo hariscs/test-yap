@@ -1,10 +1,35 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Sparkles, Linkedin, Mail } from 'lucide-react';
 import { SITE_CONFIG, COLORS, LEGAL_PAGES } from '@/lib/constants';
+import { useEffect, useState } from 'react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const [currentSubdomain, setCurrentSubdomain] = useState<string>('');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname;
+      const parts = hostname.split('.');
+
+      // Check if we're on a subdomain (not localhost or www)
+      if (hostname.includes('localhost')) {
+        // For localhost development: legal.localhost:3000
+        const subdomain = parts[0];
+        if (subdomain !== 'localhost' && subdomain !== 'www') {
+          setCurrentSubdomain(subdomain);
+        }
+      } else {
+        // For production: legal.yappdf.ai
+        if (parts.length > 2 && parts[0] !== 'www') {
+          setCurrentSubdomain(parts[0]);
+        }
+      }
+    }
+  }, []);
 
   return (
     <footer className="relative mt-auto overflow-hidden">
@@ -68,7 +93,25 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href={LEGAL_PAGES.howItWorks}
+                  href="/"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/how-it-works"
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -95,7 +138,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href={LEGAL_PAGES.privacy}
+                  href={currentSubdomain ? `/${currentSubdomain}${LEGAL_PAGES.privacy}` : LEGAL_PAGES.privacy}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -104,7 +147,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={LEGAL_PAGES.terms}
+                  href={currentSubdomain ? `/${currentSubdomain}${LEGAL_PAGES.terms}` : LEGAL_PAGES.terms}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -113,7 +156,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={LEGAL_PAGES.disclaimer}
+                  href={currentSubdomain ? `/${currentSubdomain}${LEGAL_PAGES.disclaimer}` : LEGAL_PAGES.disclaimer}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>

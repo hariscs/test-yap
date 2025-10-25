@@ -235,7 +235,7 @@ export default function AdBlockDetector({
             className="mt-6 px-5 py-4 rounded-lg bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 text-left"
           >
             <div className="font-bold text-sm mb-3" style={{ color: textColor }}>
-              💡 Quick Steps:
+              Quick Steps:
             </div>
             <div className="space-y-2">
               <div className="text-sm flex items-start gap-2" style={{ color: secondaryTextColor }}>

@@ -16,6 +16,7 @@ interface SplitViewProps {
   suggestedQuestions?: QnAPair[];
   onSuggestedQuestionClick?: (question: string) => void;
   pdfSessionId?: string;
+  agentName?: string;
 }
 
 export default function SplitView({
@@ -27,6 +28,7 @@ export default function SplitView({
   suggestedQuestions = [],
   onSuggestedQuestionClick,
   pdfSessionId = '',
+  agentName = 'Yap AI',
 }: SplitViewProps) {
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
@@ -68,7 +70,7 @@ export default function SplitView({
             messages={messages}
             onSendMessage={onSendMessage}
             isLoading={isLoading}
-            agentName="Yap AI"
+            agentName={agentName}
             showPDF={showPDF}
             onTogglePDF={() => setShowPDF(!showPDF)}
             onBackHome={onBackHome}

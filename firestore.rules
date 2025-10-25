@@ -4,16 +4,22 @@ rules_version = '2';
  * Firestore Security Rules for YapPDF.ai
  *
  * These rules ensure:
- * 1. Users can only access their own usage data
+ * 1. Users can only access their own data
  * 2. Users cannot manipulate their usage counters
  * 3. All writes must come from authenticated users
  * 4. Read access is restricted to document owners
+ * 5. Per-tool usage tracking (separate limits per tool)
+ *
+ * Structure:
+ * users/{userId}/
+ *   ├── profile doc (user info)
+ *   └── usage/{toolId} subcollection (per-tool usage)
  */
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // User usage tracking collection
+    // User profile documents
     match /users/{userId} {
       // Allow read only if the user is authenticated and is accessing their own document
       allow read: if request.auth != null && request.auth.uid == userId;
@@ -21,30 +27,42 @@ service cloud.firestore {
       // Allow create only if:
       // - User is authenticated
       // - Document ID matches the user's UID
-      // - Required fields are present
       allow create: if request.auth != null
-                    && request.auth.uid == userId
-                    && request.resource.data.keys().hasAll([
-                      'userId',
-                      'email',
-                      'dailyAnalysisCount',
-                      'lastAnalysisDate',
-                      'totalAnalyses',
-                      'createdAt',
-                      'updatedAt'
-                    ]);
+                    && request.auth.uid == userId;
 
       // Allow update only if:
       // - User is authenticated
       // - Document ID matches the user's UID
-      // - userId and email fields are not modified (immutable)
+      // - userId field is not modified (immutable)
       allow update: if request.auth != null
                     && request.auth.uid == userId
-                    && request.resource.data.userId == resource.data.userId
-                    && request.resource.data.email == resource.data.email;
+                    && request.resource.data.userId == resource.data.userId;
 
-      // Deny all deletes (usage data should be preserved)
+      // Deny profile deletes (users can request via support)
       allow delete: if false;
+
+      // Per-tool usage subcollection
+      match /usage/{toolId} {
+        // Allow read only if authenticated user owns parent document
+        allow read: if request.auth != null && request.auth.uid == userId;
+
+        // Allow create only if authenticated user owns parent document
+        allow create: if request.auth != null
+                      && request.auth.uid == userId
+                      && request.resource.data.keys().hasAll([
+                        'dailyCount',
+                        'lastReset',
+                        'totalAnalyses',
+                        'analyses'
+                      ]);
+
+        // Allow update only if authenticated user owns parent document
+        allow update: if request.auth != null
+                      && request.auth.uid == userId;
+
+        // Deny deletes (usage data should be preserved)
+        allow delete: if false;
+      }
     }
 
     // Deny access to all other collections

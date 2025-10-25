@@ -44,7 +44,16 @@ interface ClaudeMessage {
 }
 
 /**
- * Analyze PDF content using Claude Haiku 3.5
+ * Interface for custom analysis prompts (tool-specific)
+ */
+export interface AnalysisPromptConfig {
+  systemPrompt: string;
+  analysisInstructions: string;
+  qnaFocus?: string[];
+}
+
+/**
+ * Analyze PDF content using Claude Haiku 3.5 with custom prompts
  * This is called ONCE per PDF upload to generate analysis
  *
  * COST OPTIMIZATIONS:
@@ -55,11 +64,13 @@ interface ClaudeMessage {
  *
  * @param pdfText - Extracted text content from PDF (limited to 3 pages)
  * @param fileName - Original filename for context
+ * @param promptConfig - Optional custom prompts for specialized tools
  * @returns Complete PDF analysis data for caching
  */
 export async function analyzePDFWithHaiku(
   pdfText: string,
-  fileName: string
+  fileName: string,
+  promptConfig?: AnalysisPromptConfig
 ): Promise<PDFCacheData> {
   const apiKey = process.env.CLAUDE_API_KEY;
 
@@ -67,13 +78,28 @@ export async function analyzePDFWithHaiku(
     throw new Error('CLAUDE_API_KEY environment variable is not set');
   }
 
-  // Construct optimized analysis prompt (shorter, more direct)
-  const systemPrompt = `You are an expert document analyst. Analyze the PDF concisely and create a structured breakdown for Q&A.`;
+  // Use custom system prompt or default
+  const systemPrompt = promptConfig?.systemPrompt ||
+    `You are an expert document analyst. Analyze the PDF concisely and create a structured breakdown for Q&A.`;
+
+  // Build custom analysis instructions or use default
+  const analysisInstructions = promptConfig?.analysisInstructions ||
+    `Analyze this document and provide a structured breakdown covering main themes and key insights.`;
+
+  // Build Q&A focus areas
+  const qnaFocusText = promptConfig?.qnaFocus
+    ? promptConfig.qnaFocus.map(focus => `   - ${focus}`).join('\n')
+    : `   - Main topics
+   - Key details
+   - Important concepts
+   - Practical insights`;
 
   const userPrompt = `Analyze this document (${fileName}) and provide a structured breakdown:
 
 DOCUMENT CONTENT:
 ${pdfText.substring(0, 30000)} // Limit to ~30k chars (3 pages) for cost optimization
+
+${analysisInstructions}
 
 Return your analysis in this JSON format:
 {
@@ -93,10 +119,7 @@ REQUIREMENTS:
 2. detailedAnalysis: 2-3 focused paragraphs
 3. keyPoints: 5-8 most important points
 4. qnaSet: Generate 8-12 diverse question-answer pairs covering:
-   - Main topics
-   - Key details
-   - Important concepts
-   - Practical insights
+${qnaFocusText}
 
 Keep answers concise (2-3 sentences each).
 Return ONLY the JSON object.`;
@@ -175,6 +198,14 @@ Return ONLY the JSON object.`;
 }
 
 /**
+ * Interface for custom chat prompts (tool-specific)
+ */
+export interface ChatPromptConfig {
+  systemPromptTemplate: string; // Template with placeholders for context
+  responseGuidelines?: string;
+}
+
+/**
  * Get chat response using Claude Haiku (OPTIMIZED for cost & speed)
  * This is called for user questions that don't match cached Q&A pairs
  *
@@ -190,6 +221,7 @@ Return ONLY the JSON object.`;
  * @param question - User's question
  * @param pdfContext - Context from PDF (summary + key points only)
  * @param conversationHistory - Previous messages for context
+ * @param chatPromptConfig - Optional custom chat prompts for specialized tools
  * @returns AI-generated response (2-3 sentences max)
  */
 export async function getChatResponseWithHaiku(
@@ -200,7 +232,8 @@ export async function getChatResponseWithHaiku(
     keyPoints: string[];
     detailedAnalysis?: string; // Not used in optimized version
   },
-  conversationHistory: ClaudeMessage[] = []
+  conversationHistory: ClaudeMessage[] = [],
+  chatPromptConfig?: ChatPromptConfig
 ): Promise<string> {
   const apiKey = process.env.CLAUDE_API_KEY;
 
@@ -208,18 +241,25 @@ export async function getChatResponseWithHaiku(
     throw new Error('CLAUDE_API_KEY environment variable is not set');
   }
 
-  // Construct optimized, concise system prompt with PDF context
-  // This approach minimizes token usage while maintaining quality
-  const systemPrompt = `Answer questions about this PDF concisely.
+  // Build key points text
+  const keyPointsText = pdfContext.keyPoints.slice(0, 5).map((point, idx) => `${idx + 1}. ${point}`).join('\n');
+
+  // Use custom system prompt or default
+  const systemPrompt = chatPromptConfig?.systemPromptTemplate
+    ? chatPromptConfig.systemPromptTemplate
+        .replace('{fileName}', pdfContext.fileName)
+        .replace('{summary}', pdfContext.summary)
+        .replace('{keyPoints}', keyPointsText)
+    : `Answer questions about this PDF concisely.
 
 ${pdfContext.fileName}:
 
 SUMMARY: ${pdfContext.summary}
 
 KEY POINTS:
-${pdfContext.keyPoints.slice(0, 5).map((point, idx) => `${idx + 1}. ${point}`).join('\n')}
+${keyPointsText}
 
-Answer in 2-3 sentences max. Be direct.`;
+${chatPromptConfig?.responseGuidelines || 'Answer in 2-3 sentences max. Be direct.'}`;
 
   // Build optimized user prompt (concise format)
   const userPrompt = `Q: "${question}"`;
