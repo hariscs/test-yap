@@ -7,24 +7,18 @@ export function useEmailCopy() {
   const [toastMessage, setToastMessage] = useState("Email copied");
 
   const copyEmail = async (email: string) => {
-    console.log("copyEmail called with:", email);
-
     if (!email) {
-      console.error("No email provided");
       return;
     }
 
     try {
       // Try modern clipboard API
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        console.log("Using clipboard API");
         await navigator.clipboard.writeText(email);
-        console.log("Email copied successfully, showing toast");
         setToastMessage("Email copied!");
         setShowToast(true);
         setTimeout(() => setShowToast(false), 3000);
       } else {
-        console.log("Using fallback method");
 
         // Fallback for older browsers
         const textArea = document.createElement("textarea");
@@ -50,7 +44,6 @@ export function useEmailCopy() {
         }
       }
     } catch (err) {
-      console.error("Failed to copy email:", err);
       setToastMessage("Failed to copy email");
       setShowToast(true);
       setTimeout(() => setShowToast(false), 3000);

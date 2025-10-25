@@ -4,15 +4,71 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import SplitView from '../components/SplitView';
 import { Message } from '../components/ChatBox';
+import { QnAPair } from '@/lib/types/cache';
+import { extractPDFText, validatePDFFile } from '@/lib/pdfExtractor';
 
 export default function ChatPage() {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [initialQuestion, setInitialQuestion] = useState('');
+  const [pdfSessionId, setPdfSessionId] = useState<string>('');
+  const [summary, setSummary] = useState<string>('');
+  const [suggestedQuestions, setSuggestedQuestions] = useState<QnAPair[]>([]);
+  const [allQuestions, setAllQuestions] = useState<QnAPair[]>([]); // Store all Q&A pairs
+  const [usedQuestionIndices, setUsedQuestionIndices] = useState<Set<number>>(new Set());
+  const [isAnalysisComplete, setIsAnalysisComplete] = useState(false);
 
-  // Load file and initial question from sessionStorage on mount
+  // Generate unique session ID
+  const generateSessionId = () => {
+    return `pdf_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
+  };
+
+  /**
+   * Fisher-Yates shuffle algorithm for better randomization
+   */
+  const shuffleArray = <T,>(array: T[]): T[] => {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  };
+
+  /**
+   * Get next set of unique suggested questions
+   */
+  const getNextSuggestions = (count: number = 4): QnAPair[] => {
+    if (allQuestions.length === 0) return [];
+
+    const availableIndices = allQuestions
+      .map((_, idx) => idx)
+      .filter(idx => !usedQuestionIndices.has(idx));
+
+    // If we've used all questions, reset and start over
+    if (availableIndices.length < count) {
+      setUsedQuestionIndices(new Set());
+      return shuffleArray<QnAPair>(allQuestions).slice(0, count);
+    }
+
+    // Shuffle available indices and pick the first 'count'
+    const shuffledAvailable = shuffleArray<number>(availableIndices);
+    const selectedIndices = shuffledAvailable.slice(0, count);
+
+    // Mark these as used
+    setUsedQuestionIndices(prev => {
+      const newSet = new Set(prev);
+      selectedIndices.forEach(idx => newSet.add(idx));
+      return newSet;
+    });
+
+    return selectedIndices.map(idx => allQuestions[idx]);
+  };
+
+  // Load file and start analysis on mount
   useEffect(() => {
     const storedFileName = sessionStorage.getItem('pdfFileName');
     const storedFileSize = sessionStorage.getItem('pdfFileSize');
@@ -32,45 +88,146 @@ export default function ChatPage() {
 
       setFile(reconstructedFile);
 
-      // Send initial question if exists
+      // Generate session ID
+      const sessionId = generateSessionId();
+      setPdfSessionId(sessionId);
+
+      // Store initial question for later
       if (storedQuestion) {
         setInitialQuestion(storedQuestion);
-        handleSendMessage(storedQuestion);
-        sessionStorage.removeItem('initialQuestion'); // Clear after sending
       }
+
+      // Start PDF analysis
+      analyzePDF(reconstructedFile, sessionId, storedQuestion || '');
     } else {
       // No file found, redirect to home
       router.push('/');
     }
   }, []);
 
+  /**
+   * Analyze PDF with Claude Sonnet 4.5 and cache results
+   */
+  const analyzePDF = async (pdfFile: File, sessionId: string, initialQ: string) => {
+    setIsAnalyzing(true);
+
+    try {
+      // Validate PDF file
+      const validation = validatePDFFile(pdfFile);
+      if (!validation.valid) {
+        throw new Error(validation.error);
+      }
+
+      // Extract text from PDF using client-side utility
+      const pdfText = await extractPDFText(pdfFile);
+
+      // Call analyze endpoint with extracted text
+      const response = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          pdfSessionId: sessionId,
+          fileName: pdfFile.name,
+          fileSize: pdfFile.size,
+          pdfText,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success && result.data) {
+        // Store summary
+        setSummary(result.data.summary);
+
+        // Store ALL questions for rotation
+        const shuffledQuestions = shuffleArray<QnAPair>(result.data.qnaSet);
+        setAllQuestions(shuffledQuestions);
+
+        // Get first 4 unique questions
+        const initialQuestions = shuffledQuestions.slice(0, 4);
+        setSuggestedQuestions(initialQuestions);
+
+        // Mark first 4 as used
+        setUsedQuestionIndices(new Set([0, 1, 2, 3]));
+
+        // Show summary as first message
+        const summaryMessage: Message = {
+          role: 'assistant',
+          content: `📄 **Document Summary**\n\n${result.data.summary}`,
+        };
+        setMessages([summaryMessage]);
+
+        setIsAnalysisComplete(true);
+
+        // If there's an initial question, send it
+        if (initialQ) {
+          sessionStorage.removeItem('initialQuestion');
+          // Wait a bit for user to see summary
+          setTimeout(() => {
+            handleSendMessage(initialQ);
+          }, 1000);
+        }
+      } else {
+        throw new Error(result.error || 'Failed to analyze PDF');
+      }
+    } catch (error) {
+      const errorMessage: Message = {
+        role: 'assistant',
+        content: '❌ Sorry, I encountered an error analyzing your PDF. Please try uploading it again.',
+      };
+      setMessages([errorMessage]);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  /**
+   * Send message to chat endpoint
+   */
   const handleSendMessage = async (message: string) => {
+    if (!pdfSessionId || !isAnalysisComplete) {
+      return;
+    }
+
     const userMessage: Message = { role: 'user', content: message };
     setMessages((prev) => [...prev, userMessage]);
 
     setIsLoading(true);
 
     try {
+      // Build conversation history
+      const conversationHistory = messages.map((msg) => ({
+        role: msg.role,
+        content: msg.content,
+      }));
+
       const response = await fetch('/api/chatpdf', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          pdfSessionId,
           message,
-          fileName: file?.name,
+          conversationHistory,
         }),
       });
 
       const data = await response.json();
 
-      const aiMessage: Message = {
-        role: 'assistant',
-        content: data.response || 'Sorry, I could not process your request.',
-      };
-      setMessages((prev) => [...prev, aiMessage]);
+      if (data.success) {
+        const aiMessage: Message = {
+          role: 'assistant',
+          content: data.response,
+        };
+
+        setMessages((prev) => [...prev, aiMessage]);
+      } else {
+        throw new Error(data.error || 'Failed to get response');
+      }
     } catch (error) {
-      console.error('Error sending message:', error);
       const errorMessage: Message = {
         role: 'assistant',
         content: 'Sorry, an error occurred while processing your request.',
@@ -81,6 +238,26 @@ export default function ChatPage() {
     }
   };
 
+  /**
+   * Handle clicking a suggested question
+   * Rotates to show new questions from the pool
+   */
+  const handleSuggestedQuestion = (question: string) => {
+    // Send the message
+    handleSendMessage(question);
+
+    // After a short delay, rotate to show new questions
+    setTimeout(() => {
+      const newSuggestions = getNextSuggestions(4);
+      if (newSuggestions.length > 0) {
+        setSuggestedQuestions(newSuggestions);
+      }
+    }, 500); // Small delay so user sees their question first
+  };
+
+  /**
+   * Navigate back to home
+   */
   const handleBackHome = () => {
     // Clear session storage
     sessionStorage.removeItem('pdfFileName');
@@ -92,11 +269,86 @@ export default function ChatPage() {
     router.push('/');
   };
 
+  // Loading state
   if (!file) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-blue-50/30">
         <div className="text-center">
-          <p className="text-lg font-display">Loading...</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-500 border-t-transparent mb-4"></div>
+          <p className="text-lg font-display text-gray-700">Loading your PDF...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Analyzing state with engaging animations
+  if (isAnalyzing) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-blue-50/30 relative overflow-hidden">
+        {/* Floating animated orbs */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+
+        <div className="text-center max-w-2xl px-6 relative z-10">
+          {/* Animated Logo/Icon */}
+          <div className="relative mb-8">
+            <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-purple-500 to-blue-500 shadow-2xl animate-bounce mb-4">
+              <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            {/* Pulsing rings */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-32 h-32 rounded-full border-4 border-purple-300 animate-ping opacity-20"></div>
+            </div>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-40 h-40 rounded-full border-4 border-blue-300 animate-ping opacity-10" style={{ animationDelay: '0.5s' }}></div>
+            </div>
+          </div>
+
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            YapPDF.ai is Working Its Magic ✨
+          </h2>
+
+          {/* Animated feature list */}
+          <div className="space-y-3 mb-6">
+            <div className="flex items-center justify-center gap-3 text-gray-700 animate-fade-in">
+              <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></div>
+              <p className="text-lg font-medium">Reading your document page by page</p>
+            </div>
+            <div className="flex items-center justify-center gap-3 text-gray-700 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" style={{ animationDelay: '0.3s' }}></div>
+              <p className="text-lg font-medium">Extracting key insights and themes</p>
+            </div>
+            <div className="flex items-center justify-center gap-3 text-gray-700 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+              <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" style={{ animationDelay: '0.6s' }}></div>
+              <p className="text-lg font-medium">Generating intelligent Q&A pairs</p>
+            </div>
+          </div>
+
+          {/* Progress indicator */}
+          <div className="relative w-full max-w-md mx-auto mb-6">
+            <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 rounded-full animate-shimmer"></div>
+            </div>
+          </div>
+
+          {/* Marketing copy */}
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-purple-100 animate-fade-in" style={{ animationDelay: '1s' }}>
+            <p className="text-sm text-gray-600 mb-3">
+              💡 <strong>Did you know?</strong> YapPDF.ai understands context, relationships, and even complex technical terms in your documents.
+            </p>
+            <p className="text-xs text-gray-500">
+              This usually takes 30-60 seconds • Powered by advanced AI
+            </p>
+          </div>
+
+          {/* Fun fact carousel could go here */}
+          <div className="mt-6 animate-fade-in" style={{ animationDelay: '1.5s' }}>
+            <p className="text-sm text-gray-500 italic">
+              "The smarter way to read PDFs" 🚀
+            </p>
+          </div>
         </div>
       </div>
     );
@@ -109,6 +361,9 @@ export default function ChatPage() {
       onSendMessage={handleSendMessage}
       isLoading={isLoading}
       onBackHome={handleBackHome}
+      suggestedQuestions={suggestedQuestions}
+      onSuggestedQuestionClick={handleSuggestedQuestion}
+      pdfSessionId={pdfSessionId}
     />
   );
 }

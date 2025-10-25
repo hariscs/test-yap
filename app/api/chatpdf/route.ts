@@ -1,35 +1,109 @@
+/**
+ * Chat API Endpoint
+ * POST /api/chatpdf
+ *
+ * This endpoint handles chat interactions with the PDF.
+ * It uses intelligent caching to provide instant responses when possible.
+ *
+ * Flow:
+ * 1. Receive user question and session ID
+ * 2. Check cache for matching Q&A pair
+ * 3. If match found → return cached answer instantly
+ * 4. If no match → call Claude Haiku for new response
+ * 5. Return response with metadata
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
+import { cacheManager } from '@/lib/cacheManager';
+import { getChatResponseWithHaiku } from '@/lib/claudeService';
+import { ChatRequest, ChatResponse } from '@/lib/types/cache';
 
 export async function POST(request: NextRequest) {
   try {
-    const { message, pdfText } = await request.json();
+    // Parse request body
+    const body: ChatRequest = await request.json();
 
-    // Placeholder response - will be replaced with actual Claude API integration
-    const placeholderResponse = `Thank you for your question: "${message}".
+    const { pdfSessionId, message, conversationHistory = [] } = body;
 
-I can see your PDF has ${pdfText.length} characters of text.
+    // Validate required fields
+    if (!pdfSessionId || !message) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Missing required fields: pdfSessionId or message',
+        } as ChatResponse,
+        { status: 400 }
+      );
+    }
 
-This is a placeholder response. Once the Claude API is integrated, I'll be able to provide intelligent answers based on the PDF content.
+    // Step 1: Try to find matching Q&A in cache
+    const matchedQnA = cacheManager.findMatchingQnA(pdfSessionId, message, 0.75);
 
-For now, here's what I would do:
-1. Analyze your PDF text
-2. Understand your question: "${message}"
-3. Provide a contextual answer based on the document
+    if (matchedQnA) {
+      // Found a match in cache - return instantly!
 
-Stay tuned for the full AI-powered experience!`;
+      return NextResponse.json({
+        success: true,
+        response: matchedQnA.answer,
+        isFromCache: true,
+        matchedQuestion: matchedQnA.question,
+      } as ChatResponse);
+    }
 
+    // Step 2: No cache match - call Claude Haiku for new response
+    // Get cached PDF data for context
+    const cacheData = cacheManager.get(pdfSessionId);
+
+    if (!cacheData) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'PDF session not found. Please upload and analyze PDF first.',
+        } as ChatResponse,
+        { status: 404 }
+      );
+    }
+
+    // Prepare context for Haiku (optimized - no detailedAnalysis to save tokens)
+    const pdfContext = {
+      fileName: cacheData.fileName,
+      summary: cacheData.summary,
+      keyPoints: cacheData.keyPoints,
+      // Note: detailedAnalysis is intentionally omitted to reduce token usage
+      // Summary + keyPoints provide sufficient context for most questions
+    };
+
+    // Call Claude Haiku for response
+    const haikuResponse = await getChatResponseWithHaiku(
+      message,
+      pdfContext,
+      conversationHistory
+    );
+
+    // Return response
     return NextResponse.json({
-      response: placeholderResponse,
       success: true,
-    });
-  } catch (error) {
-    console.error('Error in chatpdf route:', error);
+      response: haikuResponse,
+      isFromCache: false,
+    } as ChatResponse);
+
+  } catch (error: any) {
     return NextResponse.json(
       {
-        response: 'An error occurred while processing your request.',
         success: false,
-      },
+        error: error.message || 'Failed to process chat message',
+        response: 'Sorry, I encountered an error processing your question. Please try again.',
+        isFromCache: false,
+      } as ChatResponse,
       { status: 500 }
     );
   }
+}
+
+// Only allow POST requests
+export async function GET() {
+  return NextResponse.json(
+    { error: 'Method not allowed. Use POST to chat with PDFs.' },
+    { status: 405 }
+  );
 }

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Send, Sparkles, FileText, PanelLeftOpen, Home } from 'lucide-react';
+import { Send, Sparkles, FileText, PanelLeftOpen, Home, Lightbulb } from 'lucide-react';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
+import { QnAPair } from '@/lib/types/cache';
 
 export interface Message {
   role: 'user' | 'assistant';
@@ -17,11 +18,28 @@ interface ChatBoxProps {
   showPDF?: boolean;
   onTogglePDF?: () => void;
   onBackHome?: () => void;
+  suggestedQuestions?: QnAPair[];
+  onSuggestedQuestionClick?: (question: string) => void;
+  pdfSessionId?: string;
 }
 
-export default function ChatBox({ messages, onSendMessage, isLoading, agentName = `${SITE_CONFIG.name} AI`, showPDF, onTogglePDF, onBackHome }: ChatBoxProps) {
+export default function ChatBox({
+  messages,
+  onSendMessage,
+  isLoading,
+  agentName = `${SITE_CONFIG.name} AI`,
+  showPDF,
+  onTogglePDF,
+  onBackHome,
+  suggestedQuestions = [],
+  onSuggestedQuestionClick,
+  pdfSessionId = '',
+}: ChatBoxProps) {
   const [input, setInput] = useState('');
+  const [dynamicSuggestions, setDynamicSuggestions] = useState<QnAPair[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -31,13 +49,69 @@ export default function ChatBox({ messages, onSendMessage, isLoading, agentName 
     scrollToBottom();
   }, [messages]);
 
+  // Fetch dynamic suggestions as user types
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      if (!pdfSessionId || input.trim().length < 3) {
+        setDynamicSuggestions([]);
+        setShowSuggestions(false);
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/suggestions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            pdfSessionId,
+            partialInput: input,
+            limit: 5,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data.success && data.suggestions.length > 0) {
+          setDynamicSuggestions(data.suggestions);
+          setShowSuggestions(true);
+        } else {
+          setDynamicSuggestions([]);
+          setShowSuggestions(false);
+        }
+      } catch (error) {
+        // Silently handle error
+      }
+    };
+
+    // Debounce the suggestion fetch
+    const timeoutId = setTimeout(fetchSuggestions, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [input, pdfSessionId]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() && !isLoading) {
       onSendMessage(input);
       setInput('');
+      setShowSuggestions(false);
     }
   };
+
+  const handleSuggestionClick = (question: string) => {
+    setInput('');
+    setShowSuggestions(false);
+    if (onSuggestedQuestionClick) {
+      onSuggestedQuestionClick(question);
+    } else {
+      onSendMessage(question);
+    }
+  };
+
+  // Show initial suggested questions after summary and keep showing them
+  const showInitialSuggestions = messages.length >= 1 && suggestedQuestions.length > 0;
 
   return (
     <div className="flex flex-col h-full" style={{ backgroundColor: COLORS.white }}>
@@ -68,7 +142,7 @@ export default function ChatBox({ messages, onSendMessage, isLoading, agentName 
                     : `bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`
                 }`}
                 style={{ borderColor: showPDF ? COLORS.border : undefined }}
-                title={showPDF ? "Hide PDF" : "Show PDF"}
+                title={showPDF ? 'Hide PDF' : 'Show PDF'}
               >
                 {showPDF ? (
                   <>
@@ -125,9 +199,7 @@ export default function ChatBox({ messages, onSendMessage, isLoading, agentName 
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`flex ${
-                  message.role === 'user' ? 'justify-end' : 'justify-start'
-                }`}
+                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-md ${
@@ -136,25 +208,51 @@ export default function ChatBox({ messages, onSendMessage, isLoading, agentName 
                       : 'bg-white border'
                   }`}
                   style={{
-                    color:
-                      message.role === 'user' ? COLORS.white : COLORS.textPrimary,
+                    color: message.role === 'user' ? COLORS.white : COLORS.textPrimary,
                     borderColor: message.role === 'assistant' ? COLORS.border : undefined,
                   }}
                 >
                   <p className="text-xs font-display font-bold mb-1.5 opacity-90">
                     {message.role === 'user' ? 'You' : agentName}
                   </p>
-                  <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">{message.content}</p>
+                  <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">
+                    {message.content}
+                  </p>
                 </div>
               </div>
             ))}
+
+            {/* Initial Suggested Questions */}
+            {showInitialSuggestions && !isLoading && (
+              <div className="pt-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Lightbulb className="w-4 h-4 text-yellow-500" />
+                  <p className="text-sm font-semibold text-gray-700">Suggested Questions:</p>
+                </div>
+                <div className="grid grid-cols-1 gap-2">
+                  {suggestedQuestions.map((qna, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleSuggestionClick(qna.question)}
+                      className="text-left p-3 rounded-xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 hover:border-purple-400 hover:shadow-md transition-all text-sm text-gray-700 hover:text-purple-700 font-medium"
+                    >
+                      {qna.question}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {isLoading && (
               <div className="flex justify-start">
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-md bg-gradient-to-r ${GRADIENTS.bgLight} border`}
                   style={{ borderColor: COLORS.border }}
                 >
-                  <p className="text-xs font-display font-bold mb-2 opacity-90" style={{ color: COLORS.textPrimary }}>
+                  <p
+                    className="text-xs font-display font-bold mb-2 opacity-90"
+                    style={{ color: COLORS.textPrimary }}
+                  >
                     {agentName}
                   </p>
                   <div className="flex items-center gap-2">
@@ -175,13 +273,32 @@ export default function ChatBox({ messages, onSendMessage, isLoading, agentName 
 
       {/* Input Form */}
       <div
-        className={`p-4 border-t bg-gradient-to-r ${GRADIENTS.bgLight}`}
+        className={`p-4 border-t bg-gradient-to-r ${GRADIENTS.bgLight} relative`}
         style={{
           borderColor: COLORS.border,
         }}
       >
+        {/* Dynamic Suggestions Dropdown */}
+        {showSuggestions && dynamicSuggestions.length > 0 && (
+          <div className="absolute bottom-full left-4 right-4 mb-2 bg-white border border-gray-200 rounded-xl shadow-xl max-h-48 overflow-y-auto z-50">
+            <div className="p-2">
+              <p className="text-xs font-semibold text-gray-500 mb-2 px-2">Suggested Questions:</p>
+              {dynamicSuggestions.map((qna, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleSuggestionClick(qna.question)}
+                  className="w-full text-left p-2 rounded-lg hover:bg-purple-50 transition-colors text-sm text-gray-700 hover:text-purple-700"
+                >
+                  {qna.question}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="flex gap-3">
           <input
+            ref={inputRef}
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}

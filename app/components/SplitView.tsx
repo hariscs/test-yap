@@ -5,6 +5,7 @@ import { PanelLeftClose, PanelRightClose, FileText, MessageSquare } from 'lucide
 import PDFViewer from './PDFViewer';
 import ChatBox, { Message } from './ChatBox';
 import { COLORS, GRADIENTS } from '@/lib/constants';
+import { QnAPair } from '@/lib/types/cache';
 
 interface SplitViewProps {
   file: File | null;
@@ -12,6 +13,9 @@ interface SplitViewProps {
   onSendMessage: (message: string) => void;
   isLoading: boolean;
   onBackHome?: () => void;
+  suggestedQuestions?: QnAPair[];
+  onSuggestedQuestionClick?: (question: string) => void;
+  pdfSessionId?: string;
 }
 
 export default function SplitView({
@@ -20,6 +24,9 @@ export default function SplitView({
   onSendMessage,
   isLoading,
   onBackHome,
+  suggestedQuestions = [],
+  onSuggestedQuestionClick,
+  pdfSessionId = '',
 }: SplitViewProps) {
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
@@ -65,6 +72,9 @@ export default function SplitView({
             showPDF={showPDF}
             onTogglePDF={() => setShowPDF(!showPDF)}
             onBackHome={onBackHome}
+            suggestedQuestions={suggestedQuestions}
+            onSuggestedQuestionClick={onSuggestedQuestionClick}
+            pdfSessionId={pdfSessionId}
           />
         </div>
       </div>

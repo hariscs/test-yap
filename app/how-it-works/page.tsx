@@ -92,7 +92,7 @@ export default function HowItWorks() {
     ];
 
     return (
-        <div className="min-h-screen py-16 md:py-24 relative overflow-hidden">
+        <div className="min-h-screen pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden">
             {/* Animated Gradient Background */}
             <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-purple-50/30 to-blue-50/30"></div>
 
@@ -100,7 +100,7 @@ export default function HowItWorks() {
             <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse"></div>
             <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
 
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="max-w-5xl mx-auto px-6 sm:px-6 lg:px-8 relative z-10">
                 {/* Header Section */}
                 <div className="text-center mb-20">
                     <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 bg-gradient-to-r from-purple-100 to-blue-100 border border-purple-200/50 shadow-lg">

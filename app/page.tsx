@@ -50,8 +50,8 @@ export default function Home() {
   };
 
   const handleStartChat = async () => {
-    if (!file || !initialQuestion.trim()) {
-      alert('Please enter a question');
+    if (!file) {
+      alert('Please upload a PDF file');
       return;
     }
 
@@ -64,7 +64,10 @@ export default function Home() {
       sessionStorage.setItem('pdfFileName', file.name);
       sessionStorage.setItem('pdfFileSize', file.size.toString());
       sessionStorage.setItem('pdfFileData', base64String || '');
-      sessionStorage.setItem('initialQuestion', initialQuestion);
+      // Initial question is optional now
+      if (initialQuestion.trim()) {
+        sessionStorage.setItem('initialQuestion', initialQuestion);
+      }
 
       // Navigate to chat page
       router.push('/chat');
@@ -226,37 +229,12 @@ export default function Home() {
             )}
           </div>
 
-          {/* Question Input - Shows after modal is done */}
+          {/* Start Conversation Button - Shows after file is uploaded */}
           {file && !showModal && (
-            <div
-              className="rounded-2xl shadow-2xl p-6 animate-fade-in border backdrop-blur-sm"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                borderColor: COLORS.border
-              }}
-            >
-              <label
-                htmlFor="question"
-                className="flex items-center gap-2 text-base font-display font-bold mb-3"
-                style={{ color: COLORS.textPrimary }}
-              >
-                <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                </svg>
-                Ask something about this PDF...
-              </label>
-              <textarea
-                id="question"
-                value={initialQuestion}
-                onChange={(e) => setInitialQuestion(e.target.value)}
-                placeholder="E.g., Summarize this document, What are the main points?, etc."
-                className="input-field resize-none font-inter"
-                rows={4}
-              />
+            <div className="animate-fade-in">
               <button
                 onClick={handleStartChat}
-                disabled={!initialQuestion.trim()}
-                className={`mt-4 w-full text-lg font-display font-bold py-4 rounded-xl text-white bg-gradient-to-r ${GRADIENTS.primaryLight} hover:${GRADIENTS.primaryDark} transition-all hover:scale-105 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2`}
+                className={`w-full text-lg font-display font-bold py-5 rounded-xl text-white bg-gradient-to-r ${GRADIENTS.primaryLight} hover:${GRADIENTS.primaryDark} transition-all hover:scale-105 shadow-2xl hover:shadow-purple-500/50 flex items-center justify-center gap-3`}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
