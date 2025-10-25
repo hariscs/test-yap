@@ -58,6 +58,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     initAuth();
 
     // Listen for auth state changes
+    if (!auth) {
+      setLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
@@ -69,6 +74,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = async () => {
     try {
       setError(null);
+      if (!auth || !googleProvider) {
+        throw new Error('Firebase auth not initialized');
+      }
       await signInWithPopup(auth, googleProvider);
     } catch (err: any) {
       setError(err.message || 'Failed to sign in');
@@ -79,6 +87,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = async () => {
     try {
       setError(null);
+      if (!auth) {
+        throw new Error('Firebase auth not initialized');
+      }
       await firebaseSignOut(auth);
     } catch (err: any) {
       setError(err.message || 'Failed to sign out');

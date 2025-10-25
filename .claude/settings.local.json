@@ -10,7 +10,8 @@
       "Read(//private/var/folders/f8/nsywwgc15vb6d01kwv_sfr9w0000gn/T/**)",
       "Bash(npm run dev:*)",
       "Bash(lsof -ti:3000)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []

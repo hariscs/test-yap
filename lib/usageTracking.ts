@@ -87,6 +87,9 @@ export async function checkUserUsageLimit(
     };
   }
 
+  // Type guard: at this point db is guaranteed to be defined
+  const firestore = db;
+
   try {
     // 5-second timeout protection
     const timeoutPromise = new Promise<never>((_, reject) =>
@@ -95,10 +98,10 @@ export async function checkUserUsageLimit(
 
     const checkPromise = async () => {
       // Reference to user's profile doc
-      const profileRef = doc(db, 'users', userId);
+      const profileRef = doc(firestore, 'users', userId);
 
       // Reference to tool-specific usage doc
-      const usageRef = doc(db, 'users', userId, 'usage', toolId);
+      const usageRef = doc(firestore, 'users', userId, 'usage', toolId);
 
       const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
       const dailyLimit = 1; // 1 free analysis per tool per day
@@ -223,6 +226,9 @@ export async function incrementUserUsage(
     return { success: true };
   }
 
+  // Type guard: at this point db is guaranteed to be defined
+  const firestore = db;
+
   try {
     // 5-second timeout protection
     const timeoutPromise = new Promise<never>((_, reject) =>
@@ -231,10 +237,10 @@ export async function incrementUserUsage(
 
     const incrementPromise = async () => {
       // Reference to user's profile doc
-      const profileRef = doc(db, 'users', userId);
+      const profileRef = doc(firestore, 'users', userId);
 
       // Reference to tool-specific usage doc
-      const usageRef = doc(db, 'users', userId, 'usage', toolId);
+      const usageRef = doc(firestore, 'users', userId, 'usage', toolId);
 
       const today = new Date().toISOString().split('T')[0];
 
@@ -327,8 +333,14 @@ export async function getUserUsageStats(
   userId: string,
   toolId: string = 'general'
 ): Promise<ToolUsageData | null> {
+  if (!db) {
+    return null;
+  }
+
+  const firestore = db;
+
   try {
-    const usageRef = doc(db, 'users', userId, 'usage', toolId);
+    const usageRef = doc(firestore, 'users', userId, 'usage', toolId);
     const usageDoc = await getDoc(usageRef);
 
     if (!usageDoc.exists()) {
