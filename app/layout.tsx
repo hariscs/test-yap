@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Poppins, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import LayoutWrapper from './components/LayoutWrapper';
+import { AuthProvider } from '@/lib/contexts/AuthContext';
 import { SITE_CONFIG } from '@/lib/constants';
 
 const inter = Inter({
@@ -129,7 +130,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased flex flex-col min-h-screen font-inter">
-        <LayoutWrapper>{children}</LayoutWrapper>
+        <AuthProvider>
+          <LayoutWrapper>{children}</LayoutWrapper>
+        </AuthProvider>
       </body>
     </html>
   );

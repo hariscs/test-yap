@@ -1,14 +1,18 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Menu, X } from 'lucide-react';
+import { Sparkles, Menu, X, LogOut, User } from 'lucide-react';
 import { SITE_CONFIG, COLORS } from '@/lib/constants';
+import { useAuth } from '@/lib/contexts/AuthContext';
 
 export default function NavBar() {
+  const { user, loading, signInWithGoogle, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,8 +22,37 @@ export default function NavBar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setIsProfileOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+  };
+
+  const handleSignIn = async () => {
+    try {
+      await signInWithGoogle();
+    } catch (error) {
+      console.error('Sign in error:', error);
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      setIsProfileOpen(false);
+    } catch (error) {
+      console.error('Sign out error:', error);
+    }
   };
 
   return (
@@ -75,14 +108,68 @@ export default function NavBar() {
               Contact
             </Link>
 
-            {/* CTA Button */}
-            <Link
-              href="/"
-              className="ml-4 px-6 py-2.5 rounded-xl font-semibold font-display text-sm text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center gap-2"
-            >
-              <Sparkles className="w-4 h-4" />
-              Try Now
-            </Link>
+            {/* Auth Section */}
+            {!loading && (
+              <>
+                {user ? (
+                  /* User Profile Dropdown */
+                  <div className="relative ml-4" ref={profileRef}>
+                    <button
+                      onClick={() => setIsProfileOpen(!isProfileOpen)}
+                      className="flex items-center gap-2 p-1 rounded-full hover:bg-gray-100 transition-all"
+                      aria-label="User menu"
+                    >
+                      {user.photoURL ? (
+                        <img
+                          src={user.photoURL}
+                          alt={user.displayName || 'User'}
+                          className="w-10 h-10 rounded-full border-2 border-purple-500 hover:border-purple-600 transition-all"
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-semibold">
+                          {user.displayName?.[0] || user.email?.[0] || 'U'}
+                        </div>
+                      )}
+                    </button>
+
+                    {/* Dropdown Menu */}
+                    {isProfileOpen && (
+                      <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 animate-fade-in">
+                        {/* User Info */}
+                        <div className="px-4 py-3 border-b border-gray-100">
+                          <p className="text-sm font-semibold text-gray-900 truncate">
+                            {user.displayName || 'User'}
+                          </p>
+                          <p className="text-xs text-gray-500 truncate">
+                            {user.email}
+                          </p>
+                        </div>
+
+                        {/* Menu Items */}
+                        <div className="py-1">
+                          <button
+                            onClick={handleSignOut}
+                            className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 transition-colors"
+                          >
+                            <LogOut className="w-4 h-4" />
+                            Sign Out
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  /* Sign In Button */
+                  <button
+                    onClick={handleSignIn}
+                    className="ml-4 px-6 py-2.5 rounded-xl font-semibold font-display text-sm text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center gap-2"
+                  >
+                    <User className="w-4 h-4" />
+                    Sign In
+                  </button>
+                )}
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -105,10 +192,37 @@ export default function NavBar() {
         {/* Mobile Menu */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            isMenuOpen ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'
+            isMenuOpen ? 'max-h-[500px] opacity-100 pb-6' : 'max-h-0 opacity-0'
           }`}
         >
           <div className="pt-4 space-y-2">
+            {/* User Info in Mobile Menu */}
+            {user && (
+              <div className="px-4 py-3 mb-2 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
+                <div className="flex items-center gap-3">
+                  {user.photoURL ? (
+                    <img
+                      src={user.photoURL}
+                      alt={user.displayName || 'User'}
+                      className="w-12 h-12 rounded-full border-2 border-purple-500"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-semibold">
+                      {user.displayName?.[0] || user.email?.[0] || 'U'}
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-gray-900 truncate">
+                      {user.displayName || 'User'}
+                    </p>
+                    <p className="text-xs text-gray-600 truncate">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <Link
               href="/"
               className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
@@ -134,17 +248,34 @@ export default function NavBar() {
               Contact
             </Link>
 
-            {/* Mobile CTA */}
-            <Link
-              href="/"
-              className="block mt-4 px-6 py-3 rounded-xl font-semibold font-display text-center text-white bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <span className="flex items-center justify-center gap-2">
-                <Sparkles className="w-4 h-4" />
-                Try Now
-              </span>
-            </Link>
+            {/* Mobile Auth Button */}
+            {!loading && (
+              <>
+                {user ? (
+                  <button
+                    onClick={() => {
+                      handleSignOut();
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full mt-4 px-6 py-3 rounded-xl font-semibold font-display text-center text-gray-700 bg-gray-100 hover:bg-gray-200 shadow-lg flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Sign Out
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => {
+                      handleSignIn();
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full mt-4 px-6 py-3 rounded-xl font-semibold font-display text-center text-white bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg flex items-center justify-center gap-2"
+                  >
+                    <User className="w-4 h-4" />
+                    Sign In
+                  </button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>

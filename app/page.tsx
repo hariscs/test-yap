@@ -1,22 +1,81 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import UploadBox from './components/UploadBox';
 import ToolCard from './components/ToolCard';
 import ProcessingModal from './components/ProcessingModal';
+import AuthModal from './components/AuthModal';
+import LimitModal from './components/LimitModal';
 import { SITE_CONFIG, TOOL_TYPES, COLORS, GRADIENTS } from '@/lib/constants';
+import { useAuth } from '@/lib/contexts/AuthContext';
+import { validatePDF } from '@/lib/pdfHelper';
 
 export default function Home() {
   const router = useRouter();
+  const { user, loading } = useAuth();
   const [file, setFile] = useState<File | null>(null);
   const [initialQuestion, setInitialQuestion] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [modalStage, setModalStage] = useState<'uploading' | 'processing' | 'complete'>('uploading');
   const [modalProgress, setModalProgress] = useState(0);
 
+  // Auth and limit modals
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showLimitModal, setShowLimitModal] = useState(false);
+  const [limitType, setLimitType] = useState<'daily' | 'fileSize' | 'pageCount'>('daily');
+  const [limitDetails, setLimitDetails] = useState<{
+    fileSize?: number;
+    pageCount?: number;
+    resetTime?: string;
+  }>({});
+
+  // Check for daily limit flag from chat page redirect
+  useEffect(() => {
+    const dailyLimitReached = sessionStorage.getItem('dailyLimitReached');
+    const resetTime = sessionStorage.getItem('limitResetTime');
+
+    if (dailyLimitReached === 'true') {
+      setLimitType('daily');
+      if (resetTime) {
+        setLimitDetails({ resetTime });
+      }
+      setShowLimitModal(true);
+
+      // Clear the flags
+      sessionStorage.removeItem('dailyLimitReached');
+      sessionStorage.removeItem('limitResetTime');
+    }
+  }, []);
+
   const handleFileUpload = async (uploadedFile: File) => {
+    // Check if user is authenticated
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
+
+    // Validate PDF constraints (2MB, 3 pages)
+    const validation = await validatePDF(uploadedFile);
+
+    if (!validation.valid) {
+      // Show appropriate limit modal
+      if (validation.details?.fileSize && validation.details.fileSize > validation.details.maxFileSize) {
+        setLimitType('fileSize');
+        setLimitDetails({
+          fileSize: validation.details.fileSize,
+        });
+      } else if (validation.details?.pageCount && validation.details.pageCount > validation.details.maxPages) {
+        setLimitType('pageCount');
+        setLimitDetails({
+          pageCount: validation.details.pageCount,
+        });
+      }
+      setShowLimitModal(true);
+      return;
+    }
+
     setFile(uploadedFile);
     setInitialQuestion('');
 
@@ -166,15 +225,25 @@ export default function Home() {
         <div className="max-w-4xl mx-auto">
           {/* Logo and Tagline */}
           <div className="text-center mb-12">
-            {/* AI Badge */}
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${GRADIENTS.badgeBg} border border-purple-200 mb-6`}>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
-              </span>
-              <span className={`text-sm font-semibold bg-gradient-to-r ${GRADIENTS.badgeText} bg-clip-text text-transparent`}>
-                Powered by Advanced AI
-              </span>
+            {/* Free Tier Badge */}
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200">
+                <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span className="text-sm font-semibold text-green-700">
+                  100% Free - No Credit Card
+                </span>
+              </div>
+              <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${GRADIENTS.badgeBg} border border-purple-200`}>
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+                </span>
+                <span className={`text-sm font-semibold bg-gradient-to-r ${GRADIENTS.badgeText} bg-clip-text text-transparent`}>
+                  Powered by Advanced AI
+                </span>
+              </div>
             </div>
 
             <h1
@@ -195,11 +264,33 @@ export default function Home() {
               {SITE_CONFIG.tagline}
             </p>
             <p
-              className="text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-inter"
+              className="text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-inter mb-8"
               style={{ color: COLORS.textSecondary }}
             >
               Transform any document into an intelligent conversation. Upload, ask, and get instant AI-powered insights.
             </p>
+
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-600">
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="font-medium">No Credit Card Required</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span className="font-medium">100% Secure & Private</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span className="font-medium">Instant Results</span>
+              </div>
+            </div>
           </div>
 
           {/* Upload Box */}
@@ -343,6 +434,19 @@ export default function Home() {
         isOpen={showModal}
         stage={modalStage}
         progress={modalProgress}
+      />
+
+      {/* Auth Modal - Requires sign-in before upload */}
+      <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
+
+      {/* Limit Modal - Shows when limits are exceeded */}
+      <LimitModal
+        isOpen={showLimitModal}
+        limitType={limitType}
+        fileSize={limitDetails.fileSize}
+        pageCount={limitDetails.pageCount}
+        resetTime={limitDetails.resetTime}
+        onClose={() => setShowLimitModal(false)}
       />
     </main>
     </>

@@ -6,9 +6,11 @@ import SplitView from '../components/SplitView';
 import { Message } from '../components/ChatBox';
 import { QnAPair } from '@/lib/types/cache';
 import { extractPDFText, validatePDFFile } from '@/lib/pdfExtractor';
+import { useAuth } from '@/lib/contexts/AuthContext';
 
 export default function ChatPage() {
   const router = useRouter();
+  const { user, loading } = useAuth();
   const [file, setFile] = useState<File | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -121,7 +123,7 @@ export default function ChatPage() {
       // Extract text from PDF using client-side utility
       const pdfText = await extractPDFText(pdfFile);
 
-      // Call analyze endpoint with extracted text
+      // Call analyze endpoint with extracted text and user auth info
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: {
@@ -132,10 +134,23 @@ export default function ChatPage() {
           fileName: pdfFile.name,
           fileSize: pdfFile.size,
           pdfText,
+          userId: user?.uid,
+          userEmail: user?.email,
         }),
       });
 
       const result = await response.json();
+
+      // Check for daily limit exceeded
+      if (!result.success && result.dailyLimitReached) {
+        // Redirect back to home with daily limit info
+        sessionStorage.setItem('dailyLimitReached', 'true');
+        if (result.resetTime) {
+          sessionStorage.setItem('limitResetTime', result.resetTime);
+        }
+        router.push('/');
+        return;
+      }
 
       if (result.success && result.data) {
         // Store summary

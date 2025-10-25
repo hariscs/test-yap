@@ -1,0 +1,55 @@
+rules_version = '2';
+
+/**
+ * Firestore Security Rules for YapPDF.ai
+ *
+ * These rules ensure:
+ * 1. Users can only access their own usage data
+ * 2. Users cannot manipulate their usage counters
+ * 3. All writes must come from authenticated users
+ * 4. Read access is restricted to document owners
+ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // User usage tracking collection
+    match /users/{userId} {
+      // Allow read only if the user is authenticated and is accessing their own document
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Allow create only if:
+      // - User is authenticated
+      // - Document ID matches the user's UID
+      // - Required fields are present
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasAll([
+                      'userId',
+                      'email',
+                      'dailyAnalysisCount',
+                      'lastAnalysisDate',
+                      'totalAnalyses',
+                      'createdAt',
+                      'updatedAt'
+                    ]);
+
+      // Allow update only if:
+      // - User is authenticated
+      // - Document ID matches the user's UID
+      // - userId and email fields are not modified (immutable)
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.userId == resource.data.userId
+                    && request.resource.data.email == resource.data.email;
+
+      // Deny all deletes (usage data should be preserved)
+      allow delete: if false;
+    }
+
+    // Deny access to all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

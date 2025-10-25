@@ -68,7 +68,7 @@ export default function SplitView({
             messages={messages}
             onSendMessage={onSendMessage}
             isLoading={isLoading}
-            agentName="Doc Whisperer"
+            agentName="Yap AI"
             showPDF={showPDF}
             onTogglePDF={() => setShowPDF(!showPDF)}
             onBackHome={onBackHome}
