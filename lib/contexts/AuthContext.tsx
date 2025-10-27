@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Set persistence to LOCAL (persists across browser tabs and sessions)
-    // This ensures auth state is shared across all subdomains
+    // This ensures auth state is shared across all subdomains in production
     const initAuth = async () => {
       try {
         if (auth) {
@@ -71,6 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, []);
 
+
   const signInWithGoogle = async () => {
     try {
       setError(null);
@@ -79,6 +80,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       await signInWithPopup(auth, googleProvider);
     } catch (err: any) {
+      // Handle user cancellation gracefully
+      if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
+        // User cancelled - this is expected behavior, don't throw
+        console.log('Sign-in cancelled by user');
+        return;
+      }
+
+      // For other errors, set error message and throw
       setError(err.message || 'Failed to sign in');
       throw err;
     }

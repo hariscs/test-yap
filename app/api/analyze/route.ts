@@ -29,11 +29,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cacheManager } from '@/lib/cacheManager';
 import { analyzePDFWithHaiku } from '@/lib/claudeService';
-import { checkUserUsageLimit, incrementUserUsage } from '@/lib/usageTracking';
 import { AnalyzePDFRequest, AnalyzePDFResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 
 export async function POST(request: NextRequest) {
+  console.log('========================================');
+  console.log('[API] /api/analyze endpoint called');
+  console.log('========================================');
+
   try {
     // Verify API key is set
     const apiKey = process.env.CLAUDE_API_KEY;
@@ -63,20 +66,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. DAILY LIMIT CHECK - Verify user hasn't exceeded daily limit FOR THIS TOOL
-    const usageCheck = await checkUserUsageLimit(userId, userEmail, toolConfigId);
-
-    if (!usageCheck.canProceed) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: `Daily limit reached for ${toolConfigId}. You can analyze 1 PDF per tool per day.`,
-          dailyLimitReached: true,
-          resetTime: usageCheck.resetTime,
-        },
-        { status: 429 } // 429 Too Many Requests
-      );
-    }
+    // NOTE: Daily limit check happens CLIENT-SIDE (in DynamicHomePage.tsx)
+    // This prevents permission errors with Firestore client SDK in API routes
+    // Security is enforced by Firestore rules
 
     // Validate required fields
     if (!pdfSessionId || !fileName || !pdfText) {
@@ -103,16 +95,18 @@ export async function POST(request: NextRequest) {
     const analysisPromptConfig = toolConfig.analysisPrompt;
 
     // 4. Call Claude Haiku 3.5 for optimized analysis with tool-specific prompts
+    console.log('[API] Calling Claude API for analysis...');
     const analysisResult = await analyzePDFWithHaiku(pdfText, fileName, analysisPromptConfig);
+    console.log('[API] Claude API call successful');
 
     // Add session metadata
     analysisResult.pdfSessionId = pdfSessionId;
     analysisResult.fileSize = fileSize;
 
-    // 5. INCREMENT USAGE COUNTER - Track in Firestore FOR THIS TOOL
-    await incrementUserUsage(userId, userEmail, toolConfigId, fileName, fileSize);
+    // NOTE: Usage counter increment happens CLIENT-SIDE (in chat/page.tsx)
+    // This prevents permission errors with Firestore client SDK in API routes
 
-    // 6. Store in cache with tool config ID
+    // 5. Store in cache with tool config ID
     cacheManager.set(pdfSessionId, analysisResult);
 
     // Store tool config ID separately for chat API

@@ -29,8 +29,8 @@ export const CLAUDE_MODELS = {
 const CLAUDE_CONFIG = {
   apiVersion: '2023-06-01',
   maxTokens: {
-    analysis: 2000, // Reduced from 8000 for cost savings
-    chat: 300, // Reduced from 400 for tighter responses
+    analysis: 2000, // Enough for complete JSON with summary + 8-12 Q&As
+    chat: 300, // Concise chat responses
   },
   temperature: 0.7, // Balanced creativity and consistency
 };
@@ -163,12 +163,40 @@ Return ONLY the JSON object.`;
       // Try to extract JSON from response (in case Claude added extra text)
       const jsonMatch = content.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
-        analysisResult = JSON.parse(jsonMatch[0]);
+        let jsonString = jsonMatch[0];
+
+        // Try to fix common JSON issues
+        // If JSON is truncated mid-string, try to close it
+        if (!jsonString.endsWith('}')) {
+          // Count open braces
+          const openBraces = (jsonString.match(/\{/g) || []).length;
+          const closeBraces = (jsonString.match(/\}/g) || []).length;
+
+          // Add missing closing braces
+          if (openBraces > closeBraces) {
+            // Close any open strings first
+            if ((jsonString.match(/"/g) || []).length % 2 !== 0) {
+              jsonString += '"';
+            }
+            // Close any open arrays
+            const openBrackets = (jsonString.match(/\[/g) || []).length;
+            const closeBrackets = (jsonString.match(/\]/g) || []).length;
+            if (openBrackets > closeBrackets) {
+              jsonString += ']'.repeat(openBrackets - closeBrackets);
+            }
+            // Close any open objects
+            jsonString += '}'.repeat(openBraces - closeBraces);
+          }
+        }
+
+        analysisResult = JSON.parse(jsonString);
       } else {
         analysisResult = JSON.parse(content);
       }
     } catch (parseError) {
-      throw new Error('Failed to parse Claude response as JSON');
+      console.error('Failed to parse Claude response. Raw content:', content);
+      console.error('Parse error:', parseError);
+      throw new Error(`Failed to parse Claude response as JSON. The response may be incomplete or malformed. Please try again.`);
     }
 
     // Validate response structure
@@ -247,9 +275,9 @@ export async function getChatResponseWithHaiku(
   // Use custom system prompt or default
   const systemPrompt = chatPromptConfig?.systemPromptTemplate
     ? chatPromptConfig.systemPromptTemplate
-        .replace('{fileName}', pdfContext.fileName)
-        .replace('{summary}', pdfContext.summary)
-        .replace('{keyPoints}', keyPointsText)
+      .replace('{fileName}', pdfContext.fileName)
+      .replace('{summary}', pdfContext.summary)
+      .replace('{keyPoints}', keyPointsText)
     : `Answer questions about this PDF concisely.
 
 ${pdfContext.fileName}:

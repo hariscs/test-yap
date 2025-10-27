@@ -12,7 +12,20 @@
       "Bash(lsof -ti:3000)",
       "Bash(find:*)",
       "Bash(npm run build:*)",
-      "Bash(npx tsx:*)"
+      "Bash(npx tsx:*)",
+      "Bash(if [ -f .env.local ])",
+      "Bash(then grep \"CLAUDE_API_KEY\" .env.local)",
+      "Bash(else echo \"No .env.local found\")",
+      "Bash(fi)",
+      "Bash(kill:*)",
+      "Bash(pkill:*)",
+      "Bash(lsof:*)",
+      "Bash(then echo \"=== .env.local exists ===\")",
+      "Bash(else echo \"No .env.local file found\")",
+      "Bash(firebase deploy:*)",
+      "Bash(sudo kill:*)",
+      "Bash(killall:*)",
+      "Bash(PORT=3001 npm run dev:*)"
     ],
     "deny": [],
     "ask": []

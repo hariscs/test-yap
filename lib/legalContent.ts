@@ -251,8 +251,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
 
     terms: {
       lastUpdated: "October 25, 2025",
-      introduction: "Welcome to Legal Clause Finder by YapPDF.ai. These terms govern your use of our legal document analysis tool.",
-      serviceDescription: "Legal Clause Finder is an AI-powered tool designed to help legal professionals identify clauses, understand contract terms, and analyze legal documents. It is NOT a substitute for legal advice from licensed attorneys. Free tier: 1 legal document per day.",
+      introduction: "Welcome to Legal Clause Finder by YapPDF.ai. These terms govern your use of our legal document analysis and chat tool.",
+      serviceDescription: "Legal Clause Finder is an AI-powered tool designed to help legal professionals analyze documents and chat with contracts. Upload documents for instant analysis, then use interactive chat to ask about specific clauses, terms, and obligations. It is NOT a substitute for legal advice from licensed attorneys. Free tier: 1 legal document per day with unlimited chat questions.",
       userResponsibilities: [
         "You must have authorization to upload legal documents",
         "You are responsible for maintaining client confidentiality",
@@ -276,7 +276,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     howItWorks: {
-      introduction: "Legal Clause Finder uses AI to analyze legal documents and identify key clauses. Here's how it protects your confidentiality:",
+      introduction: "Legal Clause Finder uses AI to analyze legal documents and provide interactive chat for Q&A. Here's how it protects your confidentiality:",
       steps: [
         {
           number: 1,
@@ -292,14 +292,14 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
         {
           number: 3,
-          title: "AI Legal Analysis",
+          title: "Get Instant Analysis",
           description: "Our AI specializes in legal documents. It identifies clauses (termination, liability, indemnification), explains terms, and flags unusual provisions.",
           icon: "",
         },
         {
           number: 4,
-          title: "Ask Legal Questions",
-          description: "Ask about specific clauses, obligations, or terms. Get analysis in plain English while maintaining legal precision.",
+          title: "Chat with Your Contract",
+          description: "Use the interactive chat to ask unlimited questions about specific clauses, obligations, deadlines, or terms. Get instant answers in plain English while maintaining legal precision.",
           icon: "",
         },
       ],
@@ -352,6 +352,152 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Secure processing - documents never stored permanently",
       ],
       commitment: "We are committed to making legal document analysis accessible and affordable. However, this tool is NOT a substitute for professional legal advice. Always consult with a licensed attorney for important legal matters. We prioritize your privacy - legal documents are processed in real-time and immediately discarded.",
+    },
+  },
+
+  medical: {
+    privacy: {
+      lastUpdated: "October 25, 2025",
+      introduction: "At Medical Document Analyzer (YapPDF.ai), we take your health information privacy seriously. This policy explains how we handle medical documents and protect your sensitive health data.",
+      dataCollection: [
+        "Email address and name (via Google Sign-In)",
+        "Profile picture (via Google Sign-In)",
+        "Medical document file names and sizes (not the content)",
+        "Usage statistics (number of documents analyzed, timestamps)",
+        "IP address and browser information (for security)",
+      ],
+      dataUsage: [
+        "To provide AI-powered medical document analysis",
+        "To enforce daily usage limits (1 document per day per user)",
+        "To prevent abuse and ensure system availability",
+        "To communicate service updates or security issues",
+        "To analyze aggregate usage patterns (anonymized)",
+      ],
+      dataStorage: "CRITICAL: We do NOT store your medical documents. They are processed in real-time and immediately discarded. Only metadata (file name, size, analysis timestamp) is logged. Your actual medical information never touches our servers permanently.",
+      dataSharing: "We NEVER share your medical documents with third parties. Your health information is processed solely for providing the analysis service and is immediately deleted. We do not sell, rent, or share your medical data with anyone.",
+      userRights: [
+        "Access your profile data and usage history",
+        "Delete your account and all associated metadata",
+        "Request a copy of your data",
+        "Opt-out of email communications",
+        "Report privacy concerns to support@yappdf.ai",
+      ],
+      cookies: "We use essential cookies for authentication and session management. No tracking cookies are used. We do not use cookies to track your medical information.",
+      gdprCompliance: "For EU users: You have the right to data portability, the right to be forgotten, and the right to restrict processing under GDPR. Contact us to exercise these rights.",
+      contactInfo: "For privacy questions or health data concerns, contact: medical-privacy@yappdf.ai",
+    },
+
+    terms: {
+      lastUpdated: "October 25, 2025",
+      introduction: "These Terms of Service govern your use of Medical Document Analyzer, a specialized tool by YapPDF.ai for analyzing medical reports and chatting with health documents.",
+      serviceDescription: "Medical Document Analyzer is a free AI-powered tool that helps you understand medical documents through instant analysis and interactive chat. Upload documents for plain language summaries, then use chat to ask specific questions about your results, test values, diagnoses, and medical terms. This service is educational only and NOT medical advice. Free tier: 1 medical document per day with unlimited chat questions.",
+      userResponsibilities: [
+        "You are responsible for the accuracy of uploaded medical documents",
+        "You must have legal right to upload and analyze the medical documents you submit",
+        "You understand this is an educational tool, NOT medical advice or diagnosis",
+        "You will consult qualified healthcare professionals for all medical decisions",
+        "You will not use this service for emergency medical situations (call 911 instead)",
+        "You will respect daily usage limits (1 document per day)",
+      ],
+      prohibitedUses: [
+        "Do NOT use for medical emergencies - call 911 or seek immediate medical attention",
+        "Do NOT rely on this analysis for medical diagnoses or treatment decisions",
+        "Do NOT upload documents you don't have permission to analyze",
+        "Do NOT use to circumvent professional medical consultations",
+        "Do NOT attempt to exceed daily limits through multiple accounts",
+        "Do NOT upload documents containing others' health information without consent",
+      ],
+      intellectualProperty: "The AI analysis and insights generated are provided for your personal, non-commercial use. You retain rights to your uploaded documents. We claim no ownership of your medical information.",
+      limitationOfLiability: "CRITICAL MEDICAL DISCLAIMER: This service is NOT a substitute for professional medical advice, diagnosis, or treatment. We are NOT liable for any medical decisions made based on our analysis. ALWAYS consult qualified healthcare professionals. Our liability is limited to the amount you paid for the service (which is $0 for free users).",
+      disclaimer: "This service is provided 'as is' without warranties. We do not guarantee medical accuracy. AI analysis may contain errors or misinterpretations. NEVER rely solely on this tool for health decisions. For serious medical concerns, consult licensed healthcare providers immediately.",
+      termination: "We reserve the right to terminate access for users who: (1) violate terms, (2) exceed usage limits, (3) attempt to misuse the service, or (4) use the service for prohibited purposes. You may delete your account at any time.",
+      governingLaw: "These terms are governed by United States law. HIPAA Notice: While we handle health information securely, we are NOT a covered entity under HIPAA. This service does not create a patient-provider relationship.",
+      changes: "We may update these terms with 30 days notice. Continued use after changes constitutes acceptance. For medical documents, we will notify users of any changes affecting health data handling.",
+    },
+
+    howItWorks: {
+      introduction: "Medical Document Analyzer uses AI to analyze health documents and provide interactive chat for medical Q&A. Translate complex medical terminology into clear language and get instant answers to your health questions.",
+      steps: [
+        {
+          number: 1,
+          title: "Upload Your Medical Document",
+          description: "Upload lab results, imaging reports, discharge summaries, or any medical PDF. Your document is processed securely and immediately deleted after analysis.",
+          icon: "",
+        },
+        {
+          number: 2,
+          title: "AI Analyzes Medical Content",
+          description: "Our specialized medical AI reads the document, identifies key findings, abnormal values, diagnoses, and medical terminology. It understands medical context and reference ranges.",
+          icon: "",
+        },
+        {
+          number: 3,
+          title: "Get Plain Language Explanation",
+          description: "Receive a summary with medical terms translated to everyday language, key findings highlighted, and abnormal values explained with their reference ranges.",
+          icon: "",
+        },
+        {
+          number: 4,
+          title: "Chat with Your Health Report",
+          description: "Use the interactive chat to ask unlimited questions about your test results, diagnoses, abnormal values, medical terms, or treatment recommendations. Get clear, compassionate answers instantly in plain language.",
+          icon: "",
+        },
+        {
+          number: 5,
+          title: "Consult Your Healthcare Provider",
+          description: "Use the AI analysis and chat insights to prepare informed questions for your doctor. REMEMBER: This is educational information, not medical advice. Always consult healthcare professionals.",
+          icon: "",
+        },
+      ],
+      technicalDetails: "We use Claude AI (Anthropic) specialized for medical document interpretation. The AI is trained to recognize medical terminology, lab values, diagnostic codes, and clinical language. Processing is HIPAA-conscious with immediate document deletion.",
+      security: "CRITICAL SECURITY: Your medical documents are encrypted in transit (TLS), processed in secure cloud infrastructure, and IMMEDIATELY deleted after analysis. We never store medical document content. Only metadata (file name, timestamp) is logged.",
+      limitations: "IMPORTANT LIMITATIONS: (1) AI may misinterpret complex medical language, (2) Cannot replace professional medical judgment, (3) May not catch all abnormalities, (4) Limited to text-based analysis (cannot analyze medical images), (5) Not suitable for emergency medical situations. ALWAYS verify with healthcare professionals.",
+    },
+
+    disclaimer: {
+      introduction: "MEDICAL DISCLAIMER: Medical Document Analyzer is an educational tool for understanding medical documents. It is NOT medical advice, diagnosis, or treatment.",
+      noWarranty: "This service is provided WITHOUT ANY WARRANTY regarding medical accuracy. We do not guarantee that AI interpretations are medically correct or complete. Healthcare is complex - AI analysis may miss critical details.",
+      accuracyLimitation: "While we strive for accuracy, AI analysis of medical documents may contain errors, misinterpretations, or incomplete information. Medical terminology is complex and context-dependent. Always verify with qualified healthcare professionals.",
+      professionalAdviceWarning: "CRITICAL: This tool does NOT replace consultation with licensed healthcare providers. NEVER make medical decisions based solely on this analysis. For diagnoses, treatment, or medical advice, consult doctors, nurses, or other qualified healthcare professionals. In emergencies, call 911 immediately.",
+      liabilityLimitation: "We are NOT liable for medical decisions, diagnoses, or outcomes based on our analysis. You assume all risks associated with using this educational tool. Our total liability is limited to $0 (the cost of the free service).",
+      externalLinks: "We may provide educational links about medical conditions. These are for information only and do not constitute medical recommendations. Consult healthcare providers before acting on any medical information.",
+    },
+
+    contact: {
+      introduction: "Questions about medical document analysis? We're here to help (but remember, we're not doctors!):",
+      email: "medical-support@yappdf.ai",
+      responseTime: "We respond within 24-48 hours for technical issues. For MEDICAL EMERGENCIES, do NOT contact us - call 911 or seek immediate medical attention.",
+      supportedIssues: [
+        "Technical issues with document upload or analysis",
+        "Questions about how the medical AI works",
+        "Privacy concerns regarding health documents",
+        "Feature requests for medical document analysis",
+        "General inquiries (non-medical)",
+        "Partnership or healthcare institution licensing",
+      ],
+    },
+
+    about: {
+      introduction: "Understand Your Medical Documents",
+      mission: "Making medical information accessible to patients through AI-powered analysis and plain language translation.",
+      whatWeDo: "We use advanced AI to analyze medical PDFs, translate medical jargon into everyday language, and help patients understand their lab results, imaging reports, and health documents.",
+      whyWeExist: "Medical reports are filled with complex terminology that patients struggle to understand. We built this tool so you can quickly grasp your health information, prepare informed questions for your doctor, and feel more empowered in your healthcare journey.",
+      whoItsFor: [
+        "Patients trying to understand their lab results and medical reports",
+        "Family members helping loved ones navigate health documents",
+        "Individuals preparing questions before doctor appointments",
+        "Healthcare advocates and patient navigators",
+        "Anyone who wants to better understand their health information",
+      ],
+      features: [
+        "AI-powered medical document analysis",
+        "Medical terminology translation to plain language",
+        "Key findings and abnormal values highlighting",
+        "Reference ranges and context for test results",
+        "100% free with daily usage limits",
+        "HIPAA-conscious processing - documents immediately deleted",
+      ],
+      commitment: "We are committed to patient education and health literacy. However, this tool is NOT a substitute for professional medical advice. ALWAYS consult qualified healthcare providers for medical decisions. In emergencies, call 911 immediately. We prioritize your privacy - medical documents are processed in real-time and immediately discarded to protect your health information.",
     },
   },
 };

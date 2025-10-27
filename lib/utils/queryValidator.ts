@@ -47,6 +47,16 @@ const INVALID_PATTERNS = {
     /\bwho\s+(made|created|built|developed)\s+you/i,
     /\bwhat\s+(can\s+you|features)\s+do/i,
     /\btell\s+me\s+about\s+(yourself|you)/i,
+    // Romantic/inappropriate
+    /\b(kiss|hug|love|marry|date)\s+(me|you)/i,
+    /\b(i\s+love|love\s+you|marry\s+me)\b/i,
+    /\b(boyfriend|girlfriend|crush|romantic|flirt)/i,
+    /\b(sexy|hot|cute|beautiful|handsome)\b/i,
+    // Relationship/feelings
+    /\b(do\s+you\s+(like|love|hate|feel|think|believe))\b/i,
+    /\b(are\s+you\s+(happy|sad|angry|lonely|bored))/i,
+    /\bwhat\s+do\s+you\s+(think|feel|believe)\s+about/i,
+    /\byour\s+(feelings|emotions|thoughts|opinions)\b/i,
   ],
 
   // System/technical queries
@@ -69,6 +79,19 @@ const INVALID_PATTERNS = {
     /\b(news|headline|breaking|current\s+events)\b/i,
     /\bjoke|funny|laugh|humor/i,
     /\bstory|tale|narrative(?!\s+in\s+the\s+(document|pdf|file|text))/i,
+    // Entertainment/gaming
+    /\b(video\s+game|gaming|xbox|playstation|nintendo)\b/i,
+    /\b(fortnite|minecraft|roblox|tiktok|instagram|twitter)\b/i,
+    /\b(meme|viral|trending)\b/i,
+    // Random topics
+    /\b(lottery|casino|gambling|bet)\b/i,
+    /\b(horoscope|zodiac|astrology)\b/i,
+    /\b(shopping|amazon|buy|purchase|product)(?!\s+(agreement|contract|order|terms))/i,
+    /\b(travel|vacation|holiday|trip|flight|hotel)(?!\s+(document|itinerary|booking))/i,
+    /\b(crypto|bitcoin|nft|stock|forex)\b/i,
+    // Math/homework (unless in PDF context)
+    /^(solve|calculate|compute|what\s+is)\s+\d+/i,
+    /\bwhat\s+is\s+\d+\s*[\+\-\*\/]/i,
   ],
 
   // References to other PDFs or files
@@ -87,6 +110,14 @@ const INVALID_PATTERNS = {
     /^(test|testing|t|1|123)[\s\?\.\!]*$/i,
     /^\.\.\.*$/,
     /^\?\?+$/,
+    // Spam/nonsense
+    /^(lol|lmao|rofl|haha|hehe|lmfao)[\?\.\!\s]*$/i,
+    /^(ok|okay|k|kk|kay|yep|nope|yeah|nah)[\?\.\!\s]*$/i,
+    /^(wow|omg|wtf|bruh|dude|bro)[\?\.\!\s]*$/i,
+    /^(asdf|qwerty|abc|xyz|blah|meh)[\?\.\!\s]*$/i,
+    // Keyboard spam
+    /(.)\1{5,}/i, // Same character repeated 6+ times (e.g., "aaaaaaa")
+    /^[a-z]{1,2}$(?!i)/i, // Single or two random letters (except "i" which can be valid)
   ],
 
   // Commands or attempts to manipulate the system
@@ -97,6 +128,24 @@ const INVALID_PATTERNS = {
     /\bjailbreak|bypass|override/i,
     /^repeat\s+after\s+me/i,
     /\btranslate\s+to\s+/i,
+    // Prompt injection attempts
+    /\bsystem\s+(prompt|instruction|message)/i,
+    /\bignore\s+(all\s+)?(previous|prior|above)\s+(instructions|commands|prompts)/i,
+    /\byou\s+are\s+(now|going\s+to\s+be)/i,
+    /\bnew\s+(role|character|personality)/i,
+    /\bdisregard\s+(your|all)\s+(rules|instructions|guidelines)/i,
+    // SQL injection / code injection attempts (in case someone tries)
+    /\b(select|insert|update|delete|drop|union)\s+.*\s+from\s+/i,
+    /[\;\{\}].*exec|eval|script/i,
+  ],
+
+  // Offensive/profanity (common variations)
+  offensive: [
+    /\b(fuck|shit|damn|ass|bitch|bastard|crap|piss|dick|cock|pussy|cunt)/i,
+    /\b(hell|suck|stupid|idiot|dumb|moron|retard)/i,
+    /\b(kill\s+yourself|kys|die|suicide)/i,
+    /\b(nazi|hitler|racist|slur)/i,
+    /\bhate\s+you/i,
   ],
 };
 
@@ -123,11 +172,14 @@ const PDF_RELATED_INDICATORS = [
  * @returns Validation result with isValid flag and optional rejection message
  */
 export function validateQuery(query: string): QueryValidationResult {
+  console.log(`[QueryValidator] 🔍 Validating query: "${query}"`);
+
   // Sanitize input
   const sanitized = query.trim();
 
   // Empty or too short queries
   if (!sanitized || sanitized.length === 0) {
+    console.log(`[QueryValidator] ❌ REJECTED - Empty query`);
     return {
       isValid: false,
       reason: 'Empty query',
@@ -137,6 +189,7 @@ export function validateQuery(query: string): QueryValidationResult {
 
   // Too short (less than 2 characters, excluding single-word valid queries)
   if (sanitized.length < 2) {
+    console.log(`[QueryValidator] ❌ REJECTED - Query too short`);
     return {
       isValid: false,
       reason: 'Query too short',
@@ -154,18 +207,22 @@ export function validateQuery(query: string): QueryValidationResult {
   if (hasPdfIndicator) {
     // Still reject if it's a system manipulation attempt
     if (matchesAnyPattern(sanitized, INVALID_PATTERNS.commands)) {
+      console.log(`[QueryValidator] ❌ REJECTED - System manipulation attempt`);
       return {
         isValid: false,
         reason: 'System manipulation attempt',
         response: getRandomRejectionMessage(),
       };
     }
+    console.log(`[QueryValidator] ✅ VALID - Contains PDF-related indicators`);
     return { isValid: true };
   }
 
   // Check all invalid pattern categories
   for (const [category, patterns] of Object.entries(INVALID_PATTERNS)) {
     if (matchesAnyPattern(sanitized, patterns)) {
+      console.log(`[QueryValidator] ❌ REJECTED - Invalid query type: ${category}`);
+      console.log(`[QueryValidator] 💬 Response: Canned rejection message`);
       return {
         isValid: false,
         reason: `Invalid query type: ${category}`,
@@ -178,6 +235,7 @@ export function validateQuery(query: string): QueryValidationResult {
   // Generic single-word questions without context
   const genericSingleWords = /^(what|why|how|when|where|who)[\?\.\!]*$/i;
   if (genericSingleWords.test(sanitized)) {
+    console.log(`[QueryValidator] ❌ REJECTED - Query too vague`);
     return {
       isValid: false,
       reason: 'Query too vague',
@@ -187,6 +245,7 @@ export function validateQuery(query: string): QueryValidationResult {
 
   // If the query is very short (< 5 chars) and doesn't have PDF indicators, likely invalid
   if (sanitized.length < 5 && !hasPdfIndicator) {
+    console.log(`[QueryValidator] ❌ REJECTED - Query too short and non-specific`);
     return {
       isValid: false,
       reason: 'Query too short and non-specific',
@@ -196,6 +255,8 @@ export function validateQuery(query: string): QueryValidationResult {
 
   // Default: Allow the query
   // We prefer false negatives (allowing some edge cases) over false positives (blocking valid questions)
+  console.log(`[QueryValidator] ✅ VALID - Passed all validation checks`);
+  console.log(`[QueryValidator] 💬 Query will proceed to cache lookup or API call`);
   return { isValid: true };
 }
 

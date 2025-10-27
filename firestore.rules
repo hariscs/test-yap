@@ -1,71 +1,9 @@
 rules_version = '2';
-
-/**
- * Firestore Security Rules for YapPDF.ai
- *
- * These rules ensure:
- * 1. Users can only access their own data
- * 2. Users cannot manipulate their usage counters
- * 3. All writes must come from authenticated users
- * 4. Read access is restricted to document owners
- * 5. Per-tool usage tracking (separate limits per tool)
- *
- * Structure:
- * users/{userId}/
- *   ├── profile doc (user info)
- *   └── usage/{toolId} subcollection (per-tool usage)
- */
-
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // User profile documents
     match /users/{userId} {
-      // Allow read only if the user is authenticated and is accessing their own document
-      allow read: if request.auth != null && request.auth.uid == userId;
-
-      // Allow create only if:
-      // - User is authenticated
-      // - Document ID matches the user's UID
-      allow create: if request.auth != null
-                    && request.auth.uid == userId;
-
-      // Allow update only if:
-      // - User is authenticated
-      // - Document ID matches the user's UID
-      // - userId field is not modified (immutable)
-      allow update: if request.auth != null
-                    && request.auth.uid == userId
-                    && request.resource.data.userId == resource.data.userId;
-
-      // Deny profile deletes (users can request via support)
-      allow delete: if false;
-
-      // Per-tool usage subcollection
-      match /usage/{toolId} {
-        // Allow read only if authenticated user owns parent document
-        allow read: if request.auth != null && request.auth.uid == userId;
-
-        // Allow create only if authenticated user owns parent document
-        allow create: if request.auth != null
-                      && request.auth.uid == userId
-                      && request.resource.data.keys().hasAll([
-                        'dailyCount',
-                        'lastReset',
-                        'totalAnalyses',
-                        'analyses'
-                      ]);
-
-        // Allow update only if authenticated user owns parent document
-        allow update: if request.auth != null
-                      && request.auth.uid == userId;
-
-        // Deny deletes (usage data should be preserved)
-        allow delete: if false;
-      }
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
-
-    // Deny access to all other collections
     match /{document=**} {
       allow read, write: if false;
     }

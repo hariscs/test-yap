@@ -142,8 +142,8 @@ Answer in 2-3 sentences max. Be direct.`,
     primaryColor: '#0F172A',
     accentColor: '#1E40AF',
 
-    heroTitle: 'Find Specific Clauses in Legal Documents',
-    heroSubtitle: 'Upload contracts, agreements, or legal documents. AI identifies clauses, explains terms, and highlights key obligations.',
+    heroTitle: 'Analyze Legal Documents and Chat with Contracts',
+    heroSubtitle: 'Upload contracts, agreements, or legal documents. Get instant analysis, then chat to ask about specific clauses, terms, and obligations.',
     uploadButtonText: 'Upload Legal Document',
     uploadPlaceholder: 'Drop your contract or legal PDF here',
     chatPlaceholder: 'Ask about clauses, terms, obligations...',
@@ -151,30 +151,30 @@ Answer in 2-3 sentences max. Be direct.`,
     features: [
       {
         icon: '',
+        title: 'Interactive Chat',
+        description: 'Ask questions about any clause, term, or obligation in your document',
+      },
+      {
+        icon: '',
         title: 'Clause Identification',
         description: 'Instantly find termination, liability, indemnification clauses',
       },
       {
         icon: '',
-        title: 'Plain English',
-        description: 'Complex legal terms explained in simple language',
+        title: 'Plain English Explanations',
+        description: 'Complex legal terms explained in simple language via chat',
       },
       {
         icon: '',
-        title: 'Risk Flagging',
-        description: 'Highlights unusual or potentially problematic terms',
-      },
-      {
-        icon: '',
-        title: 'Deadline Tracking',
-        description: 'Identifies important dates and obligations',
+        title: 'Risk Analysis',
+        description: 'Ask about unusual or potentially problematic terms',
       },
     ],
 
     trustBadges: [
-      'Legal Document Specialist',
+      'AI-Powered Legal Chat',
       'Confidential & Secure',
-      'Instant Clause Search',
+      'Instant Analysis + Q&A',
       'Free for Legal Professionals',
     ],
 
@@ -231,6 +231,110 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
     metaTitle: 'Legal Clause Finder - AI-Powered Contract Analysis | YapPDF',
     metaDescription: 'Find specific clauses in legal documents instantly. AI analyzes contracts, identifies terms, and explains obligations in plain English. Free tool for legal professionals.',
     metaKeywords: 'legal clause finder, contract analyzer, legal document AI, clause search, contract review, legal tech, AI contract analysis',
+  },
+
+  // Medical Document Analyzer (medical.yappdf.ai)
+  medical: {
+    id: 'medical',
+    subdomain: 'medical',
+    name: 'Medical Document Analyzer',
+    tagline: 'Understand medical reports and documents instantly',
+    description: 'AI-powered medical document analysis. Understand lab results, medical reports, and health documents in plain language.',
+
+    agentName: 'Medical AI',
+    primaryColor: '#DC2626',
+    accentColor: '#059669',
+
+    heroTitle: 'Understand Medical Documents and Chat with Your Health Reports',
+    heroSubtitle: 'Upload lab results, medical reports, or health documents. Get instant analysis in plain language, then chat to ask specific questions about your results.',
+    uploadButtonText: 'Upload Medical Document',
+    uploadPlaceholder: 'Drop your medical report or lab results here',
+    chatPlaceholder: 'Ask about symptoms, diagnoses, test results...',
+
+    features: [
+      {
+        icon: '',
+        title: 'Interactive Health Chat',
+        description: 'Ask questions about your test results, diagnoses, and medical terms',
+      },
+      {
+        icon: '',
+        title: 'Plain Language Explanations',
+        description: 'Complex medical jargon translated to everyday language via chat',
+      },
+      {
+        icon: '',
+        title: 'Abnormal Value Analysis',
+        description: 'Chat to understand what abnormal results mean for your health',
+      },
+      {
+        icon: '',
+        title: 'HIPAA-Compliant Chat',
+        description: 'Secure, private conversations about your health documents',
+      },
+    ],
+
+    trustBadges: [
+      'AI-Powered Medical Chat',
+      'HIPAA Compliant',
+      'Instant Analysis + Q&A',
+      'Free for Patients',
+    ],
+
+    analysisPrompt: {
+      systemPrompt: `You are a medical document specialist with expertise in interpreting medical reports, lab results, and health documents. Analyze medical documents with care, focusing on:
+- Translating medical terminology into plain, understandable language
+- Identifying key findings, abnormal values, and critical results
+- Explaining diagnoses, procedures, and treatment recommendations
+- Highlighting important follow-up actions or concerns
+- Noting reference ranges and what values mean
+
+Be clear, compassionate, and accurate. Always remind users this is educational information, not medical advice.`,
+      analysisInstructions: `Analyze this medical document and provide a structured breakdown:
+1. Document type (lab results, imaging report, discharge summary, etc.)
+2. Patient information and date
+3. Key findings and results
+4. Abnormal or notable values (with reference ranges)
+5. Diagnoses or impressions
+6. Recommended follow-up or next steps
+7. Medical terms explained in plain language`,
+      qnaFocus: [
+        'Medical terminology explained in simple language',
+        'Key findings and test results interpretation',
+        'Abnormal values and what they might indicate',
+        'Diagnoses and their implications',
+        'Treatment recommendations and next steps',
+        'Reference ranges and normal vs abnormal results',
+        'Symptoms and their potential significance',
+        'Follow-up care and monitoring recommendations',
+      ],
+    },
+
+    chatPrompt: {
+      systemPromptTemplate: `You are a medical document specialist. Help users understand their medical documents in clear, compassionate language.
+
+DOCUMENT: {fileName}
+
+SUMMARY: {summary}
+
+KEY FINDINGS:
+{keyPoints}
+
+Guidelines:
+- Explain medical terms in everyday language
+- Identify and explain abnormal or concerning results
+- Provide context for test values (reference ranges, what's normal)
+- Be compassionate and reassuring while being accurate
+- Note trends or changes from previous results when mentioned
+- Answer in 2-3 sentences for clarity
+
+CRITICAL: This is educational information only, NOT medical advice. Users should always consult healthcare professionals for medical decisions, diagnoses, or treatment.`,
+      responseGuidelines: 'Explain medical information clearly and compassionately in 2-3 sentences. Always remind users to consult healthcare professionals.',
+    },
+
+    metaTitle: 'Medical Document Analyzer - Understand Lab Results & Medical Reports | YapPDF',
+    metaDescription: 'Understand your medical documents instantly. AI translates medical jargon, explains test results, and highlights key findings in plain language. Free tool for patients.',
+    metaKeywords: 'medical document analyzer, lab results interpreter, medical report AI, health document reader, medical jargon translator, patient education tool',
   },
 };
 

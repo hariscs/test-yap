@@ -9,7 +9,9 @@ import LimitModal from './LimitModal';
 import { COLORS, GRADIENTS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { validatePDF } from '@/lib/pdfHelper';
+import { extractPDFText } from '@/lib/pdfExtractor';
 import { getToolConfigClient, getOtherTools, type ToolConfig } from '@/lib/toolConfigs';
+import { checkUserUsageLimit } from '@/lib/usageTracking';
 
 export default function DynamicHomePage() {
   const { user, loading } = useAuth();
@@ -27,6 +29,12 @@ export default function DynamicHomePage() {
     pageCount?: number;
     resetTime?: string;
   }>({});
+
+  // Store pending file for retry after authentication
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+
+  // Store selected file (after validation, waiting for user to click Start Conversation)
+  const [file, setFile] = useState<File | null>(null);
 
   // Load tool configuration on mount
   useEffect(() => {
@@ -55,61 +63,137 @@ export default function DynamicHomePage() {
     }
   }, []);
 
+  // Auto-retry file validation after user signs in
+  useEffect(() => {
+    if (user && pendingFile && !loading) {
+      // User just signed in and we have a pending file
+      setShowAuthModal(false);
+      // Small delay to ensure modal closes smoothly
+      setTimeout(async () => {
+        // Validate and set the file
+        const validation = await validatePDF(pendingFile);
+        if (validation.valid) {
+          setFile(pendingFile);
+        } else {
+          // Show limit modal if validation fails
+          if (validation.details?.fileSize && validation.details.fileSize > validation.details.maxFileSize) {
+            setLimitType('fileSize');
+            setLimitDetails({ fileSize: validation.details.fileSize });
+          } else if (validation.details?.pageCount && validation.details.pageCount > validation.details.maxPages) {
+            setLimitType('pageCount');
+            setLimitDetails({ pageCount: validation.details.pageCount });
+          }
+          setShowLimitModal(true);
+        }
+        setPendingFile(null);
+      }, 300);
+    }
+  }, [user, pendingFile, loading]);
+
   const handleFileUpload = async (uploadedFile: File) => {
-    // Check if user is authenticated
+    // STEP 1: Check if user is authenticated
     if (!user) {
+      // Store the file for retry after sign-in
+      setPendingFile(uploadedFile);
       setShowAuthModal(true);
       return;
     }
 
-    // Validate PDF constraints (2MB, 3 pages)
-    const validation = await validatePDF(uploadedFile);
+    // STEP 2: Check daily usage limit BEFORE any file processing
+    const usageCheck = await checkUserUsageLimit(
+      user.uid,
+      user.email || '',
+      toolConfig?.id || 'general'
+    );
 
-    if (!validation.valid) {
-      // Show appropriate limit modal
-      if (validation.details?.fileSize && validation.details.fileSize > validation.details.maxFileSize) {
-        setLimitType('fileSize');
-        setLimitDetails({
-          fileSize: validation.details.fileSize,
-        });
-      } else if (validation.details?.pageCount && validation.details.pageCount > validation.details.maxPages) {
-        setLimitType('pageCount');
-        setLimitDetails({
-          pageCount: validation.details.pageCount,
-        });
-      }
+    if (!usageCheck.canProceed) {
+      console.log('Daily limit reached for tool:', toolConfig?.id);
+      setLimitType('daily');
+      setLimitDetails({ resetTime: usageCheck.resetTime });
       setShowLimitModal(true);
       return;
     }
 
+    console.log(`User can proceed. Remaining analyses for ${toolConfig?.id}:`, usageCheck.remainingAnalyses);
 
-    // Show modal and animate through stages
+    // STEP 3: Show uploading modal and start file processing
     setShowModal(true);
     setModalStage('uploading');
     setModalProgress(0);
 
-    // Simulate upload progress
-    for (let i = 0; i <= 100; i += 10) {
-      await new Promise(resolve => setTimeout(resolve, 100));
-      setModalProgress(i);
+    try {
+      // Validate PDF constraints (2MB, 3 pages)
+      setModalProgress(20);
+      const validation = await validatePDF(uploadedFile);
+
+      if (!validation.valid) {
+        // Hide modal and show limit modal
+        setShowModal(false);
+
+        if (validation.details?.fileSize && validation.details.fileSize > validation.details.maxFileSize) {
+          setLimitType('fileSize');
+          setLimitDetails({ fileSize: validation.details.fileSize });
+        } else if (validation.details?.pageCount && validation.details.pageCount > validation.details.maxPages) {
+          setLimitType('pageCount');
+          setLimitDetails({ pageCount: validation.details.pageCount });
+        }
+        setShowLimitModal(true);
+        return;
+      }
+
+      // Extract PDF text and show progress
+      setModalProgress(40);
+      const pdfText = await extractPDFText(uploadedFile);
+      setModalProgress(70);
+
+      // Convert file to base64 for sessionStorage
+      const reader = new FileReader();
+      const fileDataPromise = new Promise<string>((resolve) => {
+        reader.onloadend = () => {
+          const base64 = (reader.result as string).split(',')[1];
+          resolve(base64);
+        };
+        reader.readAsDataURL(uploadedFile);
+      });
+
+      const fileData = await fileDataPromise;
+      setModalProgress(90);
+
+      // Store file data in sessionStorage for chat page
+      sessionStorage.setItem('pdfFileName', uploadedFile.name);
+      sessionStorage.setItem('pdfFileSize', uploadedFile.size.toString());
+      sessionStorage.setItem('pdfFileData', fileData);
+      sessionStorage.setItem('pdfText', pdfText);
+
+      setModalProgress(100);
+
+      // Small delay to show 100% completion
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // Hide modal and show Start Conversation button
+      setShowModal(false);
+      setFile(uploadedFile);
+
+    } catch (error: any) {
+      console.error('Upload error:', error);
+      setShowModal(false);
+      alert(error.message || 'Failed to process PDF. Please try again.');
+    }
+  };
+
+  const handleStartConversation = () => {
+    if (!file || !user) {
+      console.error('Missing file or user:', { file: !!file, user: !!user });
+      alert('Please ensure you are signed in and have uploaded a file.');
+      return;
     }
 
-    // Move to processing stage
-    setModalStage('processing');
-    setModalProgress(0);
+    // Store user info for chat page to use in API call
+    sessionStorage.setItem('userId', user.uid);
+    sessionStorage.setItem('userEmail', user.email || '');
 
-    // Simulate processing progress
-    for (let i = 0; i <= 100; i += 10) {
-      await new Promise(resolve => setTimeout(resolve, 100));
-      setModalProgress(i);
-    }
-
-    // Complete
-    setModalStage('complete');
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    // Hide modal
-    setShowModal(false);
+    // Redirect to chat page immediately - it will handle the analysis with "AI is analyzing" view
+    window.location.href = '/chat';
   };
 
 
@@ -202,6 +286,34 @@ export default function DynamicHomePage() {
             {/* Upload Section */}
             <div className="max-w-2xl mx-auto">
               <UploadBox onFileUpload={handleFileUpload} />
+
+              {/* Show file success and Start Conversation button after upload */}
+              {file && !showModal && (
+                <div className="mt-6 space-y-4 animate-fade-in">
+                  {/* File Success Message */}
+                  <div className="flex items-center justify-center gap-2">
+                    <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <p className="text-sm font-medium" style={{ color: COLORS.accent }}>
+                      PDF loaded: {file.name}
+                    </p>
+                  </div>
+
+                  {/* Start Conversation Button */}
+                  <div className="flex justify-center">
+                    <button
+                      onClick={handleStartConversation}
+                      className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-3"
+                    >
+                      <span className="text-lg">Start Conversation</span>
+                      <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -306,7 +418,10 @@ export default function DynamicHomePage() {
 
         <AuthModal
           isOpen={showAuthModal}
-          onClose={() => setShowAuthModal(false)}
+          onClose={() => {
+            setShowAuthModal(false);
+            setPendingFile(null); // Clear pending file if user cancels
+          }}
         />
 
         <LimitModal

@@ -138,7 +138,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href={currentSubdomain ? `/${currentSubdomain}${LEGAL_PAGES.privacy}` : LEGAL_PAGES.privacy}
+                  href={LEGAL_PAGES.privacy}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -147,7 +147,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={currentSubdomain ? `/${currentSubdomain}${LEGAL_PAGES.terms}` : LEGAL_PAGES.terms}
+                  href={LEGAL_PAGES.terms}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -156,7 +156,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={currentSubdomain ? `/${currentSubdomain}${LEGAL_PAGES.disclaimer}` : LEGAL_PAGES.disclaimer}
+                  href={LEGAL_PAGES.disclaimer}
                   className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>

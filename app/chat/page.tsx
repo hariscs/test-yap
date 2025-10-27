@@ -85,7 +85,10 @@ export default function ChatPage() {
     const storedFileName = sessionStorage.getItem('pdfFileName');
     const storedFileSize = sessionStorage.getItem('pdfFileSize');
     const storedFileData = sessionStorage.getItem('pdfFileData');
+    const storedPdfText = sessionStorage.getItem('pdfText');
     const storedQuestion = sessionStorage.getItem('initialQuestion');
+    const storedUserId = sessionStorage.getItem('userId');
+    const storedUserEmail = sessionStorage.getItem('userEmail');
 
     if (storedFileName && storedFileSize && storedFileData) {
       // Reconstruct the File object from stored data
@@ -109,8 +112,15 @@ export default function ChatPage() {
         setInitialQuestion(storedQuestion);
       }
 
-      // Start PDF analysis
-      analyzePDF(reconstructedFile, sessionId, storedQuestion || '');
+      // Start PDF analysis (pass stored pdfText and user info to avoid re-extraction)
+      analyzePDF(
+        reconstructedFile,
+        sessionId,
+        storedQuestion || '',
+        storedPdfText || null,
+        storedUserId || null,
+        storedUserEmail || null
+      );
     } else {
       // No file found, redirect to home
       router.push('/');
@@ -118,9 +128,16 @@ export default function ChatPage() {
   }, [toolConfig]);
 
   /**
-   * Analyze PDF with Claude Sonnet 4.5 and cache results
+   * Analyze PDF with Claude and cache results
    */
-  const analyzePDF = async (pdfFile: File, sessionId: string, initialQ: string) => {
+  const analyzePDF = async (
+    pdfFile: File,
+    sessionId: string,
+    initialQ: string,
+    storedPdfText: string | null = null,
+    storedUserId: string | null = null,
+    storedUserEmail: string | null = null
+  ) => {
     setIsAnalyzing(true);
 
     try {
@@ -130,8 +147,14 @@ export default function ChatPage() {
         throw new Error(validation.error);
       }
 
-      // Extract text from PDF using client-side utility
-      const pdfText = await extractPDFText(pdfFile);
+      // Use stored pdfText if available, otherwise extract
+      const pdfText = storedPdfText || await extractPDFText(pdfFile);
+
+      // Use stored user info if available, otherwise fall back to user object
+      const userId = storedUserId || user?.uid;
+      const userEmail = storedUserEmail || user?.email;
+
+      console.log('Calling /api/analyze with:', { userId, userEmail, sessionId });
 
       // Call analyze endpoint with extracted text and user auth info
       const response = await fetch('/api/analyze', {
@@ -144,8 +167,8 @@ export default function ChatPage() {
           fileName: pdfFile.name,
           fileSize: pdfFile.size,
           pdfText,
-          userId: user?.uid,
-          userEmail: user?.email,
+          userId,
+          userEmail,
           toolConfigId: toolConfig?.id || 'general',
         }),
       });
@@ -164,6 +187,22 @@ export default function ChatPage() {
       }
 
       if (result.success && result.data) {
+        // INCREMENT USAGE COUNTER (client-side after successful analysis)
+        console.log('[Chat] Analysis successful, incrementing usage counter...');
+        const { incrementUserUsage } = await import('@/lib/usageTracking');
+        const incrementResult = await incrementUserUsage(
+          userId,
+          userEmail,
+          toolConfig?.id || 'general',
+          pdfFile.name,
+          pdfFile.size
+        );
+        if (incrementResult.success) {
+          console.log('[Chat] ✅ Usage counter incremented');
+        } else {
+          console.error('[Chat] ⚠️ Failed to increment counter:', incrementResult.error);
+        }
+
         // Store summary
         setSummary(result.data.summary);
 
@@ -266,11 +305,37 @@ export default function ChatPage() {
 
   /**
    * Handle clicking a suggested question
-   * Rotates to show new questions from the pool
+   * Directly uses the cached answer instead of going through API
    */
   const handleSuggestedQuestion = (question: string) => {
-    // Send the message
-    handleSendMessage(question);
+    console.log(`[Chat] 📌 Suggested question clicked: "${question}"`);
+
+    // Find the Q&A pair from all questions
+    const qnaPair = allQuestions.find(q => q.question === question);
+
+    if (qnaPair) {
+      console.log(`[Chat] ✅ Using cached answer directly (no API call needed)`);
+
+      // Add user message
+      const userMessage: Message = {
+        id: Date.now().toString(),
+        role: 'user',
+        content: question,
+      };
+
+      // Add assistant response with cached answer
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: qnaPair.answer,
+      };
+
+      setMessages(prev => [...prev, userMessage, assistantMessage]);
+    } else {
+      // Fallback: send through normal flow (shouldn't happen)
+      console.warn(`[Chat] ⚠️ Q&A pair not found, falling back to normal flow`);
+      handleSendMessage(question);
+    }
 
     // After a short delay, rotate to show new questions
     setTimeout(() => {

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Menu, X, LogOut, User } from 'lucide-react';
+import { Sparkles, Menu, X, LogOut, User, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG, COLORS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 
@@ -12,6 +12,7 @@ export default function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [showSignOutModal, setShowSignOutModal] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,16 +47,30 @@ export default function NavBar() {
     }
   };
 
-  const handleSignOut = async () => {
+  const handleSignOutClick = () => {
+    setShowSignOutModal(true);
+    setIsProfileOpen(false);
+  };
+
+  const confirmSignOut = async () => {
     try {
       await signOut();
-      setIsProfileOpen(false);
+      setShowSignOutModal(false);
+
+      // Refresh the page to reset all state
+      window.location.reload();
     } catch (error) {
       console.error('Sign out error:', error);
+      setShowSignOutModal(false);
     }
   };
 
+  const cancelSignOut = () => {
+    setShowSignOutModal(false);
+  };
+
   return (
+    <>
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
@@ -158,7 +173,7 @@ export default function NavBar() {
                         {/* Menu Items */}
                         <div className="py-1">
                           <button
-                            onClick={handleSignOut}
+                            onClick={handleSignOutClick}
                             className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 transition-colors"
                           >
                             <LogOut className="w-4 h-4" />
@@ -275,7 +290,7 @@ export default function NavBar() {
                 {user ? (
                   <button
                     onClick={() => {
-                      handleSignOut();
+                      handleSignOutClick();
                       setIsMenuOpen(false);
                     }}
                     className="w-full mt-4 px-6 py-3 rounded-xl font-semibold font-display text-center text-gray-700 bg-gray-100 hover:bg-gray-200 shadow-lg flex items-center justify-center gap-2 transition-colors"
@@ -301,5 +316,53 @@ export default function NavBar() {
         </div>
       </div>
     </nav>
+
+      {/* Sign Out Confirmation Modal - Rendered outside nav for proper centering */}
+      {showSignOutModal && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center animate-fade-in">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={cancelSignOut}
+          />
+
+          {/* Modal Content */}
+          <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8 animate-scale-in z-10">
+            {/* Icon */}
+            <div className="flex justify-center mb-6">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-100 to-orange-100 flex items-center justify-center">
+                <AlertCircle className="w-8 h-8 text-red-600" />
+              </div>
+            </div>
+
+            {/* Title */}
+            <h3 className="text-2xl font-bold text-gray-900 text-center mb-3">
+              Sign Out?
+            </h3>
+
+            {/* Message */}
+            <p className="text-gray-600 text-center mb-8">
+              Are you sure you want to sign out? Your current session will end and the page will refresh.
+            </p>
+
+            {/* Buttons */}
+            <div className="flex gap-3">
+              <button
+                onClick={cancelSignOut}
+                className="flex-1 px-6 py-3 rounded-xl font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmSignOut}
+                className="flex-1 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 shadow-lg hover:shadow-xl transition-all"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

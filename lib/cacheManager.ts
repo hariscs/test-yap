@@ -47,6 +47,9 @@ class CacheManager {
       data,
       expiresAt,
     });
+
+    console.log(`[CacheManager] ✅ STORED analysis for session: ${sessionId}`);
+    console.log(`[CacheManager] 📊 Cached ${data.qnaSet.length} Q&A pairs`);
   }
 
   /**
@@ -58,15 +61,18 @@ class CacheManager {
     const entry = this.cache.get(sessionId);
 
     if (!entry) {
+      console.log(`[CacheManager] ❌ MISS - No cache entry for session: ${sessionId}`);
       return null;
     }
 
     // Check if entry has expired
     if (Date.now() > entry.expiresAt) {
+      console.log(`[CacheManager] ⏰ EXPIRED - Cache entry expired for session: ${sessionId}`);
       this.cache.delete(sessionId);
       return null;
     }
 
+    console.log(`[CacheManager] ✅ HIT - Retrieved cache for session: ${sessionId}`);
     return entry.data;
   }
 
@@ -156,9 +162,12 @@ class CacheManager {
     userQuestion: string,
     threshold: number = 0.7
   ): QnAPair | null {
+    console.log(`[CacheManager] 🔍 Searching for match: "${userQuestion}"`);
+
     const cacheData = this.get(sessionId);
 
     if (!cacheData || !cacheData.qnaSet.length) {
+      console.log(`[CacheManager] ❌ No cache data available for matching`);
       return null;
     }
 
@@ -178,9 +187,14 @@ class CacheManager {
     }
 
     if (bestMatch) {
+      console.log(`[CacheManager] ✅ CACHE HIT! Found match with ${(bestMatch.score * 100).toFixed(0)}% similarity`);
+      console.log(`[CacheManager] 📝 Matched question: "${bestMatch.qna.question}"`);
+      console.log(`[CacheManager] 💬 Response source: CACHED ANSWER`);
       return bestMatch.qna;
     }
 
+    console.log(`[CacheManager] ❌ No match found (best score below ${threshold * 100}% threshold)`);
+    console.log(`[CacheManager] 💬 Response source: WILL CALL CLAUDE API`);
     return null;
   }
 
