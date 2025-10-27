@@ -34,7 +34,7 @@ export default function ToolPrivacyPolicy() {
                     </p>
 
                     <div className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                        <strong>Last updated:</strong> January 2025
+                        <strong>Last updated:</strong> October 2025
                     </div>
                 </div>
 

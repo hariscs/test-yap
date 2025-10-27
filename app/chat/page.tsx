@@ -189,18 +189,22 @@ export default function ChatPage() {
       if (result.success && result.data) {
         // INCREMENT USAGE COUNTER (client-side after successful analysis)
         console.log('[Chat] Analysis successful, incrementing usage counter...');
-        const { incrementUserUsage } = await import('@/lib/usageTracking');
-        const incrementResult = await incrementUserUsage(
-          userId,
-          userEmail,
-          toolConfig?.id || 'general',
-          pdfFile.name,
-          pdfFile.size
-        );
-        if (incrementResult.success) {
-          console.log('[Chat] ✅ Usage counter incremented');
+        if (userId && userEmail) {
+          const { incrementUserUsage } = await import('@/lib/usageTracking');
+          const incrementResult = await incrementUserUsage(
+            userId,
+            userEmail,
+            toolConfig?.id || 'general',
+            pdfFile.name,
+            pdfFile.size
+          );
+          if (incrementResult.success) {
+            console.log('[Chat] ✅ Usage counter incremented');
+          } else {
+            console.error('[Chat] ⚠️ Failed to increment counter:', incrementResult.error);
+          }
         } else {
-          console.error('[Chat] ⚠️ Failed to increment counter:', incrementResult.error);
+          console.warn('[Chat] ⚠️ Missing userId or userEmail, skipping usage increment');
         }
 
         // Store summary
@@ -318,14 +322,12 @@ export default function ChatPage() {
 
       // Add user message
       const userMessage: Message = {
-        id: Date.now().toString(),
         role: 'user',
         content: question,
       };
 
       // Add assistant response with cached answer
       const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
         role: 'assistant',
         content: qnaPair.answer,
       };

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import UploadBox from './UploadBox';
 import ProcessingModal from './ProcessingModal';
@@ -14,6 +15,7 @@ import { getToolConfigClient, getOtherTools, type ToolConfig } from '@/lib/toolC
 import { checkUserUsageLimit } from '@/lib/usageTracking';
 
 export default function DynamicHomePage() {
+  const router = useRouter();
   const { user, loading } = useAuth();
   const [toolConfig, setToolConfig] = useState<ToolConfig | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -63,28 +65,15 @@ export default function DynamicHomePage() {
     }
   }, []);
 
-  // Auto-retry file validation after user signs in
+  // Auto-retry file processing after user signs in
   useEffect(() => {
     if (user && pendingFile && !loading) {
       // User just signed in and we have a pending file
       setShowAuthModal(false);
       // Small delay to ensure modal closes smoothly
       setTimeout(async () => {
-        // Validate and set the file
-        const validation = await validatePDF(pendingFile);
-        if (validation.valid) {
-          setFile(pendingFile);
-        } else {
-          // Show limit modal if validation fails
-          if (validation.details?.fileSize && validation.details.fileSize > validation.details.maxFileSize) {
-            setLimitType('fileSize');
-            setLimitDetails({ fileSize: validation.details.fileSize });
-          } else if (validation.details?.pageCount && validation.details.pageCount > validation.details.maxPages) {
-            setLimitType('pageCount');
-            setLimitDetails({ pageCount: validation.details.pageCount });
-          }
-          setShowLimitModal(true);
-        }
+        // Process the file fully (this will handle validation, limits, and sessionStorage)
+        await handleFileUpload(pendingFile);
         setPendingFile(null);
       }, 300);
     }
@@ -159,11 +148,13 @@ export default function DynamicHomePage() {
       const fileData = await fileDataPromise;
       setModalProgress(90);
 
-      // Store file data in sessionStorage for chat page
+      // Store file data AND user info in sessionStorage for chat page
       sessionStorage.setItem('pdfFileName', uploadedFile.name);
       sessionStorage.setItem('pdfFileSize', uploadedFile.size.toString());
       sessionStorage.setItem('pdfFileData', fileData);
       sessionStorage.setItem('pdfText', pdfText);
+      sessionStorage.setItem('userId', user.uid);
+      sessionStorage.setItem('userEmail', user.email || '');
 
       setModalProgress(100);
 
@@ -188,12 +179,17 @@ export default function DynamicHomePage() {
       return;
     }
 
-    // Store user info for chat page to use in API call
-    sessionStorage.setItem('userId', user.uid);
-    sessionStorage.setItem('userEmail', user.email || '');
+    // User info is already stored in sessionStorage during file upload
+    // Just verify they exist
+    if (!sessionStorage.getItem('userId')) {
+      sessionStorage.setItem('userId', user.uid);
+    }
+    if (!sessionStorage.getItem('userEmail')) {
+      sessionStorage.setItem('userEmail', user.email || '');
+    }
 
-    // Redirect to chat page immediately - it will handle the analysis with "AI is analyzing" view
-    window.location.href = '/chat';
+    // Navigate to chat page using Next.js router (client-side navigation)
+    router.push('/chat');
   };
 
 

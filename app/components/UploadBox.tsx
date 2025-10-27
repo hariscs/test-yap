@@ -1,15 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Sparkles, Upload, FileText, Zap } from 'lucide-react';
 import { COLORS } from '@/lib/constants';
 
 interface UploadBoxProps {
   onFileUpload: (file: File) => void;
+  resetTrigger?: number; // Add prop to trigger reset
 }
 
-export default function UploadBox({ onFileUpload }: UploadBoxProps) {
+export default function UploadBox({ onFileUpload, resetTrigger }: UploadBoxProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -17,10 +19,19 @@ export default function UploadBox({ onFileUpload }: UploadBoxProps) {
 
     if (file.type !== 'application/pdf') {
       alert('Please upload a PDF file');
+      // Reset input to allow re-upload of same file
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
       return;
     }
 
     onFileUpload(file);
+
+    // Reset input after successful upload to allow re-upload of same file
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -129,6 +140,7 @@ export default function UploadBox({ onFileUpload }: UploadBoxProps) {
 
           <input
             id="pdf-upload"
+            ref={fileInputRef}
             type="file"
             className="hidden"
             accept=".pdf"
