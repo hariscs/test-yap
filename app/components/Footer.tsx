@@ -127,6 +127,15 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/articles"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Articles
+                </Link>
+              </li>
             </ul>
           </div>
 

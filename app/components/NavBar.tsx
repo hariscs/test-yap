@@ -129,6 +129,13 @@ export default function NavBar() {
             >
               Contact
             </Link>
+            <Link
+              href="/articles"
+              className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              style={{ color: COLORS.textSecondary }}
+            >
+              Articles
+            </Link>
 
             {/* Auth Section */}
             {!loading && (
@@ -282,6 +289,14 @@ export default function NavBar() {
               onClick={() => setIsMenuOpen(false)}
             >
               Contact
+            </Link>
+            <Link
+              href="/articles"
+              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              style={{ color: COLORS.textSecondary }}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Articles
             </Link>
 
             {/* Mobile Auth Button */}

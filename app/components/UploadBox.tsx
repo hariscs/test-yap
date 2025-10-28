@@ -7,9 +7,11 @@ import { COLORS } from '@/lib/constants';
 interface UploadBoxProps {
   onFileUpload: (file: File) => void;
   resetTrigger?: number; // Add prop to trigger reset
+  onComingSoonClick?: () => void; // Callback when feature is disabled
+  isFeatureEnabled?: boolean; // Feature flag
 }
 
-export default function UploadBox({ onFileUpload, resetTrigger }: UploadBoxProps) {
+export default function UploadBox({ onFileUpload, resetTrigger, onComingSoonClick, isFeatureEnabled = true }: UploadBoxProps) {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -48,6 +50,12 @@ export default function UploadBox({ onFileUpload, resetTrigger }: UploadBoxProps
     e.preventDefault();
     setIsDragging(false);
 
+    // Check feature flag first
+    if (!isFeatureEnabled) {
+      onComingSoonClick?.();
+      return;
+    }
+
     const file = e.dataTransfer.files?.[0];
     if (!file) return;
 
@@ -57,6 +65,14 @@ export default function UploadBox({ onFileUpload, resetTrigger }: UploadBoxProps
     }
 
     onFileUpload(file);
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLLabelElement>) => {
+    // If feature is disabled, prevent file picker and show coming soon modal
+    if (!isFeatureEnabled) {
+      e.preventDefault();
+      onComingSoonClick?.();
+    }
   };
 
   return (
@@ -82,6 +98,7 @@ export default function UploadBox({ onFileUpload, resetTrigger }: UploadBoxProps
 
         <label
           htmlFor="pdf-upload"
+          onClick={handleClick}
           className={`relative flex flex-col items-center justify-center w-full h-64 border-3 border-dashed rounded-3xl cursor-pointer transition-all duration-300 group ${
             isDragging
               ? 'border-purple-500 bg-gradient-to-br from-purple-50 to-blue-50 scale-105'

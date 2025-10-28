@@ -7,12 +7,16 @@ import UploadBox from './UploadBox';
 import ProcessingModal from './ProcessingModal';
 import AuthModal from './AuthModal';
 import LimitModal from './LimitModal';
+import ComingSoonModal from './ComingSoonModal';
 import { COLORS, GRADIENTS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { validatePDF } from '@/lib/pdfHelper';
 import { extractPDFText } from '@/lib/pdfExtractor';
 import { getToolConfigClient, getOtherTools, type ToolConfig } from '@/lib/toolConfigs';
 import { checkUserUsageLimit } from '@/lib/usageTracking';
+
+// Feature flag for upload functionality
+const UPLOAD_ENABLED = process.env.NEXT_PUBLIC_UPLOAD_ENABLED === 'true';
 
 export default function DynamicHomePage() {
   const router = useRouter();
@@ -25,6 +29,7 @@ export default function DynamicHomePage() {
   // Auth and limit modals
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showLimitModal, setShowLimitModal] = useState(false);
+  const [showComingSoonModal, setShowComingSoonModal] = useState(false);
   const [limitType, setLimitType] = useState<'daily' | 'fileSize' | 'pageCount'>('daily');
   const [limitDetails, setLimitDetails] = useState<{
     fileSize?: number;
@@ -281,7 +286,11 @@ export default function DynamicHomePage() {
 
             {/* Upload Section */}
             <div className="max-w-2xl mx-auto">
-              <UploadBox onFileUpload={handleFileUpload} />
+              <UploadBox
+                onFileUpload={handleFileUpload}
+                isFeatureEnabled={UPLOAD_ENABLED}
+                onComingSoonClick={() => setShowComingSoonModal(true)}
+              />
 
               {/* Show file success and Start Conversation button after upload */}
               {file && !showModal && (
@@ -425,6 +434,12 @@ export default function DynamicHomePage() {
           onClose={() => setShowLimitModal(false)}
           limitType={limitType}
           {...limitDetails}
+        />
+
+        <ComingSoonModal
+          isOpen={showComingSoonModal}
+          onClose={() => setShowComingSoonModal(false)}
+          toolName={toolConfig.name}
         />
       </main>
     </>
