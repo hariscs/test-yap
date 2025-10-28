@@ -89,3 +89,25 @@ export function getArticleBySlug(toolId: string, slug: string): Article | null {
   const content = getArticleContent(toolId);
   return content.articles.find(article => article.slug === slug) || null;
 }
+
+/**
+ * Get all article slugs across all subdomains for static generation
+ */
+export function getAllArticleSlugs(): Array<{ toolId: string; slug: string }> {
+  const allSlugs: Array<{ toolId: string; slug: string }> = [];
+
+  Object.entries(ARTICLE_CONTENT).forEach(([toolId, content]) => {
+    content.articles.forEach(article => {
+      allSlugs.push({ toolId, slug: article.slug });
+    });
+  });
+
+  return allSlugs;
+}
+
+/**
+ * Get all tool IDs that have articles
+ */
+export function getAllToolIds(): string[] {
+  return Object.keys(ARTICLE_CONTENT);
+}

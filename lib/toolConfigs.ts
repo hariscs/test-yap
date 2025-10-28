@@ -1349,6 +1349,13 @@ export function getAllToolConfigs(): ToolConfig[] {
 }
 
 /**
+ * Get tool configuration by ID
+ */
+export function getToolConfigById(id: string): ToolConfig {
+  return TOOL_CONFIGS[id] || TOOL_CONFIGS.general;
+}
+
+/**
  * Get all tools except the current one (for "Other Tools" section)
  */
 export function getOtherTools(currentToolId: string): ToolConfig[] {
