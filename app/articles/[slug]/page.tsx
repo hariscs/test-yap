@@ -7,11 +7,11 @@ import { BookOpen, Clock, Calendar, ArrowLeft, User } from 'lucide-react';
 import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
 import { getArticleBySlug, type Article } from '@/lib/articleContent';
 import { COLORS, GRADIENTS } from '@/lib/constants';
+import TableOfContents from '@/components/TableOfContents';
 
 interface TOCItem {
   id: string;
-  text: string;
-  level: number;
+  label: string;
 }
 
 export default function ArticlePage() {
@@ -21,7 +21,6 @@ export default function ArticlePage() {
   const [toolConfig, setToolConfig] = useState<ToolConfig | null>(null);
   const [article, setArticle] = useState<Article | null>(null);
   const [tocItems, setTocItems] = useState<TOCItem[]>([]);
-  const [activeId, setActiveId] = useState<string>('');
   const [readingProgress, setReadingProgress] = useState(0);
 
   // Update document metadata when article loads
@@ -128,17 +127,16 @@ export default function ArticlePage() {
     }
   }, [article, toolConfig]);
 
-  // Extract table of contents from article HTML
+  // Extract table of contents from article HTML (only h2 main headings)
   useEffect(() => {
     if (article?.content) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(article.content, 'text/html');
-      const headings = doc.querySelectorAll('h2, h3');
+      const headings = doc.querySelectorAll('h2');
 
       const items: TOCItem[] = Array.from(headings).map((heading) => ({
         id: heading.id || heading.textContent?.toLowerCase().replace(/\s+/g, '-') || '',
-        text: heading.textContent || '',
-        level: parseInt(heading.tagName.substring(1)),
+        label: heading.textContent || '',
       }));
 
       setTocItems(items);
@@ -153,22 +151,17 @@ export default function ArticlePage() {
       const scrollTop = window.scrollY;
       const progress = (scrollTop / documentHeight) * 100;
       setReadingProgress(Math.min(progress, 100));
-
-      // Update active TOC item based on scroll position
-      const headingElements = tocItems.map(item => document.getElementById(item.id)).filter(Boolean);
-
-      for (let i = headingElements.length - 1; i >= 0; i--) {
-        const element = headingElements[i];
-        if (element && element.getBoundingClientRect().top <= 100) {
-          setActiveId(element.id);
-          break;
-        }
-      }
     };
 
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [tocItems]);
+    window.addEventListener('resize', handleScroll);
+    handleScroll(); // Initial call
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const config = getToolConfigClient();
@@ -237,157 +230,89 @@ export default function ArticlePage() {
       </div>
 
       {/* Container with Sidebar Layout */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Main Article Content */}
-        <article className="max-w-3xl">
-            {/* Breadcrumb */}
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-2 text-sm font-medium mb-8 hover:text-purple-600 transition-colors"
-              style={{ color: COLORS.textSecondary }}
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Articles
-            </Link>
-
-            {/* Category Badge */}
-            <div className="mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200">
-                <BookOpen className="w-4 h-4 text-purple-600" />
-                <span className="text-sm font-semibold text-purple-700">{article.category}</span>
-              </span>
-            </div>
-
-            {/* Article Header */}
-            <header className="mb-12">
-              <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight" style={{ color: COLORS.textPrimary }}>
-                {article.title}
-              </h1>
-
-              <p className="text-xl leading-relaxed mb-8" style={{ color: COLORS.textSecondary }}>
-                {article.excerpt}
-              </p>
-
-              {/* Meta Information */}
-              <div className="flex flex-wrap items-center gap-6 text-sm font-medium" style={{ color: COLORS.textSecondary }}>
-                <div className="flex items-center gap-2">
-                  <User className="w-4 h-4" />
-                  <span>{article.author}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4" />
-                  <span>{new Date(article.publishedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4" />
-                  <span>{article.readTime}</span>
-                </div>
+      <div className="relative z-10">
+        {/* Article Grid with TOC */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid lg:grid-cols-[1fr_300px] gap-8">
+            {/* Main Article Content */}
+            <article className="min-w-0">
+              {/* Category Badge */}
+              <div className="mb-6">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200">
+                  <BookOpen className="w-4 h-4 text-purple-600" />
+                  <span className="text-sm font-semibold text-purple-700">{article.category}</span>
+                </span>
               </div>
-            </header>
 
-            {/* Article Content */}
-            <div
-              className="prose prose-lg max-w-none article-body"
-              style={{
-                color: COLORS.textSecondary,
-              }}
-              dangerouslySetInnerHTML={{ __html: article.content }}
-            />
+              {/* Article Header */}
+              <header className="mb-12">
+                <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight" style={{ color: COLORS.textPrimary }}>
+                  {article.title}
+                </h1>
 
-        {/* Article Footer */}
-        <footer className="mt-16 pt-8 border-t border-gray-200">
-          <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 border border-purple-100">
-            <h3 className="text-2xl font-bold mb-4" style={{ color: COLORS.textPrimary }}>
-              Ready to analyze your documents?
-            </h3>
-            <p className="mb-6" style={{ color: COLORS.textSecondary }}>
-              Try {toolConfig.name} and get instant AI-powered insights from your PDFs.
-            </p>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105"
-            >
-              Get Started Free
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
+                <p className="text-xl leading-relaxed mb-8" style={{ color: COLORS.textSecondary }}>
+                  {article.excerpt}
+                </p>
+
+                {/* Meta Information */}
+                <div className="flex flex-wrap items-center gap-6 text-sm font-medium" style={{ color: COLORS.textSecondary }}>
+                  <div className="flex items-center gap-2">
+                    <User className="w-4 h-4" />
+                    <span>{article.author}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    <span>{new Date(article.publishedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-4 h-4" />
+                    <span>{article.readTime}</span>
+                  </div>
+                </div>
+              </header>
+
+              {/* Article Content */}
+              <div
+                className="prose prose-lg max-w-none article-body"
+                style={{
+                  color: COLORS.textSecondary,
+                }}
+                dangerouslySetInnerHTML={{ __html: article.content }}
+              />
+            </article>
+
+            {/* Sidebar - Table of Contents */}
+            {tocItems.length > 0 && (
+              <aside className="hidden lg:block">
+                <TableOfContents items={tocItems} />
+              </aside>
+            )}
           </div>
-        </footer>
+        </div>
 
-            {/* Back to Articles */}
-            <div className="mt-12 text-center lg:text-left">
+        {/* Article Footer - Outside Grid */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <footer className="mt-8 pt-8 border-t border-gray-200">
+            <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 border border-purple-100">
+              <h3 className="text-2xl font-bold mb-4" style={{ color: COLORS.textPrimary }}>
+                Ready to analyze your documents?
+              </h3>
+              <p className="mb-6" style={{ color: COLORS.textSecondary }}>
+                Try {toolConfig.name} and get instant AI-powered insights from your PDFs.
+              </p>
               <Link
-                href="/articles"
-                className="inline-flex items-center gap-2 text-purple-600 font-semibold hover:gap-3 transition-all"
+                href="/"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105"
               >
-                <ArrowLeft className="w-4 h-4" />
-                View All Articles
+                Get Started Free
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
               </Link>
             </div>
-        </article>
+          </footer>
+        </div>
       </div>
-
-      {/* Table of Contents - Fixed to Right Side */}
-      {tocItems.length > 0 && (
-        <aside className="hidden xl:block fixed right-8 top-32 w-64 z-20">
-          <div className="bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200 overflow-hidden">
-            {/* Scrollable TOC Section */}
-            <div className="p-5 max-h-[calc(100vh-280px)] overflow-y-auto">
-              <h2 className="text-sm font-bold mb-3 flex items-center gap-2 pb-2 border-b border-gray-200" style={{ color: COLORS.textPrimary }}>
-                <BookOpen className="w-4 h-4 text-purple-600" />
-                Contents
-              </h2>
-              <nav className="space-y-1">
-                {tocItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const element = document.getElementById(item.id);
-                      if (element) {
-                        const offset = 80;
-                        const elementPosition = element.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - offset;
-                        window.scrollTo({
-                          top: offsetPosition,
-                          behavior: 'smooth'
-                        });
-                      }
-                    }}
-                    className={`block text-xs transition-all hover:text-purple-600 ${
-                      activeId === item.id
-                        ? 'text-purple-600 font-semibold border-l-2 border-purple-600 pl-2'
-                        : 'text-gray-600 hover:border-l-2 hover:border-purple-300 pl-2'
-                    } ${item.level === 3 ? 'ml-3' : ''}`}
-                    style={{
-                      paddingTop: '0.375rem',
-                      paddingBottom: '0.375rem',
-                    }}
-                  >
-                    {item.text}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            {/* Sticky Progress Indicator at Bottom */}
-            <div className="p-5 pt-4 border-t border-gray-200 bg-white">
-              <div className="flex items-center justify-between text-xs mb-2" style={{ color: COLORS.textSecondary }}>
-                <span className="font-medium">Progress</span>
-                <span className="font-semibold">{Math.round(readingProgress)}%</span>
-              </div>
-              <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-150"
-                  style={{ width: `${readingProgress}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        </aside>
-      )}
 
       {/* Enhanced styles for article content */}
       <style jsx global>{`

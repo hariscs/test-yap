@@ -51,17 +51,7 @@ export default function ArticlesPage() {
       {/* Header Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-6xl mx-auto">
-          {/* Breadcrumb */}
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium mb-8 hover:text-purple-600 transition-colors"
-            style={{ color: COLORS.textSecondary }}
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Home
-          </Link>
+          
 
           {/* Page Title */}
           <div className="text-center mb-12">
