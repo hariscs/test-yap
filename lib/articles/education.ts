@@ -32,7 +32,7 @@ export const educationArticles: Article[] = [
         <p>Educational institutions and organizations produce numerous document types, each serving specific purposes in the academic lifecycle.</p>
 
         <h3>Common Academic Documents</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Document Type</th>
@@ -77,13 +77,13 @@ export const educationArticles: Article[] = [
               <td>Admissions requirements, placement decisions</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="transcript-analysis">Understanding Academic Transcripts</h2>
         <p>Transcripts are the official record of academic performance. Understanding their components is crucial for applications and career advancement.</p>
 
         <h3>Essential Transcript Components</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Component</th>
@@ -128,13 +128,13 @@ export const educationArticles: Article[] = [
               <td>Validates issuing institution legitimacy</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="grading-systems">Understanding Grading Systems</h2>
         <p>Grading systems vary significantly across institutions and countries. Converting between systems is essential for international applications and credential evaluation.</p>
 
         <h3>Common Grading Systems</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>System</th>
@@ -179,10 +179,10 @@ export const educationArticles: Article[] = [
               <td>10=Outstanding, 9=Excellent, 8=Very Good, 7=Good, 6=Average</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>GPA Conversion Examples</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Original System</th>
@@ -222,7 +222,7 @@ export const educationArticles: Article[] = [
               <td>3.7-4.0</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For employment credential verification and resume optimization, visit <a href="https://resume.yappdf.ai">resume.yappdf.ai</a> for career document analysis.</p>
 
@@ -328,7 +328,7 @@ export const educationArticles: Article[] = [
         </ul>
 
         <h3>AI-Powered Credential Evaluation Benefits</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Traditional Evaluation</th>
@@ -358,7 +358,7 @@ export const educationArticles: Article[] = [
               <td>Comprehensive coverage</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For compliance with educational regulations and accreditation requirements, visit <a href="https://compliance.yappdf.ai">compliance.yappdf.ai</a> for regulatory analysis.</p>
 
@@ -467,7 +467,7 @@ export const educationArticles: Article[] = [
         <h3>Grading System Variability</h3>
         <p>Grading systems differ dramatically:</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Grading System</th>
@@ -512,7 +512,7 @@ export const educationArticles: Article[] = [
               <td>No quality indicator for GPA calculation</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Manual Calculation Errors</h3>
         <p>Human GPA calculation is surprisingly error-prone:</p>
@@ -591,7 +591,7 @@ export const educationArticles: Article[] = [
         <h3>Step 5: Grade Conversion and Normalization</h3>
         <p>For international transcripts or non-standard grading systems, AI converts grades to common scales:</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>From</th>
@@ -626,7 +626,7 @@ export const educationArticles: Article[] = [
               <td>Remove honors/AP bonuses</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Context-Aware Conversion</strong>: AI doesn't apply rigid formulas but considers:</p>
         <ul>
@@ -673,7 +673,7 @@ export const educationArticles: Article[] = [
 
         <h2 id="ai-advantages">AI vs. Manual Transcript Evaluation</h2>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Aspect</th>
@@ -732,7 +732,7 @@ export const educationArticles: Article[] = [
               <td>Better recordkeeping</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="use-cases">Real-World Use Cases</h2>
 
@@ -1079,7 +1079,7 @@ export const educationArticles: Article[] = [
         <h3>Time Burden of Academic Reading</h3>
         <p>Academic reading is fundamentally different from leisure reading:</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Document Type</th>
@@ -1120,7 +1120,7 @@ export const educationArticles: Article[] = [
               <td>Statistical synthesis of dozens of prior studies</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Literature Review Requirements</h3>
         <p>Academic assignments demand extensive reading:</p>
@@ -1277,7 +1277,7 @@ export const educationArticles: Article[] = [
 
         <h2 id="ai-advantages">AI Summarization vs. Manual Reading</h2>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Aspect</th>
@@ -1330,7 +1330,7 @@ export const educationArticles: Article[] = [
               <td>Identifies patterns, contradictions</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="use-cases">Research Paper AI Use Cases</h2>
 
@@ -1438,7 +1438,7 @@ export const educationArticles: Article[] = [
         <h3>Methodology Comparison</h3>
         <p>AI generates comparison tables across papers:</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Study</th>
@@ -1475,7 +1475,7 @@ export const educationArticles: Article[] = [
               <td>Delayed effects emerged at 6-month follow-up</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>This allows quick identification of methodological strengths/weaknesses across studies.</p>
 
@@ -1690,7 +1690,7 @@ export const educationArticles: Article[] = [
 
         <h3>Modern Plagiarism (Harder to Detect)</h3>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Type</th>
@@ -1737,7 +1737,7 @@ export const educationArticles: Article[] = [
               <td>85-95%</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Prevalence of Academic Dishonesty</h3>
         <p><strong>Research Findings</strong>:</p>
@@ -1829,7 +1829,7 @@ export const educationArticles: Article[] = [
 
         <h2 id="ai-detection-tools">Leading AI Plagiarism Detection Tools (2025)</h2>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Tool</th>
@@ -1876,7 +1876,7 @@ export const educationArticles: Article[] = [
               <td>Educators wanting to understand student writing development over time</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>False Positives: The Detection Accuracy Challenge</h3>
         <p>No plagiarism detector is perfect. False positives (flagging original work as plagiarized) harm innocent students:</p>
@@ -1950,7 +1950,7 @@ export const educationArticles: Article[] = [
 
         <h3>The AI Use Spectrum</h3>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Use Case</th>
@@ -2000,7 +2000,7 @@ export const educationArticles: Article[] = [
               <td>Defeats learning objectives in programming courses</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Institutional AI Policies: Three Approaches</h3>
 
@@ -2277,7 +2277,7 @@ export const educationArticles: Article[] = [
 
         <h3>Machine Learning Models Used</h3>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Model Type</th>
@@ -2318,7 +2318,7 @@ export const educationArticles: Article[] = [
               <td>Identifies when intervention most critical</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Model Validation</strong>: AI models trained on historical data, tested on holdout student cohorts. Accuracy measured by comparing predictions to actual outcomes. Models continuously retrained as new data becomes available.</p>
 
