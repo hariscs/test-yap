@@ -32,6 +32,8 @@ import { analyzePDFWithHaiku } from '@/lib/claudeService';
 import { AnalyzePDFRequest, AnalyzePDFResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 
+export const runtime = 'edge';
+
 export async function POST(request: NextRequest) {
   console.log('========================================');
   console.log('[API] /api/analyze endpoint called');

@@ -14,6 +14,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cacheManager } from '@/lib/cacheManager';
 
+export const runtime = 'edge';
+
 interface SuggestionsRequest {
   pdfSessionId: string;
   partialInput?: string;

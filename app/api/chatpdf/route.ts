@@ -21,6 +21,8 @@ import { ChatRequest, ChatResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 import { validateQuery } from '@/lib/utils/queryValidator';
 
+export const runtime = 'edge';
+
 export async function POST(request: NextRequest) {
   try {
     // Parse request body
