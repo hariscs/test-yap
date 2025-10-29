@@ -50,7 +50,7 @@ export const complianceArticles: Article[] = [
         <p>GDPR imposes specific obligations that businesses must fulfill to achieve compliance.</p>
 
         <h3>Essential Compliance Requirements</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Requirement</th>
@@ -90,10 +90,10 @@ export const complianceArticles: Article[] = [
               <td>Ensure vendors meet GDPR standards</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Data Subject Rights Under GDPR</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Right</th>
@@ -133,7 +133,7 @@ export const complianceArticles: Article[] = [
               <td>Suspend processing while resolving disputes</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For legal document review and contract analysis, explore <a href="https://legal.yappdf.ai">legal.yappdf.ai</a> for AI-powered legal compliance checks.</p>
 
@@ -325,7 +325,7 @@ export const complianceArticles: Article[] = [
           <li>IT service providers and data analytics firms</li>
         </ul>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Entity Type</th>
@@ -350,7 +350,7 @@ export const complianceArticles: Article[] = [
               <td>Full liability for violations</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="hipaa-rules">The Three Pillars of HIPAA</h2>
         <p>HIPAA compliance rests on three foundational rules that work together to protect patient privacy.</p>
@@ -395,7 +395,7 @@ export const complianceArticles: Article[] = [
           <li>Transmission security (encrypting PHI in transit)</li>
         </ul>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Safeguard Type</th>
@@ -420,7 +420,7 @@ export const complianceArticles: Article[] = [
               <td>Encryption (Addressable), Audit logs (Required)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Note</strong>: "Required" specifications must be implemented. "Addressable" specifications should be implemented if reasonable and appropriate for the organization.</p>
 
@@ -430,7 +430,7 @@ export const complianceArticles: Article[] = [
         <p><strong>What Constitutes a Breach</strong>: Unauthorized acquisition, access, use, or disclosure of PHI that compromises the security or privacy of the information.</p>
 
         <p><strong>Notification Requirements</strong>:</p>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Breach Size</th>
@@ -455,7 +455,7 @@ export const complianceArticles: Article[] = [
               <td>Notify individuals, HHS immediately, national media</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Breach Notification Must Include</strong>:</p>
         <ul>
@@ -606,7 +606,7 @@ export const complianceArticles: Article[] = [
         <p>OCR enforces HIPAA through investigations, audits, and settlements. Understanding penalty structures emphasizes compliance importance.</p>
 
         <h3>Civil Monetary Penalties</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Violation Category</th>
@@ -641,7 +641,7 @@ export const complianceArticles: Article[] = [
               <td>$1,500,000</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Criminal Penalties</h3>
         <p>Knowingly obtaining or disclosing PHI can result in criminal charges:</p>
@@ -784,7 +784,7 @@ export const complianceArticles: Article[] = [
         <p><strong>Insurance & Legal Benefits</strong>: SOC 2 compliance often reduces cyber insurance premiums and demonstrates due diligence in litigation scenarios.</p>
 
         <h3>SOC 2 vs. Other Compliance Frameworks</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Framework</th>
@@ -825,7 +825,7 @@ export const complianceArticles: Article[] = [
               <td>Global</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Note</strong>: Many SaaS companies pursue multiple certifications. SOC 2 provides a foundation that facilitates ISO 27001, HIPAA, and other compliance efforts.</p>
 
@@ -860,7 +860,7 @@ export const complianceArticles: Article[] = [
 
         <p><strong>Evidence Requirements</strong>: Auditors sample control activities throughout the period (quarterly access reviews, monthly vulnerability scans, weekly backup verifications, etc.).</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Aspect</th>
@@ -900,7 +900,7 @@ export const complianceArticles: Article[] = [
               <td>8-14 months (including observation period)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="trust-service-criteria">The Five Trust Service Criteria</h2>
         <p>SOC 2 audits assess controls against one or more of these criteria. Security is mandatory; the others are optional but often expected by customers.</p>
@@ -1050,7 +1050,7 @@ export const complianceArticles: Article[] = [
           <li><strong>Management Response</strong>: Your remediation plans for any exceptions</li>
         </ul>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Audit Phase</th>
@@ -1085,7 +1085,7 @@ export const complianceArticles: Article[] = [
               <td>Complete SOC 2 Type II certification</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For business audit preparation and report analysis, <a href="https://business.yappdf.ai">business.yappdf.ai</a> provides comprehensive audit readiness tools.</p>
 
@@ -1170,7 +1170,7 @@ export const complianceArticles: Article[] = [
         <p>Budget realistically for both time and financial investment required for SOC 2 certification.</p>
 
         <h3>Cost Breakdown</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Expense Category</th>
@@ -1215,7 +1215,7 @@ export const complianceArticles: Article[] = [
               <td>0.5 - 1.0 FTE for 12 months</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Annual Maintenance</strong>: SOC 2 reports expire after 12 months. Annual re-certification costs 50-70% of initial audit (less preparation, established processes).</p>
 
@@ -1326,7 +1326,7 @@ export const complianceArticles: Article[] = [
         <p><strong>Operational Efficiency</strong>: Formalizing security processes eliminates ad-hoc approaches, reduces duplication, and creates scalable security operations.</p>
 
         <h3>ISO 27001 vs. Other Security Frameworks</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Framework</th>
@@ -1367,7 +1367,7 @@ export const complianceArticles: Article[] = [
               <td>Organizations processing payment card data</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Complementary Frameworks</strong>: Many organizations pursue both ISO 27001 and SOC 2 to satisfy global and US customer requirements. The frameworks overlap significantly—controls implemented for one often satisfy the other.</p>
 
@@ -1429,7 +1429,7 @@ export const complianceArticles: Article[] = [
         <h3>Annex A: 93 Security Controls (Selectable)</h3>
         <p>Annex A contains 93 controls organized into 4 categories. Organizations select applicable controls based on risk assessment—not all 93 are mandatory.</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Category</th>
@@ -1459,7 +1459,7 @@ export const complianceArticles: Article[] = [
               <td>Access control, cryptography, network security, logging & monitoring, incident management</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Statement of Applicability (SoA)</strong>: A critical ISMS document that lists all 93 Annex A controls, indicates which are applicable/not applicable, and justifies exclusions. This becomes a key audit artifact.</p>
 
@@ -1621,7 +1621,7 @@ export const complianceArticles: Article[] = [
           <li>Training and awareness programs: $3K-$15K annually</li>
         </ul>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Phase</th>
@@ -1656,7 +1656,7 @@ export const complianceArticles: Article[] = [
               <td>From project kickoff to certificate issuance</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For business audit and compliance tracking, <a href="https://business.yappdf.ai">business.yappdf.ai</a> offers comprehensive audit management tools.</p>
 
@@ -1849,7 +1849,7 @@ export const complianceArticles: Article[] = [
         <p>Realistic budgeting for ISO 27001 certification prevents surprises and ensures adequate resource allocation.</p>
 
         <h3>Cost Breakdown by Organization Size</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Cost Category</th>
@@ -1902,10 +1902,10 @@ export const complianceArticles: Article[] = [
               <td><strong>$350K - $800K+</strong></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Annual Maintenance Costs (Post-Certification)</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Expense</th>
@@ -1946,7 +1946,7 @@ export const complianceArticles: Article[] = [
               <td>$20K - $50K</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Timeline Expectations</h3>
         <ul>
@@ -2135,7 +2135,7 @@ export const complianceArticles: Article[] = [
         <h2 id="side-by-side-comparison">GDPR vs CCPA: Side-by-Side Comparison</h2>
 
         <h3>Geographic Scope and Applicability</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Aspect</th>
@@ -2170,10 +2170,10 @@ export const complianceArticles: Article[] = [
               <td>Consumers and households</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Consumer Rights Comparison</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Right</th>
@@ -2223,10 +2223,10 @@ export const complianceArticles: Article[] = [
               <td>✓ Explicit—cannot discriminate for exercising privacy rights (some financial incentives allowed)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Consent Requirements</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Aspect</th>
@@ -2266,12 +2266,12 @@ export const complianceArticles: Article[] = [
               <td>Opt-in consent required from minor (CPRA)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Key Takeaway</strong>: GDPR's opt-in model is more restrictive—businesses must obtain consent before processing. CCPA/CPRA allows processing but requires easy opt-out mechanisms and enhanced protections for sensitive data and minors.</p>
 
         <h3>Data Subject vs Consumer Terminology</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Term</th>
@@ -2301,10 +2301,10 @@ export const complianceArticles: Article[] = [
               <td>"Sensitive Personal Information" (SSN, financial, health, precise geolocation, etc.)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Compliance Obligations</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Requirement</th>
@@ -2354,7 +2354,7 @@ export const complianceArticles: Article[] = [
               <td>Consumers can limit use/disclosure of sensitive personal information (CPRA)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For comprehensive privacy policy analysis, <a href="https://compliance.yappdf.ai">compliance.yappdf.ai</a> automatically checks compliance with both GDPR and CCPA requirements.</p>
 
@@ -2697,7 +2697,7 @@ export const complianceArticles: Article[] = [
         <p><strong>Key Point</strong>: PCI DSS applies regardless of business size. A small online store processing 10 transactions annually has the same fundamental security obligations as a global retailer, though validation requirements differ by transaction volume.</p>
 
         <h3>Merchant Levels and Validation Requirements</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Level</th>
@@ -2732,7 +2732,7 @@ export const complianceArticles: Article[] = [
               <td>Annual + Quarterly</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Service Provider Levels</strong>: Similar tiering based on transaction volume, with most requiring annual QSA audits regardless of size.</p>
 
@@ -2756,7 +2756,7 @@ export const complianceArticles: Article[] = [
         <p>New requirements (future-dated to 2025) mandate phishing-resistant authentication mechanisms like FIDO2, hardware tokens, or certificate-based authentication for high-risk scenarios.</p>
 
         <h3>Implementation Timeline</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Effective Date</th>
@@ -2786,7 +2786,7 @@ export const complianceArticles: Article[] = [
               <td>All entities (requirement-specific)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Action Required</strong>: Organizations must be fully compliant with all current requirements by March 31, 2025. "Best practice" items from 2024 become mandatory.</p>
 
@@ -3258,7 +3258,7 @@ export const complianceArticles: Article[] = [
         <h2 id="cost-timeline">PCI DSS Compliance Costs and Timeline</h2>
 
         <h3>Cost Breakdown by Merchant Level</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Expense Category</th>
@@ -3323,7 +3323,7 @@ export const complianceArticles: Article[] = [
               <td><strong>$100K - $400K</strong></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Timeline Expectations</h3>
         <ul>

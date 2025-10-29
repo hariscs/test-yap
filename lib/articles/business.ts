@@ -61,7 +61,7 @@ export const businessArticles: Article[] = [
         <p>Business KPIs fall into distinct categories, each measuring different aspects of organizational health.</p>
 
         <h3>Financial KPIs</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>KPI</th>
@@ -96,12 +96,12 @@ export const businessArticles: Article[] = [
               <td>12-18 months runway</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For deeper financial analysis, explore AI-powered insights at <a href="https://finance.yappdf.ai">finance.yappdf.ai</a>.</p>
 
         <h3>Operational KPIs</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>KPI</th>
@@ -136,10 +136,10 @@ export const businessArticles: Article[] = [
               <td>75-85%</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Customer KPIs</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>KPI</th>
@@ -174,7 +174,7 @@ export const businessArticles: Article[] = [
               <td>80%+ satisfied</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Marketing KPIs</h3>
         <ul>
@@ -410,7 +410,7 @@ export const businessArticles: Article[] = [
         <h3>2. Implementation Feasibility</h3>
         <p>Can the vendor actually deliver what they promise within the proposed timeframe? Unrealistic timelines or vague implementation plans indicate lack of experience or overpromising.</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Strong Proposal</th>
@@ -435,7 +435,7 @@ export const businessArticles: Article[] = [
               <td>All-or-nothing implementation</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>3. Pricing Transparency</h3>
         <p>Pricing should be clear, itemized, and justified. Beware of proposals that bury costs in fine print or use confusing pricing structures.</p>
@@ -466,7 +466,7 @@ export const businessArticles: Article[] = [
         <h3>5. Vendor Credibility</h3>
         <p>Past performance predicts future results. Evaluate the vendor's track record through case studies, references, and verifiable credentials.</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Credential Type</th>
@@ -501,7 +501,7 @@ export const businessArticles: Article[] = [
               <td>New company proposing multi-year project</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>AI-powered resume analysis at <a href="https://resume.yappdf.ai">resume.yappdf.ai</a> can help evaluate the credentials of proposed team members.</p>
 
@@ -597,7 +597,7 @@ export const businessArticles: Article[] = [
         <p>Consistent evaluation requires a standardized scoring system. Here's a proven framework.</p>
 
         <h3>Weighted Scoring Matrix</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Criterion</th>
@@ -637,7 +637,7 @@ export const businessArticles: Article[] = [
               <td>Unique value, competitive advantages, future-proofing</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Scoring Scale</strong>: Rate each criterion 1-5 (1 = poor, 5 = excellent), multiply by weight, sum for total score out of 100.</p>
 
@@ -802,7 +802,7 @@ export const businessArticles: Article[] = [
         <p><strong>Aligned with Strategy</strong>: Your metrics should reflect your business model. SaaS companies track churn and customer lifetime value. E-commerce tracks cart abandonment and average order value.</p>
 
         <h3>Executive Metrics vs. Operational Metrics</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Executive Metrics</th>
@@ -831,7 +831,7 @@ export const businessArticles: Article[] = [
               <td>Customer satisfaction (CSAT) per interaction</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>Executives focus on the left column; operational managers track the right. Both matter, but they serve different purposes.</p>
 
@@ -857,7 +857,7 @@ export const businessArticles: Article[] = [
 
         <p>This shows how much money you keep from each sale after direct costs (materials, labor, shipping).</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Industry</th>
@@ -887,7 +887,7 @@ export const businessArticles: Article[] = [
               <td>Labor costs reduce margins</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Why It Matters</strong>: Low margins mean you can't absorb cost increases or price competition. High margins provide flexibility for investment and growth.</p>
 
@@ -949,7 +949,7 @@ export const businessArticles: Article[] = [
 
         <p>Formula: <strong>(Customers Lost / Total Customers at Start of Period) × 100</strong></p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Monthly Churn Rate</th>
@@ -974,7 +974,7 @@ export const businessArticles: Article[] = [
               <td>Crisis - losing customers faster than acquiring</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Churn Mitigation Strategies</strong>: Analyze why customers leave (exit surveys), identify at-risk customers early (usage analytics), improve onboarding (first 90 days critical).</p>
 
@@ -1016,7 +1016,7 @@ export const businessArticles: Article[] = [
 
         <p>This "revenue per employee" metric indicates workforce efficiency.</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Industry</th>
@@ -1041,7 +1041,7 @@ export const businessArticles: Article[] = [
               <td>$150,000 - $300,000</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p><strong>Insight</strong>: Declining productivity per employee suggests overhiring, inefficient processes, or revenue challenges.</p>
 
@@ -1159,7 +1159,7 @@ export const businessArticles: Article[] = [
         <p><strong>Context Over Numbers</strong>: Don't just show "Revenue: $500K." Show "Revenue: $500K (↑12% vs. last month, ↓3% vs. target)."</p>
 
         <h3>Sample Executive Dashboard</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Metric</th>
@@ -1206,7 +1206,7 @@ export const businessArticles: Article[] = [
               <td>🟢 Green</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>This dashboard tells the executive: "MRR slightly behind pace, CAC payback requires immediate attention, everything else healthy."</p>
 
@@ -1355,7 +1355,7 @@ export const businessArticles: Article[] = [
         <p><strong>Formality</strong>: The level of professional distance versus conversational warmth. Contracts use formal tone; marketing uses conversational tone.</p>
 
         <h3>Why Tone Matters in Business Documents</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Document Type</th>
@@ -1390,7 +1390,7 @@ export const businessArticles: Article[] = [
               <td>Positive framing vs. crisis language</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>Understanding tone helps you evaluate credibility, identify hidden risks, and make better-informed decisions.</p>
 
@@ -1446,7 +1446,7 @@ export const businessArticles: Article[] = [
         <p>Hedging language weakens statements and signals uncertainty or lack of commitment. Recognizing these patterns is essential for tone analysis.</p>
 
         <h3>Common Hedging Words and Phrases</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Category</th>
@@ -1481,7 +1481,7 @@ export const businessArticles: Article[] = [
               <td>Imprecise, potential for variance</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>When Hedging Is Appropriate</h3>
         <p>Not all hedging is bad. Appropriate contexts include:</p>
@@ -1546,7 +1546,7 @@ export const businessArticles: Article[] = [
         <p>Confident writing uses specific, assertive language. Weak writing hides behind vagueness and passive voice.</p>
 
         <h3>High-Confidence Language Patterns</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Element</th>
@@ -1581,7 +1581,7 @@ export const businessArticles: Article[] = [
               <td>"Considerable improvement"</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>The Passive Voice Problem</h3>
         <p>Passive voice obscures responsibility and signals evasion.</p>
@@ -1817,7 +1817,7 @@ export const businessArticles: Article[] = [
         <p><strong>Information Systems Audit</strong>: Focuses on IT controls, cybersecurity, data integrity, and system reliability. Increasingly important as businesses digitize operations.</p>
 
         <h3>Who Conducts Audits?</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Auditor Type</th>
@@ -1847,7 +1847,7 @@ export const businessArticles: Article[] = [
               <td>Certification audits (ISO, SOC 2, etc.)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>For compliance-specific audit analysis, <a href="https://compliance.yappdf.ai">compliance.yappdf.ai</a> specializes in regulatory audit reports.</p>
 
@@ -1948,7 +1948,7 @@ export const businessArticles: Article[] = [
 
         <p><strong>Impact</strong>: Consider implementing but not mandatory. Often valuable insights from experienced auditors.</p>
 
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Severity</th>
@@ -1978,7 +1978,7 @@ export const businessArticles: Article[] = [
               <td>Consider for next planning cycle</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="common-audit-findings">Common Audit Findings Across Industries</h2>
         <p>Certain findings appear repeatedly across companies and industries. Recognizing patterns helps prioritize remediation.</p>
@@ -2041,7 +2041,7 @@ export const businessArticles: Article[] = [
         <p>Auditors use precise language with specific meanings. Understanding the code reveals what they're really saying.</p>
 
         <h3>High-Risk Phrases</h3>
-        <table>
+        <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem;"><table style="min-width: 600px; width: 100%; border-collapse: collapse;">
           <thead>
             <tr>
               <th>Audit Language</th>
@@ -2076,7 +2076,7 @@ export const businessArticles: Article[] = [
               <td>Redesign control or increase testing frequency</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Moderate-Risk Phrases</h3>
         <ul>
