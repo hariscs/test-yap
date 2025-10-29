@@ -1,73 +1,92 @@
 import { MetadataRoute } from 'next';
-import { SITE_CONFIG, TOOL_TYPES } from '@/lib/constants';
+import { headers } from 'next/headers';
 import { getAllArticleSlugs, getArticleBySlug } from '@/lib/articleContent';
-import { getAllToolConfigs } from '@/lib/toolConfigs';
+import { getToolConfigFromHostname } from '@/lib/toolConfigs';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const tools = Object.values(TOOL_TYPES);
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const headersList = await headers();
+  const hostname = headersList.get('host') || 'www.yappdf.ai';
+  const toolConfig = getToolConfigFromHostname(hostname);
 
-  // Main pages
+  // Determine the base URL based on current subdomain
+  const subdomain = toolConfig.subdomain === 'general' ? 'www' : toolConfig.subdomain;
+  const baseUrl = `https://${subdomain}.yappdf.ai`;
+
+  // Core pages for this subdomain
   const routes: MetadataRoute.Sitemap = [
     {
-      url: SITE_CONFIG.url,
+      url: baseUrl,
       lastModified: new Date(),
       changeFrequency: 'daily',
-      priority: 1,
+      priority: 1.0,
     },
     {
-      url: `${SITE_CONFIG.url}#tools`,
+      url: `${baseUrl}/about`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/disclaimer`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/how-it-works`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
   ];
 
-  // Add tool pages if they have unique URLs
-  const toolRoutes: MetadataRoute.Sitemap = tools.map((tool) => ({
-    url: tool.url.startsWith('http') ? tool.url : `${SITE_CONFIG.url}${tool.url}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }));
+  // Get articles for this specific subdomain only
+  const articleSlugs = getAllArticleSlugs().filter(
+    ({ toolId }) => toolId === toolConfig.id
+  );
 
-  // Add article pages for all subdomains
-  const allToolConfigs = getAllToolConfigs();
-  const articleSlugs = getAllArticleSlugs();
+  // Add articles index page if there are articles
+  if (articleSlugs.length > 0) {
+    routes.push({
+      url: `${baseUrl}/articles`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    });
+  }
 
-  const articleRoutes: MetadataRoute.Sitemap = articleSlugs.map(({ toolId, slug }) => {
-    const article = getArticleBySlug(toolId, slug);
-    const toolConfig = allToolConfigs.find(config => config.id === toolId);
-
-    if (!article || !toolConfig) return null;
-
-    const subdomain = toolConfig.subdomain === 'general' ? 'www' : toolConfig.subdomain;
-    const baseUrl = `https://${subdomain}.yappdf.ai`;
-
-    return {
-      url: `${baseUrl}/articles/${slug}`,
-      lastModified: new Date(article.publishedDate),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    };
-  }).filter((route): route is NonNullable<typeof route> => route !== null);
-
-  // Add articles index pages for each subdomain
-  const articleIndexRoutes: MetadataRoute.Sitemap = allToolConfigs
-    .filter(config => {
-      const content = getAllArticleSlugs().filter(item => item.toolId === config.id);
-      return content.length > 0;
-    })
-    .map(config => {
-      const subdomain = config.subdomain === 'general' ? 'www' : config.subdomain;
-      const baseUrl = `https://${subdomain}.yappdf.ai`;
+  // Add individual article pages
+  const articleRoutes: MetadataRoute.Sitemap = articleSlugs
+    .map(({ toolId, slug }) => {
+      const article = getArticleBySlug(toolId, slug);
+      if (!article) return null;
 
       return {
-        url: `${baseUrl}/articles`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
+        url: `${baseUrl}/articles/${slug}`,
+        lastModified: new Date(article.publishedDate),
+        changeFrequency: 'monthly' as const,
         priority: 0.7,
       };
-    });
+    })
+    .filter((route): route is NonNullable<typeof route> => route !== null);
 
-  return [...routes, ...toolRoutes, ...articleIndexRoutes, ...articleRoutes];
+  return [...routes, ...articleRoutes];
 }
