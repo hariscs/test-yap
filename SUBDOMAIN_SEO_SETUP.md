@@ -14,8 +14,9 @@ export const runtime = 'edge';
 ```
 
 **How it works**:
-- Reads the `host` header from the incoming request
-- Uses `getToolConfigFromHostname()` to identify which subdomain is being accessed
+- Reads the `x-yappdf-subdomain` header set by middleware (preferred)
+- Falls back to parsing the `host` header if middleware header is not present
+- Uses `getToolConfigById()` to get the configuration for the subdomain
 - Generates sitemap entries **only for that specific subdomain**
 - Includes:
   - Homepage
@@ -42,8 +43,9 @@ export const runtime = 'edge';
 ```
 
 **How it works**:
-- Reads the `host` header from the incoming request
-- Uses `getToolConfigFromHostname()` to identify the subdomain
+- Reads the `x-yappdf-subdomain` header set by middleware (preferred)
+- Falls back to parsing the `host` header if middleware header is not present
+- Uses `getToolConfigById()` to get the configuration for the subdomain
 - Generates subdomain-specific robots.txt with:
   - Allow all HTML pages (`/`)
   - Disallow non-HTML resources (JS, CSS, images, etc.)
@@ -238,6 +240,65 @@ Submit to Google Search Console:
 2. Select your property (e.g., `finance.yappdf.ai`)
 3. Navigate to Sitemaps
 4. Submit: `https://finance.yappdf.ai/sitemap.xml`
+
+## Troubleshooting
+
+### Issue: "Couldn't fetch" Error in Google Search Console
+
+**Symptoms**: When submitting sitemap, Google returns "Couldn't fetch" or "General HTTP error"
+
+**Causes & Solutions**:
+
+1. **Middleware Not Running**
+   - Ensure middleware is properly configured in `middleware.ts`
+   - Check that the matcher includes sitemap routes
+   - Verify `x-yappdf-subdomain` header is being set
+
+2. **Edge Runtime Issues**
+   - Confirm both `sitemap.ts` and `robots.ts` have `export const runtime = 'edge';`
+   - Check Cloudflare Pages deployment logs for edge runtime errors
+
+3. **Headers Not Accessible**
+   - Both files now use dual approach:
+     - Primary: Read `x-yappdf-subdomain` from middleware
+     - Fallback: Parse hostname from `host` header
+   - This ensures compatibility with different environments
+
+4. **DNS/Subdomain Not Configured**
+   - Verify subdomain DNS is pointing to your deployment
+   - Test with `nslookup finance.yappdf.ai`
+   - Ensure Cloudflare DNS records are active
+
+5. **Cache Issues**
+   - Clear Cloudflare cache for the subdomain
+   - Wait 5-10 minutes after deployment before testing
+   - Use `?v=timestamp` query parameter to bypass cache: `sitemap.xml?v=123456`
+
+### Testing Locally
+
+Test with different subdomains on localhost:
+```bash
+# Test finance subdomain
+curl http://finance.localhost:3000/sitemap.xml
+
+# Test legal subdomain
+curl http://legal.localhost:3000/sitemap.xml
+
+# Test robots.txt
+curl http://finance.localhost:3000/robots.txt
+```
+
+### Debugging Headers
+
+Check which headers are being sent:
+```bash
+curl -I https://finance.yappdf.ai/sitemap.xml
+```
+
+Look for:
+- `x-yappdf-subdomain` header in the response
+- Proper content type (`application/xml` for sitemap)
+- Status code 200
 
 ## Summary
 
