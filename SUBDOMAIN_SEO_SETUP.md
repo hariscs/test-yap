@@ -14,10 +14,14 @@ export const runtime = 'edge';
 ```
 
 **How it works**:
-- Reads the `x-yappdf-subdomain` header set by middleware (preferred)
-- Falls back to parsing the `host` header if middleware header is not present
+- Reads hostname from multiple sources in priority order:
+  1. `x-forwarded-host` header (set by Cloudflare, Vercel, reverse proxies)
+  2. `host` header (standard HTTP header)
+  3. Fallback to `www.yappdf.ai`
+- Parses subdomain from hostname (e.g., `finance.yappdf.ai` → `finance`)
 - Uses `getToolConfigById()` to get the configuration for the subdomain
 - Generates sitemap entries **only for that specific subdomain**
+- Middleware explicitly includes `/sitemap.xml` in its matcher for proper subdomain detection
 - Includes:
   - Homepage
   - Static pages (about, privacy, terms, disclaimer, contact, how-it-works)
@@ -43,9 +47,13 @@ export const runtime = 'edge';
 ```
 
 **How it works**:
-- Reads the `x-yappdf-subdomain` header set by middleware (preferred)
-- Falls back to parsing the `host` header if middleware header is not present
+- Reads hostname from multiple sources in priority order:
+  1. `x-forwarded-host` header (set by Cloudflare, Vercel, reverse proxies)
+  2. `host` header (standard HTTP header)
+  3. Fallback to `www.yappdf.ai`
+- Parses subdomain from hostname (e.g., `finance.yappdf.ai` → `finance`)
 - Uses `getToolConfigById()` to get the configuration for the subdomain
+- Middleware explicitly includes `/robots.txt` in its matcher for proper subdomain detection
 - Generates subdomain-specific robots.txt with:
   - Allow all HTML pages (`/`)
   - Disallow non-HTML resources (JS, CSS, images, etc.)

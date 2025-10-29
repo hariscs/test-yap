@@ -7,15 +7,22 @@ export const runtime = 'edge';
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const headersList = await headers();
 
-  // Get subdomain from middleware-set header or fallback to host parsing
-  let subdomainId = headersList.get('x-yappdf-subdomain') || 'general';
+  // Try multiple methods to get hostname (important for different deployment platforms and crawlers)
+  const hostname =
+    headersList.get('x-forwarded-host') ||  // Cloudflare, Vercel, most reverse proxies
+    headersList.get('host') ||               // Standard HTTP host header
+    'www.yappdf.ai';                         // Fallback
 
-  // Fallback: parse from host if header not set
-  if (subdomainId === 'general') {
-    const hostname = headersList.get('host') || '';
-    const parts = hostname.split('.');
-    if (parts.length >= 3 && parts[0] !== 'www') {
-      subdomainId = parts[0];
+  // Parse subdomain from hostname
+  let subdomainId = 'general';
+  const parts = hostname.split('.');
+
+  // Check if we have a subdomain (e.g., finance.yappdf.ai has 3+ parts)
+  if (parts.length >= 3) {
+    const firstPart = parts[0];
+    // Ensure it's not 'www' and is a valid subdomain
+    if (firstPart && firstPart !== 'www') {
+      subdomainId = firstPart;
     }
   }
 

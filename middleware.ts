@@ -56,5 +56,7 @@ export const config = {
      * - public folder
      */
     '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg).*)',
+    '/sitemap.xml',  // Explicitly match sitemap for subdomain detection
+    '/robots.txt',   // Explicitly match robots for subdomain detection
   ],
 };
