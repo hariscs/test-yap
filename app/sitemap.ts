@@ -3,6 +3,8 @@ import { headers } from 'next/headers';
 import { getAllArticleSlugs, getArticleBySlug } from '@/lib/articleContent';
 import { getToolConfigFromHostname } from '@/lib/toolConfigs';
 
+export const runtime = 'edge';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const headersList = await headers();
   const hostname = headersList.get('host') || 'www.yappdf.ai';

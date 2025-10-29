@@ -8,6 +8,11 @@ Each subdomain (legal, finance, medical, etc.) automatically generates its own *
 ### 1. Sitemap (`/app/sitemap.ts`)
 **Location**: `/app/sitemap.ts`
 
+**Runtime**: Edge Runtime (required for Cloudflare Pages)
+```typescript
+export const runtime = 'edge';
+```
+
 **How it works**:
 - Reads the `host` header from the incoming request
 - Uses `getToolConfigFromHostname()` to identify which subdomain is being accessed
@@ -30,6 +35,11 @@ https://finance.yappdf.ai/articles/ai-tax-document-analysis-deductions-complianc
 
 ### 2. Robots.txt (`/app/robots.ts`)
 **Location**: `/app/robots.ts`
+
+**Runtime**: Edge Runtime (required for Cloudflare Pages)
+```typescript
+export const runtime = 'edge';
+```
 
 **How it works**:
 - Reads the `host` header from the incoming request
@@ -165,6 +175,13 @@ Deploy your application. The new subdomain will automatically:
 Uses Next.js 14's metadata route handlers:
 - `sitemap.ts` → generates `sitemap.xml`
 - `robots.ts` → generates `robots.txt`
+
+### Edge Runtime
+Both files use Edge Runtime for Cloudflare Pages compatibility:
+```typescript
+export const runtime = 'edge';
+```
+This is **required** for deployment on Cloudflare Pages and other edge platforms.
 
 ### TypeScript Support
 Fully typed with Next.js metadata route types:
