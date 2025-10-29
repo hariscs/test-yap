@@ -36,12 +36,15 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: [
+          '/',
+          '/sitemap.xml',  // Explicitly allow sitemap.xml
+        ],
         disallow: [
           '/*.js$',
           '/*.css$',
           '/*.json$',
-          '/*.xml$',
+          '/*.xml$',        // Block other XML files, but sitemap.xml is explicitly allowed above
           '/*.svg$',
           '/*.png$',
           '/*.jpg$',
