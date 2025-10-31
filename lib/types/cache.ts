@@ -9,6 +9,12 @@ export interface QnAPair {
   question: string;
   answer: string;
   relevance?: number; // Optional relevance score (0-1) for ranking
+  references?: Array<{
+    type: 'url' | 'image';
+    url: string;
+    title: string;
+    description?: string;
+  }>;
 }
 
 /**
@@ -29,6 +35,12 @@ export interface PDFCacheData {
   // Optional metadata
   pageCount?: number;
   documentType?: string; // e.g., "contract", "research paper", "invoice"
+  references?: Array<{
+    type: 'url' | 'image';
+    url: string;
+    title: string;
+    description?: string;
+  }>;
 }
 
 /**
@@ -68,6 +80,12 @@ export interface ChatResponse {
   isFromCache: boolean; // Indicates if response came from cached Q&A
   matchedQuestion?: string; // If from cache, shows which question was matched
   error?: string;
+  references?: Array<{
+    type: 'url' | 'image';
+    url: string;
+    title: string;
+    description?: string;
+  }>;
 }
 
 /**

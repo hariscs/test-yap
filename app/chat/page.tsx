@@ -24,6 +24,7 @@ export default function ChatPage() {
   const [allQuestions, setAllQuestions] = useState<QnAPair[]>([]); // Store all Q&A pairs
   const [usedQuestionIndices, setUsedQuestionIndices] = useState<Set<number>>(new Set());
   const [isAnalysisComplete, setIsAnalysisComplete] = useState(false);
+  const [streamingMessageIndex, setStreamingMessageIndex] = useState<number | null>(null);
 
   // Generate unique session ID
   const generateSessionId = () => {
@@ -244,23 +245,62 @@ export default function ChatPage() {
         // Store summary
         setSummary(result.data.summary);
 
-        // Store ALL questions for rotation
+        // Store ALL questions for rotation and display
         const shuffledQuestions = shuffleArray<QnAPair>(result.data.qnaSet);
         setAllQuestions(shuffledQuestions);
 
-        // Get first 4 unique questions
-        const initialQuestions = shuffledQuestions.slice(0, 4);
-        setSuggestedQuestions(initialQuestions);
+        // Set ALL questions as suggested questions (for "/" trigger in ChatBox)
+        setSuggestedQuestions(shuffledQuestions);
 
-        // Mark first 4 as used
+        // Mark first 4 as used for rotation tracking
         setUsedQuestionIndices(new Set([0, 1, 2, 3]));
 
-        // Show summary as first message
+        // Show comprehensive analysis as first message with streaming effect
+        const keyPointsList = result.data.keyPoints.map((point: string) => `- ${point}`).join('\n');
+        const fullContent = `## Document Summary\n\n${result.data.summary}\n\n## Detailed Analysis\n\n${result.data.detailedAnalysis}\n\n## Key Points\n\n${keyPointsList}`;
+
+        // Stream the message character by character
         const summaryMessage: Message = {
           role: 'assistant',
-          content: `**Document Summary**\n\n${result.data.summary}`,
+          content: '',
+          references: result.data.references || []
         };
         setMessages([summaryMessage]);
+        setStreamingMessageIndex(0);
+
+        // Smooth streaming effect using requestAnimationFrame
+        let currentIndex = 0;
+        let lastUpdateTime = performance.now();
+        const charsPerSecond = 150; // Adjust speed here (higher = faster)
+
+        const streamText = (timestamp: number) => {
+          const elapsed = timestamp - lastUpdateTime;
+
+          // Update every ~16ms (60fps) but add multiple characters based on speed
+          if (elapsed >= 16) {
+            const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
+            currentIndex = Math.min(currentIndex + charsToAdd, fullContent.length);
+
+            setMessages((prev) => {
+              const newMessages = [...prev];
+              const lastMsg = newMessages[0];
+              return [{
+                ...lastMsg,
+                content: fullContent.substring(0, currentIndex),
+              }];
+            });
+
+            lastUpdateTime = timestamp;
+          }
+
+          if (currentIndex < fullContent.length) {
+            requestAnimationFrame(streamText);
+          } else {
+            setStreamingMessageIndex(null);
+          }
+        };
+
+        requestAnimationFrame(streamText);
 
         setIsAnalysisComplete(true);
 
@@ -321,12 +361,55 @@ export default function ChatPage() {
       const data = await response.json();
 
       if (data.success) {
+        console.log('[REFERENCES DEBUG] API Response:', { references: data.references });
+        // Add empty message first - references will come from API response if available
         const aiMessage: Message = {
           role: 'assistant',
-          content: data.response,
+          content: '',
+          references: data.references || []
+        };
+        console.log('[REFERENCES DEBUG] Message created with references:', aiMessage.references);
+        setMessages((prev) => {
+          const newMessages = [...prev, aiMessage];
+          setStreamingMessageIndex(newMessages.length - 1);
+          console.log('[REFERENCES DEBUG] Message added to state:', newMessages[newMessages.length - 1]);
+          return newMessages;
+        });
+
+        // Smooth streaming effect using requestAnimationFrame
+        const fullResponse = data.response;
+        let currentIndex = 0;
+        let lastUpdateTime = performance.now();
+        const charsPerSecond = 150;
+
+        const streamText = (timestamp: number) => {
+          const elapsed = timestamp - lastUpdateTime;
+
+          if (elapsed >= 16) {
+            const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
+            currentIndex = Math.min(currentIndex + charsToAdd, fullResponse.length);
+
+            setMessages((prev) => {
+              const newMessages = [...prev];
+              const lastMsg = newMessages[newMessages.length - 1];
+              newMessages[newMessages.length - 1] = {
+                ...lastMsg,
+                content: fullResponse.substring(0, currentIndex),
+              };
+              return newMessages;
+            });
+
+            lastUpdateTime = timestamp;
+          }
+
+          if (currentIndex < fullResponse.length) {
+            requestAnimationFrame(streamText);
+          } else {
+            setStreamingMessageIndex(null);
+          }
         };
 
-        setMessages((prev) => [...prev, aiMessage]);
+        requestAnimationFrame(streamText);
       } else {
         throw new Error(data.error || 'Failed to get response');
       }
@@ -339,6 +422,21 @@ export default function ChatPage() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  /**
+   * Regenerate a response
+   */
+  const handleRegenerateResponse = async (messageIndex: number) => {
+    // Find the user message that triggered this response
+    if (messageIndex < 1) return; // Can't regenerate first message
+
+    const userMessage = messages[messageIndex - 1];
+    if (userMessage.role !== 'user') return;
+
+    // Remove the assistant response and regenerate
+    setMessages((prev) => prev.slice(0, messageIndex));
+    await handleSendMessage(userMessage.content);
   };
 
   /**
@@ -360,13 +458,53 @@ export default function ChatPage() {
         content: question,
       };
 
-      // Add assistant response with cached answer
+      // Add empty assistant response with references if available
       const assistantMessage: Message = {
         role: 'assistant',
-        content: qnaPair.answer,
+        content: '',
+        references: qnaPair.references || []
       };
 
-      setMessages(prev => [...prev, userMessage, assistantMessage]);
+      setMessages(prev => {
+        const newMessages = [...prev, userMessage, assistantMessage];
+        setStreamingMessageIndex(newMessages.length - 1);
+        return newMessages;
+      });
+
+      // Smooth streaming effect using requestAnimationFrame
+      const fullAnswer = qnaPair.answer;
+      let currentIndex = 0;
+      let lastUpdateTime = performance.now();
+      const charsPerSecond = 150;
+
+      const streamText = (timestamp: number) => {
+        const elapsed = timestamp - lastUpdateTime;
+
+        if (elapsed >= 16) {
+          const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
+          currentIndex = Math.min(currentIndex + charsToAdd, fullAnswer.length);
+
+          setMessages((prev) => {
+            const newMessages = [...prev];
+            const lastMsg = newMessages[newMessages.length - 1];
+            newMessages[newMessages.length - 1] = {
+              ...lastMsg,
+              content: fullAnswer.substring(0, currentIndex),
+            };
+            return newMessages;
+          });
+
+          lastUpdateTime = timestamp;
+        }
+
+        if (currentIndex < fullAnswer.length) {
+          requestAnimationFrame(streamText);
+        } else {
+          setStreamingMessageIndex(null);
+        }
+      };
+
+      requestAnimationFrame(streamText);
     } else {
       // Fallback: send through normal flow (shouldn't happen)
       console.warn(`[Chat] ⚠️ Q&A pair not found, falling back to normal flow`);
@@ -492,6 +630,8 @@ export default function ChatPage() {
       onSuggestedQuestionClick={handleSuggestedQuestion}
       pdfSessionId={pdfSessionId}
       agentName={toolConfig?.agentName || 'Yap AI'}
+      streamingMessageIndex={streamingMessageIndex}
+      onRegenerateResponse={handleRegenerateResponse}
     />
   );
 }

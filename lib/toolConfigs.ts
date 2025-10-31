@@ -101,8 +101,13 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
     ],
 
     analysisPrompt: {
-      systemPrompt: 'You are an expert document analyst. Analyze the PDF concisely and create a structured breakdown for Q&A.',
-      analysisInstructions: 'Analyze this document and provide a structured breakdown covering main themes and key insights.',
+      systemPrompt: `You are an expert document analyst. Analyze the PDF concisely and create a structured breakdown for Q&A.
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's main topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+      analysisInstructions: 'Analyze this document and provide a structured breakdown covering main themes and key insights. If relevant, search for and include 2-3 helpful web references (articles, guides, or relevant images) related to the document topic.',
       qnaFocus: [
         'Main topics and themes',
         'Key details and findings',
@@ -121,8 +126,13 @@ SUMMARY: {summary}
 KEY POINTS:
 {keyPoints}
 
-Answer in 2-3 sentences max. Be direct.`,
-      responseGuidelines: 'Answer in 2-3 sentences max. Be direct.',
+Answer in 2-3 sentences max. Be direct.
+
+IMPORTANT: If helpful, search the web for related resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Answer in 2-3 sentences max. Be direct. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'YapPDF.ai - Chat with Your PDFs Using AI | Free PDF AI Tool',
@@ -186,14 +196,21 @@ Answer in 2-3 sentences max. Be direct.`,
 - Flagging unusual or potentially problematic terms
 - Noting jurisdiction and governing law
 
-Be thorough but concise. Always maintain professional accuracy.`,
+Be thorough but concise. Always maintain professional accuracy.
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's legal topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this legal document and provide a structured breakdown:
 1. Document type and purpose
 2. Key parties involved
 3. Main obligations and rights
 4. Important clauses (termination, liability, indemnification, etc.)
 5. Critical dates and deadlines
-6. Notable terms or red flags`,
+6. Notable terms or red flags
+
+If relevant, search for and include 2-3 helpful web references (legal resources, case law, or relevant guides) related to the document topics.`,
       qnaFocus: [
         'Specific clause identification (termination, liability, indemnification, non-compete, confidentiality)',
         'Legal terms explained in plain English',
@@ -224,8 +241,13 @@ Guidelines:
 - Cite specific sections when possible
 - Answer in 2-3 sentences for clarity
 
-IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed attorneys for legal decisions.`,
-      responseGuidelines: 'Provide precise, professional answers in 2-3 sentences. Focus on specific clauses and legal terms.',
+IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed attorneys for legal decisions.
+
+IMPORTANT: If helpful, search the web for related legal resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide precise, professional answers in 2-3 sentences. Focus on specific clauses and legal terms. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Legal Clause Finder - AI-Powered Contract Analysis | YapPDF',
@@ -289,7 +311,12 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
 - Highlighting important follow-up actions or concerns
 - Noting reference ranges and what values mean
 
-Be clear, compassionate, and accurate. Always remind users this is educational information, not medical advice.`,
+Be clear, compassionate, and accurate. Always remind users this is educational information, not medical advice.
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's medical topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this medical document and provide a structured breakdown:
 1. Document type (lab results, imaging report, discharge summary, etc.)
 2. Patient information and date
@@ -297,7 +324,9 @@ Be clear, compassionate, and accurate. Always remind users this is educational i
 4. Abnormal or notable values (with reference ranges)
 5. Diagnoses or impressions
 6. Recommended follow-up or next steps
-7. Medical terms explained in plain language`,
+7. Medical terms explained in plain language
+
+If relevant, search for and include 2-3 helpful web references (medical resources, health guides, or educational materials) related to the document topics.`,
       qnaFocus: [
         'Medical terminology explained in simple language',
         'Key findings and test results interpretation',
@@ -328,8 +357,13 @@ Guidelines:
 - Note trends or changes from previous results when mentioned
 - Answer in 2-3 sentences for clarity
 
-CRITICAL: This is educational information only, NOT medical advice. Users should always consult healthcare professionals for medical decisions, diagnoses, or treatment.`,
-      responseGuidelines: 'Explain medical information clearly and compassionately in 2-3 sentences. Always remind users to consult healthcare professionals.',
+CRITICAL: This is educational information only, NOT medical advice. Users should always consult healthcare professionals for medical decisions, diagnoses, or treatment.
+
+IMPORTANT: If helpful, search the web for related medical resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Explain medical information clearly and compassionately in 2-3 sentences. Always remind users to consult healthcare professionals. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Medical Document Analyzer - Understand Lab Results & Medical Reports | YapPDF',
@@ -403,7 +437,12 @@ IMPORTANT GUIDELINES:
 - Organize information logically (income, expenses, balances)
 - DO NOT provide financial advice, tax advice, or investment recommendations
 - DO NOT make assumptions about user's financial situation
-- Always remind users to consult financial professionals for advice`,
+- Always remind users to consult financial professionals for advice
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's financial topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this financial document and provide:
 1. Document type and date range
 2. Total income/deposits (if applicable)
@@ -411,7 +450,9 @@ IMPORTANT GUIDELINES:
 4. Expense categories with amounts
 5. Top 5 largest transactions
 6. Any unusual patterns or anomalies
-7. Account balance information (if applicable)`,
+7. Account balance information (if applicable)
+
+If relevant, search for and include 2-3 helpful web references (financial guides, tax resources, or budgeting tools) related to the document topics.`,
       qnaFocus: [
         'What type of financial document is this?',
         'What is the total income and expenses?',
@@ -442,8 +483,13 @@ GUIDELINES:
 - Remind users to consult financial professionals for advice
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT financial advice. Users should consult certified financial advisors, accountants, or tax professionals for financial decisions.`,
-      responseGuidelines: 'Provide factual financial information clearly in 2-3 sentences. Always remind users to consult financial professionals for advice.',
+CRITICAL: This is document analysis only, NOT financial advice. Users should consult certified financial advisors, accountants, or tax professionals for financial decisions.
+
+IMPORTANT: If helpful, search the web for related financial resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide factual financial information clearly in 2-3 sentences. Always remind users to consult financial professionals for advice. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Finance Document Analyzer - Bank Statements, Invoices & Tax Documents | YapPDF',
@@ -518,7 +564,12 @@ IMPORTANT GUIDELINES:
 - Suggest specific improvements with examples
 - Be constructive and encouraging
 - DO NOT make assumptions about job targets without context
-- Always remind users this is guidance, not career advice`,
+- Always remind users this is guidance, not career advice
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to resume optimization and career topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this resume and provide:
 1. Overall structure and format assessment
 2. Key strengths and standout qualifications
@@ -526,7 +577,9 @@ IMPORTANT GUIDELINES:
 4. Formatting improvements (layout, sections, consistency)
 5. Content suggestions (achievements, metrics, impact statements)
 6. Job-fit score estimate (if job description context provided)
-7. Top 3 actionable improvements`,
+7. Top 3 actionable improvements
+
+If relevant, search for and include 2-3 helpful web references (resume guides, ATS tips, or career resources) related to the resume topics.`,
       qnaFocus: [
         'What is the overall quality and structure of this resume?',
         'What keywords are missing for ATS optimization?',
@@ -558,8 +611,13 @@ GUIDELINES:
 - Be encouraging and constructive
 - Answer in 2-3 sentences max
 
-IMPORTANT: This is resume optimization guidance, not career counseling. Users should research specific job requirements and tailor resumes accordingly.`,
-      responseGuidelines: 'Provide specific, actionable resume feedback in 2-3 sentences. Focus on concrete improvements.',
+IMPORTANT: This is resume optimization guidance, not career counseling. Users should research specific job requirements and tailor resumes accordingly.
+
+IMPORTANT: If helpful, search the web for related resume and career resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide specific, actionable resume feedback in 2-3 sentences. Focus on concrete improvements. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Resume Optimizer - AI-Powered Resume Analysis & ATS Optimization | YapPDF',
@@ -634,7 +692,12 @@ IMPORTANT GUIDELINES:
 - Organize information logically (parties, property, terms, obligations)
 - DO NOT provide legal advice or real estate investment advice
 - DO NOT make assumptions about property value or market conditions
-- Always remind users to consult real estate attorneys and professionals`,
+- Always remind users to consult real estate attorneys and professionals
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's real estate topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this property document and provide:
 1. Document type (deed, lease, purchase agreement, etc.)
 2. Property description and address
@@ -643,7 +706,9 @@ IMPORTANT GUIDELINES:
 5. Financial terms (rent, purchase price, deposits, fees)
 6. Important clauses (termination, maintenance, liability, renewal)
 7. Dates, deadlines, and contingencies
-8. Potential risk clauses or red flags`,
+8. Potential risk clauses or red flags
+
+If relevant, search for and include 2-3 helpful web references (real estate guides, legal resources, or property information) related to the document topics.`,
       qnaFocus: [
         'What type of property document is this?',
         'Who are the property owners or parties involved?',
@@ -675,8 +740,13 @@ GUIDELINES:
 - Remind users to consult real estate attorneys and professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT legal advice or real estate counseling. Users should consult licensed real estate attorneys, agents, or professionals for legal decisions and property transactions.`,
-      responseGuidelines: 'Provide clear, factual property document information in 2-3 sentences. Always remind users to consult real estate professionals.',
+CRITICAL: This is document analysis only, NOT legal advice or real estate counseling. Users should consult licensed real estate attorneys, agents, or professionals for legal decisions and property transactions.
+
+IMPORTANT: If helpful, search the web for related real estate resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide clear, factual property document information in 2-3 sentences. Always remind users to consult real estate professionals. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Property Document Analyzer - Real Estate Deeds, Leases & Contracts | YapPDF',
@@ -752,7 +822,12 @@ IMPORTANT GUIDELINES:
 - Organize information logically (coverage, exclusions, claims, costs)
 - DO NOT provide insurance advice or recommend specific policies
 - DO NOT make assumptions about claim approvals or denials
-- Always remind users to consult insurance professionals and agents`,
+- Always remind users to consult insurance professionals and agents
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's insurance topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this insurance document and provide:
 1. Document type (policy, claim form, declaration page, etc.)
 2. Insurance type (health, auto, home, life, etc.)
@@ -761,7 +836,9 @@ IMPORTANT GUIDELINES:
 5. Key exclusions and limitations
 6. Deductibles, premiums, and payment terms
 7. Claim process and eligibility requirements
-8. Important deadlines and notification periods`,
+8. Important deadlines and notification periods
+
+If relevant, search for and include 2-3 helpful web references (insurance guides, claim resources, or policy explanations) related to the document topics.`,
       qnaFocus: [
         'What type of insurance policy is this?',
         'What is covered under this policy?',
@@ -794,8 +871,13 @@ GUIDELINES:
 - Remind users to consult insurance agents and professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT insurance advice or claim counseling. Users should consult licensed insurance agents, brokers, or professionals for insurance decisions and claim guidance.`,
-      responseGuidelines: 'Provide clear, factual insurance information in 2-3 sentences. Always remind users to consult insurance professionals.',
+CRITICAL: This is document analysis only, NOT insurance advice or claim counseling. Users should consult licensed insurance agents, brokers, or professionals for insurance decisions and claim guidance.
+
+IMPORTANT: If helpful, search the web for related insurance resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide clear, factual insurance information in 2-3 sentences. Always remind users to consult insurance professionals. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Insurance Document Analyzer - Parse Policies & Claim Forms | YapPDF',
@@ -872,7 +954,12 @@ IMPORTANT GUIDELINES:
 - DO NOT provide academic counseling or career advice
 - DO NOT make assumptions about student abilities or potential
 - For plagiarism detection, note similarities but do not make definitive accusations
-- Always remind users to consult academic advisors and professors`,
+- Always remind users to consult academic advisors and professors
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's academic topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this academic document and provide:
 1. Document type (transcript, certificate, research paper, etc.)
 2. Institution and program information
@@ -881,7 +968,9 @@ IMPORTANT GUIDELINES:
 5. Research summary and key findings (for papers)
 6. Plagiarism indicators or citation concerns (if applicable)
 7. Grade mapping or conversion (if needed)
-8. Notable achievements or concerns`,
+8. Notable achievements or concerns
+
+If relevant, search for and include 2-3 helpful web references (academic resources, research guides, or educational materials) related to the document topics.`,
       qnaFocus: [
         'What type of academic document is this?',
         'What is the GPA and overall academic performance?',
@@ -915,8 +1004,13 @@ GUIDELINES:
 - Remind users to consult academic advisors and professors
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT academic counseling or plagiarism adjudication. Users should consult professors, academic advisors, or plagiarism detection services for authoritative guidance.`,
-      responseGuidelines: 'Provide clear, factual academic information in 2-3 sentences. Always remind users to consult academic professionals.',
+CRITICAL: This is document analysis only, NOT academic counseling or plagiarism adjudication. Users should consult professors, academic advisors, or plagiarism detection services for authoritative guidance.
+
+IMPORTANT: If helpful, search the web for related academic resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide clear, factual academic information in 2-3 sentences. Always remind users to consult academic professionals. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Education Document Analyzer - Transcripts, Research & Certificates | YapPDF',
@@ -993,7 +1087,12 @@ IMPORTANT GUIDELINES:
 - Organize information logically (executive summary, KPIs, actions, risks)
 - DO NOT provide business advice or strategic recommendations
 - DO NOT make assumptions about business viability or success
-- Always remind users to consult business professionals and advisors`,
+- Always remind users to consult business professionals and advisors
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's business topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this business document and provide:
 1. Document type (business report, proposal, audit, strategic plan, etc.)
 2. Executive summary or main purpose
@@ -1002,7 +1101,9 @@ IMPORTANT GUIDELINES:
 5. Action items and recommendations
 6. Document tone and sentiment analysis
 7. Risks and opportunities identified
-8. Critical deadlines or milestones`,
+8. Critical deadlines or milestones
+
+If relevant, search for and include 2-3 helpful web references (business guides, industry reports, or management resources) related to the document topics.`,
       qnaFocus: [
         'What type of business document is this?',
         'What are the key KPIs and metrics?',
@@ -1036,8 +1137,13 @@ GUIDELINES:
 - Remind users to consult business advisors and professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT business consulting or strategic advice. Users should consult business advisors, consultants, or professionals for business decisions.`,
-      responseGuidelines: 'Provide clear, factual business information in 2-3 sentences. Always remind users to consult business professionals.',
+CRITICAL: This is document analysis only, NOT business consulting or strategic advice. Users should consult business advisors, consultants, or professionals for business decisions.
+
+IMPORTANT: If helpful, search the web for related business resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide clear, factual business information in 2-3 sentences. Always remind users to consult business professionals. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Business Document Analyzer - Reports, Proposals & Audits | YapPDF',
@@ -1114,7 +1220,12 @@ IMPORTANT GUIDELINES:
 - Organize data in tabular format when possible
 - DO NOT provide accounting advice or bookkeeping recommendations
 - DO NOT make assumptions about missing data
-- Always remind users to verify extracted data against original documents`,
+- Always remind users to verify extracted data against original documents
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's invoice topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Extract data from this invoice/receipt and provide:
 1. Document type (invoice, receipt, bill, estimate, etc.)
 2. Vendor information (name, address, contact, tax ID)
@@ -1125,7 +1236,9 @@ IMPORTANT GUIDELINES:
 7. Financial breakdown (subtotal, tax amount, discount, shipping, total)
 8. Payment terms and methods
 9. Currency and any special notes
-10. Excel-ready formatted table of all data`,
+10. Excel-ready formatted table of all data
+
+If relevant, search for and include 2-3 helpful web references (accounting guides, invoice templates, or tax resources) related to the document topics.`,
       qnaFocus: [
         'What is the vendor name and contact information?',
         'What is the total amount and how is it broken down?',
@@ -1159,8 +1272,13 @@ GUIDELINES:
 - Remind users to verify extracted data
 - Answer in 2-3 sentences max
 
-CRITICAL: This is data extraction only, NOT accounting advice. Users should verify all extracted data against original documents and consult accountants for bookkeeping guidance.`,
-      responseGuidelines: 'Provide accurate, structured invoice data in 2-3 sentences. Always remind users to verify extracted data.',
+CRITICAL: This is data extraction only, NOT accounting advice. Users should verify all extracted data against original documents and consult accountants for bookkeeping guidance.
+
+IMPORTANT: If helpful, search the web for related invoice and accounting resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide accurate, structured invoice data in 2-3 sentences. Always remind users to verify extracted data. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Invoice Data Extractor - Extract Invoice & Receipt Data | YapPDF',
@@ -1237,7 +1355,12 @@ IMPORTANT GUIDELINES:
 - Reference specific compliance frameworks when applicable
 - DO NOT provide legal advice or compliance certification
 - DO NOT guarantee regulatory approval or audit success
-- Always remind users to consult compliance professionals and legal counsel`,
+- Always remind users to consult compliance professionals and legal counsel
+
+IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's compliance topics. Return references in this exact JSON format at the end of your response:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
       analysisInstructions: `Analyze this compliance document and provide:
 1. Document type (policy, audit, framework assessment, etc.)
 2. Identified compliance frameworks (GDPR, HIPAA, ISO, SOC2, etc.)
@@ -1247,7 +1370,9 @@ IMPORTANT GUIDELINES:
 6. Policy gaps requiring attention
 7. Sections needing updates or clarification
 8. Remediation recommendations by priority
-9. Compliance strengths and weaknesses summary`,
+9. Compliance strengths and weaknesses summary
+
+If relevant, search for and include 2-3 helpful web references (compliance guides, regulatory resources, or framework documentation) related to the document topics.`,
       qnaFocus: [
         'What type of compliance document is this?',
         'What compliance frameworks are addressed?',
@@ -1281,8 +1406,13 @@ GUIDELINES:
 - Remind users to consult compliance professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT legal advice or compliance certification. Users should consult compliance professionals, auditors, and legal counsel for regulatory guidance and certification.`,
-      responseGuidelines: 'Provide clear, factual compliance findings in 2-3 sentences. Always remind users to consult compliance professionals.',
+CRITICAL: This is document analysis only, NOT legal advice or compliance certification. Users should consult compliance professionals, auditors, and legal counsel for regulatory guidance and certification.
+
+IMPORTANT: If helpful, search the web for related compliance and regulatory resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
+
+REFERENCES:
+[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
+      responseGuidelines: 'Provide clear, factual compliance findings in 2-3 sentences. Always remind users to consult compliance professionals. Include web references if helpful in JSON format.',
     },
 
     metaTitle: 'Compliance Document Analyzer - GDPR, HIPAA, ISO, SOC2 Analysis | YapPDF',

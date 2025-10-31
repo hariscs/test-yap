@@ -32,6 +32,7 @@ The concluding section synthesizes the information presented and offers actionab
       'Risk assessment and mitigation approaches included',
       'Cost-benefit analysis provided for major initiatives',
     ],
+    references: generateDummyReferences(),
     qnaSet: [
       {
         question: 'What is the main purpose of this document?',
@@ -77,8 +78,15 @@ The concluding section synthesizes the information presented and offers actionab
   };
 }
 
+export interface DummyReference {
+  type: 'url' | 'image';
+  url: string;
+  title: string;
+  description?: string;
+}
+
 /**
- * Generate dummy chat response
+ * Generate dummy chat response with references
  * Simulates what Claude would return from getChatResponseWithHaiku
  */
 export function generateDummyChatResponse(question: string): string {
@@ -127,6 +135,32 @@ export function generateDummyChatResponse(question: string): string {
 
   // Default response for questions that don't match patterns
   return 'Based on the document content, this relates to the key themes of analysis, recommendations, and implementation strategies discussed throughout. The document provides comprehensive coverage of this topic with supporting details and actionable insights.';
+}
+
+/**
+ * Generate sample references for dummy responses
+ */
+export function generateDummyReferences(): DummyReference[] {
+  return [
+    {
+      type: 'url',
+      url: 'https://example.com/research-paper',
+      title: 'Research Paper: Implementation Strategies',
+      description: 'Comprehensive guide on best practices for phased implementation and stakeholder management in complex projects.'
+    },
+    {
+      type: 'url',
+      url: 'https://example.com/case-study',
+      title: 'Case Study: Similar Implementation',
+      description: 'Real-world example of successful implementation with measurable ROI and lessons learned from the process.'
+    },
+    {
+      type: 'image',
+      url: 'https://via.placeholder.com/400x300/8B5CF6/FFFFFF?text=Project+Timeline',
+      title: 'Project Timeline Visualization',
+      description: 'Visual representation of the implementation phases and key milestones across the project lifecycle.'
+    }
+  ];
 }
 
 /**

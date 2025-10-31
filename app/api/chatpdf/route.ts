@@ -20,6 +20,7 @@ import { getChatResponseWithHaiku } from '@/lib/claudeService';
 import { ChatRequest, ChatResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 import { validateQuery } from '@/lib/utils/queryValidator';
+import { generateDummyReferences, isDummyModeEnabled } from '@/lib/dummyData';
 
 export const runtime = 'edge';
 
@@ -104,11 +105,12 @@ export async function POST(request: NextRequest) {
       chatPromptConfig
     );
 
-    // Return response
+    // Return response with references if in dummy mode
     return NextResponse.json({
       success: true,
       response: haikuResponse,
       isFromCache: false,
+      references: isDummyModeEnabled() ? generateDummyReferences() : undefined,
     } as ChatResponse);
 
   } catch (error: any) {

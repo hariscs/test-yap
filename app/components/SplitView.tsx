@@ -17,6 +17,8 @@ interface SplitViewProps {
   onSuggestedQuestionClick?: (question: string) => void;
   pdfSessionId?: string;
   agentName?: string;
+  streamingMessageIndex?: number | null;
+  onRegenerateResponse?: (messageIndex: number) => void;
 }
 
 export default function SplitView({
@@ -29,6 +31,8 @@ export default function SplitView({
   onSuggestedQuestionClick,
   pdfSessionId = '',
   agentName = 'Yap AI',
+  streamingMessageIndex = null,
+  onRegenerateResponse,
 }: SplitViewProps) {
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
@@ -77,6 +81,8 @@ export default function SplitView({
             suggestedQuestions={suggestedQuestions}
             onSuggestedQuestionClick={onSuggestedQuestionClick}
             pdfSessionId={pdfSessionId}
+            streamingMessageIndex={streamingMessageIndex}
+            onRegenerateResponse={onRegenerateResponse}
           />
         </div>
       </div>
