@@ -78,6 +78,40 @@ export default function ChatPage() {
     setToolConfig(config);
   }, []);
 
+  // Warn user before refresh/leaving page if there's an active session
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      // Only show warning if user has started a session (has messages)
+      if (messages.length > 0) {
+        e.preventDefault();
+        // Chrome requires returnValue to be set
+        e.returnValue = 'Your session will be ended if you refresh or leave this page. Are you sure?';
+        return e.returnValue;
+      }
+    };
+
+    const handleUnload = () => {
+      // Clear session storage when leaving
+      if (messages.length > 0) {
+        sessionStorage.removeItem('pdfFileName');
+        sessionStorage.removeItem('pdfFileSize');
+        sessionStorage.removeItem('pdfFileData');
+        sessionStorage.removeItem('initialQuestion');
+        sessionStorage.removeItem('pdfText');
+        sessionStorage.removeItem('userId');
+        sessionStorage.removeItem('userEmail');
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('unload', handleUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('unload', handleUnload);
+    };
+  }, [messages]);
+
   // Load file and start analysis on mount
   useEffect(() => {
     if (!toolConfig) return;

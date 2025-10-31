@@ -10,9 +10,14 @@
  * - Reduced max tokens to minimize costs
  * - Smaller input limits (2MB files, 3 pages max)
  * - Aggressive caching to reduce API calls
+ *
+ * Dummy Mode:
+ * - Set NEXT_PUBLIC_DUMMY_MODE=true to use dummy responses for testing
+ * - No API calls or costs incurred in dummy mode
  */
 
 import { PDFCacheData, QnAPair } from './types/cache';
+import { generateDummyAnalysis, generateDummyChatResponse, simulateApiDelay, isDummyModeEnabled } from './dummyData';
 
 /**
  * Claude model identifiers
@@ -72,6 +77,13 @@ export async function analyzePDFWithHaiku(
   fileName: string,
   promptConfig?: AnalysisPromptConfig
 ): Promise<PDFCacheData> {
+  // DUMMY MODE: Return dummy data without calling API
+  if (isDummyModeEnabled()) {
+    console.log('🎭 DUMMY MODE: Using dummy analysis data instead of calling Claude API');
+    await simulateApiDelay(1200, 2000); // Simulate realistic API delay
+    return generateDummyAnalysis(fileName, pdfText.length);
+  }
+
   const apiKey = process.env.CLAUDE_API_KEY;
 
   if (!apiKey) {
@@ -263,6 +275,13 @@ export async function getChatResponseWithHaiku(
   conversationHistory: ClaudeMessage[] = [],
   chatPromptConfig?: ChatPromptConfig
 ): Promise<string> {
+  // DUMMY MODE: Return dummy response without calling API
+  if (isDummyModeEnabled()) {
+    console.log('🎭 DUMMY MODE: Using dummy chat response instead of calling Claude API');
+    await simulateApiDelay(600, 1200); // Simulate realistic API delay
+    return generateDummyChatResponse(question);
+  }
+
   const apiKey = process.env.CLAUDE_API_KEY;
 
   if (!apiKey) {

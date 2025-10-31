@@ -3,12 +3,14 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Menu, X, LogOut, User, AlertCircle } from 'lucide-react';
+import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap } from 'lucide-react';
 import { SITE_CONFIG, COLORS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
+import { useUsageStats } from '@/lib/hooks/useUsageStats';
 
 export default function NavBar() {
   const { user, loading, signInWithGoogle, signOut } = useAuth();
+  const { currentTool, isLoading: usageLoading } = useUsageStats();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -166,7 +168,7 @@ export default function NavBar() {
 
                     {/* Dropdown Menu */}
                     {isProfileOpen && (
-                      <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 animate-fade-in">
+                      <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 animate-fade-in">
                         {/* User Info */}
                         <div className="px-4 py-3 border-b border-gray-100">
                           <p className="text-sm font-semibold text-gray-900 truncate">
@@ -176,6 +178,37 @@ export default function NavBar() {
                             {user.email}
                           </p>
                         </div>
+
+                        {/* Daily Usage - Current Tool Only */}
+                        {!usageLoading && currentTool && (
+                          <div className="px-4 py-3 border-b border-gray-100">
+                            {currentTool.remainingToday === 0 ? (
+                              // Limit Reached
+                              <div className="flex items-center gap-2 p-3 bg-red-50 rounded-lg border border-red-200">
+                                <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                                <div className="flex-1">
+                                  <p className="text-xs font-semibold text-red-900">
+                                    Daily limit used
+                                  </p>
+                                  <p className="text-xs text-red-700 mt-0.5">
+                                    Resets at midnight UTC
+                                  </p>
+                                </div>
+                              </div>
+                            ) : (
+                              // Limit Available
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="w-4 h-4 text-green-600" />
+                                  <span className="text-xs font-semibold text-gray-700">Daily Limit</span>
+                                </div>
+                                <span className="text-xs font-bold text-green-600">
+                                  {currentTool.remainingToday} remaining
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        )}
 
                         {/* Menu Items */}
                         <div className="py-1">
@@ -223,38 +256,72 @@ export default function NavBar() {
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            isMenuOpen ? 'max-h-[500px] opacity-100 pb-6' : 'max-h-0 opacity-0'
+          className={`md:hidden transition-all duration-300 ease-in-out ${
+            isMenuOpen ? 'max-h-[80vh] opacity-100 pb-6 overflow-y-auto' : 'max-h-0 opacity-0 overflow-hidden'
           }`}
         >
           <div className="pt-4 space-y-2">
             {/* User Info in Mobile Menu */}
             {user && (
-              <div className="px-4 py-3 mb-2 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
-                <div className="flex items-center gap-3">
-                  {user.photoURL ? (
-                    <Image
-                      src={user.photoURL}
-                      alt={user.displayName || 'User'}
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full border-2 border-purple-500"
-                      unoptimized
-                    />
-                  ) : (
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-semibold">
-                      {user.displayName?.[0] || user.email?.[0] || 'U'}
+              <div className="mb-2 space-y-2">
+                {/* User Profile Card */}
+                <div className="px-4 py-3 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
+                  <div className="flex items-center gap-3">
+                    {user.photoURL ? (
+                      <Image
+                        src={user.photoURL}
+                        alt={user.displayName || 'User'}
+                        width={48}
+                        height={48}
+                        className="w-12 h-12 rounded-full border-2 border-purple-500"
+                        unoptimized
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-semibold">
+                        {user.displayName?.[0] || user.email?.[0] || 'U'}
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-gray-900 truncate">
+                        {user.displayName || 'User'}
+                      </p>
+                      <p className="text-xs text-gray-600 truncate">
+                        {user.email}
+                      </p>
                     </div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 truncate">
-                      {user.displayName || 'User'}
-                    </p>
-                    <p className="text-xs text-gray-600 truncate">
-                      {user.email}
-                    </p>
                   </div>
                 </div>
+
+                {/* Daily Usage - Mobile */}
+                {!usageLoading && currentTool && (
+                  <div className="px-4 py-3 rounded-xl bg-white border border-gray-200">
+                    {currentTool.remainingToday === 0 ? (
+                      // Limit Reached
+                      <div className="flex items-center gap-2 p-3 bg-red-50 rounded-lg border border-red-200">
+                        <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+                        <div className="flex-1">
+                          <p className="text-xs font-semibold text-red-900">
+                            Daily limit used
+                          </p>
+                          <p className="text-xs text-red-700 mt-0.5">
+                            Resets at midnight UTC
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      // Limit Available
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Zap className="w-4 h-4 text-green-600" />
+                          <span className="text-xs font-semibold text-gray-700">Daily Limit</span>
+                        </div>
+                        <span className="text-xs font-bold text-green-600">
+                          {currentTool.remainingToday} remaining
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 

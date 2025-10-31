@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Send, Sparkles, FileText, PanelLeftOpen, Home, Lightbulb } from 'lucide-react';
+import { Send, Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2 } from 'lucide-react';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
 import { QnAPair } from '@/lib/types/cache';
+import ShareDialog from './ShareDialog';
 
 export interface Message {
   role: 'user' | 'assistant';
@@ -38,8 +39,13 @@ export default function ChatBox({
   const [input, setInput] = useState('');
   const [dynamicSuggestions, setDynamicSuggestions] = useState<QnAPair[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [showShareDialog, setShowShareDialog] = useState(false);
+  const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
+  const [readingMessageIndex, setReadingMessageIndex] = useState<number | null>(null);
+  const [loadingAudioIndex, setLoadingAudioIndex] = useState<number | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const speechSynthesisRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -94,6 +100,11 @@ export default function ChatBox({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() && !isLoading) {
+      // Stop any ongoing speech when sending a new message
+      window.speechSynthesis.cancel();
+      setReadingMessageIndex(null);
+      setLoadingAudioIndex(null);
+
       onSendMessage(input);
       setInput('');
       setShowSuggestions(false);
@@ -101,6 +112,11 @@ export default function ChatBox({
   };
 
   const handleSuggestionClick = (question: string) => {
+    // Stop any ongoing speech when clicking suggested question
+    window.speechSynthesis.cancel();
+    setReadingMessageIndex(null);
+    setLoadingAudioIndex(null);
+
     setInput('');
     setShowSuggestions(false);
     if (onSuggestedQuestionClick) {
@@ -109,6 +125,100 @@ export default function ChatBox({
       onSendMessage(question);
     }
   };
+
+  const handleHomeClick = () => {
+    setShowShareDialog(true);
+  };
+
+  const handleEndSession = () => {
+    setShowShareDialog(true);
+  };
+
+  const handleShareDialogClose = () => {
+    setShowShareDialog(false);
+  };
+
+  const handleShareAndNavigate = () => {
+    setShowShareDialog(false);
+    if (onBackHome) {
+      onBackHome();
+    }
+  };
+
+  const handleCopyMessage = async (content: string, index: number) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedMessageIndex(index);
+      setTimeout(() => setCopiedMessageIndex(null), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  };
+
+  const handleReadAloud = (content: string, index: number) => {
+    // Stop current speech if reading the same message
+    if (readingMessageIndex === index && speechSynthesisRef.current) {
+      window.speechSynthesis.cancel();
+      setReadingMessageIndex(null);
+      setLoadingAudioIndex(null);
+      return;
+    }
+
+    // Stop any ongoing speech
+    window.speechSynthesis.cancel();
+    setLoadingAudioIndex(index);
+
+    // Create new speech utterance
+    const utterance = new SpeechSynthesisUtterance(content);
+    utterance.rate = 0.95; // Slightly slower for better clarity
+    utterance.pitch = 1.1; // Slightly higher pitch for female voice
+    utterance.volume = 1.0;
+
+    // Try to get a female voice
+    const voices = window.speechSynthesis.getVoices();
+    const femaleVoice = voices.find(voice =>
+      voice.name.includes('Female') ||
+      voice.name.includes('Samantha') ||
+      voice.name.includes('Victoria') ||
+      voice.name.includes('Karen') ||
+      voice.name.includes('Moira') ||
+      voice.name.includes('Fiona') ||
+      voice.name.includes('Google US English') && voice.name.includes('Female')
+    );
+
+    if (femaleVoice) {
+      utterance.voice = femaleVoice;
+    }
+
+    utterance.onstart = () => {
+      setLoadingAudioIndex(null);
+      setReadingMessageIndex(index);
+    };
+
+    utterance.onend = () => {
+      setReadingMessageIndex(null);
+      setLoadingAudioIndex(null);
+    };
+
+    utterance.onerror = () => {
+      setReadingMessageIndex(null);
+      setLoadingAudioIndex(null);
+    };
+
+    speechSynthesisRef.current = utterance;
+
+    // Speak with a small delay to ensure voices are loaded
+    setTimeout(() => {
+      window.speechSynthesis.speak(utterance);
+    }, 100);
+  };
+
+  // Cleanup speech synthesis on unmount
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
 
   // Show initial suggested questions after summary and keep showing them
   const showInitialSuggestions = messages.length >= 1 && suggestedQuestions.length > 0;
@@ -158,14 +268,24 @@ export default function ChatBox({
               </button>
             )}
             {onBackHome && (
-              <button
-                onClick={onBackHome}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`}
-                title="Back to Home"
-              >
-                <Home className="w-4 h-4" strokeWidth={2} />
-                <span className="hidden sm:inline">Home</span>
-              </button>
+              <>
+                <button
+                  onClick={handleHomeClick}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`}
+                  title="Back to Home"
+                >
+                  <Home className="w-4 h-4" strokeWidth={2} />
+                  <span className="hidden sm:inline">Home</span>
+                </button>
+                <button
+                  onClick={handleEndSession}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-gray-600 hover:bg-gray-700 text-white hover:scale-105 shadow-md"
+                  title="End Session"
+                >
+                  <LogOut className="w-4 h-4" strokeWidth={2} />
+                  <span className="hidden sm:inline">End Session</span>
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -199,7 +319,7 @@ export default function ChatBox({
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                className={`flex flex-col ${message.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-md ${
@@ -219,6 +339,37 @@ export default function ChatBox({
                     {message.content}
                   </p>
                 </div>
+
+                {/* Action Buttons for Assistant Messages */}
+                {message.role === 'assistant' && (
+                  <div className="flex items-center gap-1 mt-1 ml-2">
+                    <button
+                      onClick={() => handleCopyMessage(message.content, index)}
+                      className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+                      title="Copy response"
+                    >
+                      {copiedMessageIndex === index ? (
+                        <Check className="w-3.5 h-3.5 text-green-600" strokeWidth={2} />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
+                      )}
+                    </button>
+                    <button
+                      onClick={() => handleReadAloud(message.content, index)}
+                      className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+                      title={readingMessageIndex === index ? 'Stop reading' : loadingAudioIndex === index ? 'Loading...' : 'Read aloud'}
+                      disabled={loadingAudioIndex === index}
+                    >
+                      {loadingAudioIndex === index ? (
+                        <Loader2 className="w-3.5 h-3.5 text-purple-600 animate-spin" strokeWidth={2} />
+                      ) : readingMessageIndex === index ? (
+                        <VolumeX className="w-3.5 h-3.5 text-purple-600" strokeWidth={2} />
+                      ) : (
+                        <Volume2 className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
+                      )}
+                    </button>
+                  </div>
+                )}
               </div>
             ))}
 
@@ -325,6 +476,9 @@ export default function ChatBox({
           </button>
         </form>
       </div>
+
+      {/* Share Dialog */}
+      <ShareDialog isOpen={showShareDialog} onClose={handleShareAndNavigate} />
     </div>
   );
 }

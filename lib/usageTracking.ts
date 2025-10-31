@@ -48,9 +48,15 @@ export async function checkUserUsageLimit(
 }> {
   console.log(`[UsageTracking] 🔍 Checking usage limit for user: ${userId}, tool: ${toolId}`);
 
-  if (!db) {
-    console.warn('[UsageTracking] ⚠️ WARNING: Firebase not configured - usage tracking disabled');
+  // DUMMY MODE: Unlimited usage
+  if (process.env.NEXT_PUBLIC_DUMMY_MODE === 'true') {
+    console.log('[UsageTracking] 🎭 DUMMY MODE: Unlimited usage allowed');
     return { canProceed: true, remainingAnalyses: 999 };
+  }
+
+  if (!db) {
+    console.error('[UsageTracking] ❌ ERROR: Firebase not configured');
+    throw new Error('Firebase is not configured. Please check your environment variables.');
   }
 
   const firestore = db;
@@ -156,9 +162,15 @@ export async function incrementUserUsage(
 ): Promise<{ success: boolean; error?: string }> {
   console.log(`[UsageTracking] ➕ Incrementing usage for user: ${userId}, tool: ${toolId}`);
 
-  if (!db) {
-    console.warn('[UsageTracking] ⚠️ WARNING: Firebase not configured - usage tracking skipped');
+  // DUMMY MODE: Skip tracking
+  if (process.env.NEXT_PUBLIC_DUMMY_MODE === 'true') {
+    console.log('[UsageTracking] 🎭 DUMMY MODE: Skipping usage tracking');
     return { success: true };
+  }
+
+  if (!db) {
+    console.error('[UsageTracking] ❌ ERROR: Firebase not configured');
+    throw new Error('Firebase is not configured. Please check your environment variables.');
   }
 
   const firestore = db;
