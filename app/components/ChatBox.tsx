@@ -17,6 +17,13 @@ export interface Reference {
   description?: string;
 }
 
+export interface Reference {
+  type: 'url' | 'image';
+  url: string;
+  title: string;
+  description?: string;
+}
+
 export interface Message {
   role: 'user' | 'assistant';
   content: string;
@@ -1319,6 +1326,15 @@ export default function ChatBox({
                         <Volume2 className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
                       )}
                     </button>
+                    {onRegenerateResponse && (
+                      <button
+                        onClick={() => onRegenerateResponse(index)}
+                        className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+                        title="Regenerate response"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
