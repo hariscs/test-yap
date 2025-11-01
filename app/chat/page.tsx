@@ -22,7 +22,6 @@ export default function ChatPage() {
   const [summary, setSummary] = useState<string>('');
   const [suggestedQuestions, setSuggestedQuestions] = useState<QnAPair[]>([]);
   const [allQuestions, setAllQuestions] = useState<QnAPair[]>([]); // Store all Q&A pairs
-  const [usedQuestionIndices, setUsedQuestionIndices] = useState<Set<number>>(new Set());
   const [isAnalysisComplete, setIsAnalysisComplete] = useState(false);
   const [streamingMessageIndex, setStreamingMessageIndex] = useState<number | null>(null);
 
@@ -41,36 +40,6 @@ export default function ChatPage() {
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled;
-  };
-
-  /**
-   * Get next set of unique suggested questions
-   */
-  const getNextSuggestions = (count: number = 4): QnAPair[] => {
-    if (allQuestions.length === 0) return [];
-
-    const availableIndices = allQuestions
-      .map((_, idx) => idx)
-      .filter(idx => !usedQuestionIndices.has(idx));
-
-    // If we've used all questions, reset and start over
-    if (availableIndices.length < count) {
-      setUsedQuestionIndices(new Set());
-      return shuffleArray<QnAPair>(allQuestions).slice(0, count);
-    }
-
-    // Shuffle available indices and pick the first 'count'
-    const shuffledAvailable = shuffleArray<number>(availableIndices);
-    const selectedIndices = shuffledAvailable.slice(0, count);
-
-    // Mark these as used
-    setUsedQuestionIndices(prev => {
-      const newSet = new Set(prev);
-      selectedIndices.forEach(idx => newSet.add(idx));
-      return newSet;
-    });
-
-    return selectedIndices.map(idx => allQuestions[idx]);
   };
 
   // Load tool config on mount
@@ -252,9 +221,6 @@ export default function ChatPage() {
         // Set ALL questions as suggested questions (for "/" trigger in ChatBox)
         setSuggestedQuestions(shuffledQuestions);
 
-        // Mark first 4 as used for rotation tracking
-        setUsedQuestionIndices(new Set([0, 1, 2, 3]));
-
         // Show comprehensive analysis as first message with streaming effect
         const keyPointsList = result.data.keyPoints.map((point: string) => `- ${point}`).join('\n');
         const fullContent = `## Document Summary\n\n${result.data.summary}\n\n## Detailed Analysis\n\n${result.data.detailedAnalysis}\n\n## Key Points\n\n${keyPointsList}`;
@@ -416,7 +382,7 @@ export default function ChatPage() {
     } catch (error) {
       const errorMessage: Message = {
         role: 'assistant',
-        content: 'Sorry, an error occurred while processing your request.',
+        content: 'Sorry, unable to process your request. I would need more context.',
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -511,13 +477,7 @@ export default function ChatPage() {
       handleSendMessage(question);
     }
 
-    // After a short delay, rotate to show new questions
-    setTimeout(() => {
-      const newSuggestions = getNextSuggestions(4);
-      if (newSuggestions.length > 0) {
-        setSuggestedQuestions(newSuggestions);
-      }
-    }, 500); // Small delay so user sees their question first
+    // No need to rotate questions - user will see all questions when typing "/" again
   };
 
   /**

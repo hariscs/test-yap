@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, RefreshCw } from 'lucide-react';
+import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
@@ -33,7 +33,6 @@ interface ChatBoxProps {
   onSuggestedQuestionClick?: (question: string) => void;
   pdfSessionId?: string;
   streamingMessageIndex?: number | null;
-  onRegenerateResponse?: (messageIndex: number) => void;
 }
 
 export default function ChatBox({
@@ -48,7 +47,6 @@ export default function ChatBox({
   onSuggestedQuestionClick,
   streamingMessageIndex = null,
   pdfSessionId = '',
-  onRegenerateResponse,
 }: ChatBoxProps) {
   const [input, setInput] = useState('');
   const [dynamicSuggestions, setDynamicSuggestions] = useState<QnAPair[]>([]);
@@ -57,6 +55,7 @@ export default function ChatBox({
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const [readingMessageIndex, setReadingMessageIndex] = useState<number | null>(null);
   const [loadingAudioIndex, setLoadingAudioIndex] = useState<number | null>(null);
+  const [hasUserTyped, setHasUserTyped] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const speechSynthesisRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -265,11 +264,10 @@ export default function ChatBox({
             {onTogglePDF && (
               <button
                 onClick={onTogglePDF}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all ${
-                  showPDF
-                    ? 'bg-white text-gray-600 hover:bg-gray-100 border'
-                    : `bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`
-                }`}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all ${showPDF
+                  ? 'bg-white text-gray-600 hover:bg-gray-100 border'
+                  : `bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`
+                  }`}
                 style={{ borderColor: showPDF ? COLORS.border : undefined }}
                 title={showPDF ? 'Hide PDF' : 'Show PDF'}
               >
@@ -341,19 +339,16 @@ export default function ChatBox({
                 className={`flex flex-col ${message.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-md ${
-                    message.role === 'user'
-                      ? `bg-gradient-to-r ${GRADIENTS.primaryLight}`
-                      : 'bg-white border'
-                  }`}
+                  className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-md ${message.role === 'user'
+                    ? 'bg-purple-50 border border-purple-100'
+                    : 'bg-white border'
+                    }`}
                   style={{
-                    color: message.role === 'user' ? COLORS.white : COLORS.textPrimary,
+                    color: message.role === 'user' ? COLORS.textPrimary : COLORS.textPrimary,
                     borderColor: message.role === 'assistant' ? COLORS.border : undefined,
                   }}
                 >
-                  <p className="text-xs font-display font-bold mb-1.5 opacity-90">
-                    {message.role === 'user' ? 'You' : agentName}
-                  </p>
+
                   {message.role === 'assistant' ? (
                     <div className="prose prose-sm max-w-none">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
@@ -445,15 +440,6 @@ export default function ChatBox({
                         <Volume2 className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
                       )}
                     </button>
-                    {onRegenerateResponse && (
-                      <button
-                        onClick={() => onRegenerateResponse(index)}
-                        className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
-                        title="Regenerate response"
-                      >
-                        <RefreshCw className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
-                      </button>
-                    )}
                   </div>
                 )}
               </div>
@@ -522,10 +508,10 @@ export default function ChatBox({
 
         {/* Helpful hint banner - Only show when suggestions are available and not already showing */}
         {suggestedQuestions.length > 0 && !showSuggestions && (
-          <div className="mb-3 flex items-center justify-center gap-2 text-xs text-gray-500 bg-purple-50/50 border border-purple-200 rounded-lg px-3 py-2">
-            <Lightbulb className="w-3.5 h-3.5 text-purple-600" />
+          <div className={`mb-3 flex items-center justify-center gap-2 text-xs text-gray-500 bg-gradient-to-r from-purple-50 via-purple-100/60 to-purple-50 border border-purple-300 rounded-lg px-3 py-2 shadow-sm shadow-purple-200/50 ${!hasUserTyped ? 'animate-pulse' : ''}`}>
+            <Lightbulb className={`w-3.5 h-3.5 text-purple-600 ${!hasUserTyped ? 'animate-pulse' : ''}`} />
             <p>
-              <span className="font-medium text-gray-700">Tip:</span> Type <kbd className="px-1.5 py-0.5 bg-white border border-gray-300 rounded text-purple-700 font-mono text-xs mx-1">/</kbd> to see all suggested questions, or start typing to filter
+              <span className="font-medium text-gray-700">Tip:</span> Type <kbd className="px-1.5 py-0.5 bg-white border border-purple-300 rounded text-purple-700 font-mono text-xs mx-1 shadow-sm">/</kbd> to see all suggested questions, or start typing to filter
             </p>
           </div>
         )}
@@ -535,19 +521,23 @@ export default function ChatBox({
             ref={inputRef}
             type="text"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => {
+              setInput(e.target.value);
+              if (!hasUserTyped) {
+                setHasUserTyped(true);
+              }
+            }}
             placeholder="Type your message..."
             className="input-field flex-1 font-inter rounded-xl"
-            disabled={isLoading}
+            disabled={isLoading || (streamingMessageIndex === 0)}
           />
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
-            className={`w-11 h-11 rounded-full font-display font-bold text-white transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-110 active:scale-95 ${
-              input.trim() && !isLoading
-                ? 'bg-purple-600'
-                : 'bg-gray-300'
-            }`}
+            className={`w-11 h-11 rounded-full font-display font-bold text-white transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-110 active:scale-95 ${input.trim() && !isLoading
+              ? 'bg-purple-600'
+              : 'bg-gray-300'
+              }`}
           >
             {isLoading ? (
               <Loader2 className="w-5 h-5 animate-spin" strokeWidth={2} />
