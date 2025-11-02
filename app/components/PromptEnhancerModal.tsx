@@ -242,7 +242,7 @@ export default function PromptEnhancerModal({
               className={`w-full px-4 py-3 border rounded-lg resize-none focus:outline-none focus:ring-2 text-sm font-inter ${
                 validationError
                   ? 'border-red-500 focus:ring-red-500'
-                  : 'focus:ring-purple-500 focus:border-transparent'
+                  : 'focus:ring-gray-400 focus:border-transparent'
               }`}
               style={{
                 borderColor: validationError ? '#ef4444' : COLORS.border,
@@ -290,7 +290,7 @@ export default function PromptEnhancerModal({
                 </label>
                 <button
                   onClick={handleCopy}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium font-inter hover:bg-purple-100 rounded-lg transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium font-inter hover:bg-gray-100 rounded-lg transition-colors"
                   style={{ color: COLORS.textPrimary }}
                   title="Copy to clipboard"
                 >
@@ -311,7 +311,7 @@ export default function PromptEnhancerModal({
                 <textarea
                   value={output}
                   readOnly
-                  className="w-full px-4 py-3 bg-purple-50 border rounded-lg resize-none text-sm font-inter"
+                  className="w-full px-4 py-3 bg-gray-50 border rounded-lg resize-none text-sm font-inter"
                   style={{ borderColor: COLORS.border, color: COLORS.textPrimary }}
                   rows={10}
                 />

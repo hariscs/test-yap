@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { PanelLeftClose, PanelRightClose, FileText, MessageSquare } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { PanelLeftClose, PanelRightClose, FileText, MessageSquare, GripVertical } from 'lucide-react';
 import PDFViewer from './PDFViewer';
 import ChatBox, { Message } from './ChatBox';
 import { COLORS, GRADIENTS } from '@/lib/constants';
@@ -37,6 +37,9 @@ export default function SplitView({
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
   const [selectedPDFText, setSelectedPDFText] = useState<string | null>(null);
+  const [pdfWidth, setPdfWidth] = useState(50); // Percentage width for PDF panel
+  const [isDragging, setIsDragging] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleAskAboutSelection = (text: string) => {
     setSelectedPDFText(text);
@@ -50,17 +53,60 @@ export default function SplitView({
     setSelectedPDFText(null);
   };
 
+  // Handle mouse down on divider
+  const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  // Handle mouse move during drag
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDragging || !containerRef.current) return;
+
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const newPdfWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+
+      // Clamp between 20% and 80% to prevent panels from being too small
+      const clampedWidth = Math.min(Math.max(newPdfWidth, 20), 80);
+      setPdfWidth(clampedWidth);
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+    };
+
+    if (isDragging) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      // Prevent text selection during drag
+      document.body.style.userSelect = 'none';
+      document.body.style.cursor = 'col-resize';
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+    };
+  }, [isDragging]);
+
   return (
-    <div className="flex flex-col md:flex-row h-screen w-full relative" style={{ backgroundColor: COLORS.background }}>
+    <div ref={containerRef} className="flex flex-col md:flex-row h-screen w-full relative" style={{ backgroundColor: COLORS.background }}>
       {/* Left Panel - PDF Viewer */}
       <div
-        className={`relative transition-all duration-300 border-r md:border-r md:border-b-0 border-b ${showPDF
+        className={`relative border-r md:border-r md:border-b-0 border-b ${showPDF
             ? showChat
-              ? 'w-full md:w-1/2 h-1/2 md:h-full'
+              ? 'h-1/2 md:h-full'
               : 'w-full h-full'
             : 'w-0 h-0'
           } overflow-hidden`}
-        style={{ borderColor: COLORS.border }}
+        style={{
+          borderColor: COLORS.border,
+          width: showPDF && showChat ? `${pdfWidth}%` : showPDF ? '100%' : '0',
+          transition: showPDF && showChat ? 'none' : 'all 0.3s',
+        }}
       >
         <div className={`h-full ${showPDF ? 'block' : 'hidden'}`}>
           <PDFViewer
@@ -73,14 +119,34 @@ export default function SplitView({
         </div>
       </div>
 
+      {/* Resizable Divider - Only show on desktop when both panels are visible */}
+      {showPDF && showChat && (
+        <div
+          onMouseDown={handleMouseDown}
+          className="hidden md:flex items-center justify-center w-1 hover:w-2 bg-gray-200 hover:bg-gray-300 cursor-col-resize transition-all relative group z-10"
+          style={{
+            backgroundColor: isDragging ? COLORS.primary : undefined,
+          }}
+        >
+          {/* Grip indicator */}
+          <div className="absolute inset-y-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <GripVertical className="w-4 h-4 text-gray-600" strokeWidth={2} />
+          </div>
+        </div>
+      )}
+
       {/* Right Panel - Chat */}
       <div
-        className={`relative transition-all duration-300 ${showChat
+        className={`relative overflow-hidden ${showChat
             ? showPDF
-              ? 'w-full md:w-1/2 h-1/2 md:h-full'
+              ? 'h-1/2 md:h-full'
               : 'w-full h-full'
             : 'w-0 h-0'
-          } overflow-hidden`}
+          }`}
+        style={{
+          width: showPDF && showChat ? `${100 - pdfWidth}%` : showChat ? '100%' : '0',
+          transition: showPDF && showChat ? 'none' : 'all 0.3s',
+        }}
       >
         <div className={`h-full ${showChat ? 'block' : 'hidden'}`}>
           <ChatBox

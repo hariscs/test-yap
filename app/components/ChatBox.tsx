@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff, Download } from 'lucide-react';
+import { Sparkles, FileText, PanelLeftOpen, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff, Download, MoreVertical } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
@@ -64,11 +64,13 @@ export default function ChatBox({
   const [hasUserTyped, setHasUserTyped] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [recordingText, setRecordingText] = useState('');
+  const [showMenuDropdown, setShowMenuDropdown] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const speechSynthesisRef = useRef<SpeechSynthesisUtterance | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
+  const menuDropdownRef = useRef<HTMLDivElement>(null);
 
   // Scroll to bottom helper function
   const scrollToBottom = () => {
@@ -154,10 +156,6 @@ export default function ChatBox({
     } else {
       onSendMessage(question);
     }
-  };
-
-  const handleHomeClick = () => {
-    setShowShareDialog(true);
   };
 
   const handleEndSession = () => {
@@ -250,18 +248,40 @@ export default function ChatBox({
     };
   }, []);
 
-  // Handle ESC key to close suggestions
+  // Handle ESC key to close suggestions and menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && showSuggestions) {
-        setShowSuggestions(false);
-        setInput('');
+      if (e.key === 'Escape') {
+        if (showSuggestions) {
+          setShowSuggestions(false);
+          setInput('');
+        }
+        if (showMenuDropdown) {
+          setShowMenuDropdown(false);
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showSuggestions]);
+  }, [showSuggestions, showMenuDropdown]);
+
+  // Handle click outside to close menu dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuDropdownRef.current && !menuDropdownRef.current.contains(event.target as Node)) {
+        setShowMenuDropdown(false);
+      }
+    };
+
+    if (showMenuDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showMenuDropdown]);
 
   // Initialize speech recognition once
   useEffect(() => {
@@ -277,7 +297,8 @@ export default function ChatBox({
           let interimTranscript = '';
           let finalTranscript = '';
 
-          for (let i = event.resultIndex; i < event.results.length; i++) {
+          // Process ALL results from the beginning to capture complete transcript
+          for (let i = 0; i < event.results.length; i++) {
             const transcript = event.results[i][0].transcript;
             if (event.results[i].isFinal) {
               finalTranscript += transcript + ' ';
@@ -286,7 +307,7 @@ export default function ChatBox({
             }
           }
 
-          const fullText = finalTranscript || interimTranscript;
+          const fullText = (finalTranscript + interimTranscript).trim();
           setRecordingText(fullText);
           setInput(fullText);
         };
@@ -775,7 +796,7 @@ export default function ChatBox({
         }}
       >
         <div className="flex items-center gap-3 mb-2">
-          <Sparkles className="w-5 h-5 text-purple-500" strokeWidth={2} />
+          <Sparkles className="w-5 h-5 text-gray-500" strokeWidth={2} />
           <div className="flex-1">
             <h2 className="text-xl font-display font-bold" style={{ color: COLORS.textPrimary }}>
               {agentName}
@@ -785,61 +806,88 @@ export default function ChatBox({
             </p>
           </div>
           <div className="flex items-center gap-2">
-            {/* Export Chat Button */}
-            {messages.length > 0 && (
+            {/* Three-dot menu dropdown */}
+            <div className="relative" ref={menuDropdownRef}>
               <button
-                onClick={exportChatToPDF}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-white text-gray-600 hover:bg-gray-100 border hover:scale-105 shadow-sm"
+                onClick={() => setShowMenuDropdown(!showMenuDropdown)}
+                className="flex items-center justify-center w-9 h-9 rounded-lg font-display font-semibold text-xs transition-all bg-white text-gray-600 hover:bg-gray-100 border hover:scale-105 shadow-sm"
                 style={{ borderColor: COLORS.border }}
-                title="Export Chat to PDF"
+                title="Menu"
               >
-                <Download className="w-4 h-4" strokeWidth={2} />
-                <span className="hidden sm:inline">Export</span>
+                <MoreVertical className="w-5 h-5" strokeWidth={2} />
               </button>
-            )}
-            {onTogglePDF && (
-              <button
-                onClick={onTogglePDF}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all ${showPDF
-                  ? 'bg-white text-gray-600 hover:bg-gray-100 border'
-                  : `bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`
-                  }`}
-                style={{ borderColor: showPDF ? COLORS.border : undefined }}
-                title={showPDF ? 'Hide PDF' : 'Show PDF'}
-              >
-                {showPDF ? (
-                  <>
-                    <PanelLeftOpen className="w-4 h-4" strokeWidth={2} />
-                    <span className="hidden sm:inline">Hide PDF</span>
-                  </>
-                ) : (
-                  <>
-                    <FileText className="w-4 h-4" strokeWidth={2} />
-                    <span className="hidden sm:inline">Show PDF</span>
-                  </>
-                )}
-              </button>
-            )}
-            {onBackHome && (
-              <>
-                <button
-                  onClick={handleHomeClick}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`}
-                  title="Back to Home"
-                >
-                  <Home className="w-4 h-4" strokeWidth={2} />
-                  <span className="hidden sm:inline">Home</span>
-                </button>
-                <button
-                  onClick={handleEndSession}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-gray-600 hover:bg-gray-700 text-white hover:scale-105 shadow-md"
-                  title="End Session"
-                >
-                  <LogOut className="w-4 h-4" strokeWidth={2} />
-                  <span className="hidden sm:inline">End Session</span>
-                </button>
-              </>
-            )}
+
+              {/* Dropdown Menu */}
+              {showMenuDropdown && (
+                <div className="absolute right-0 mt-2 w-52 bg-white border rounded-lg shadow-lg z-50 overflow-hidden" style={{ borderColor: COLORS.border }}>
+                  {/* Toggle PDF - Most frequently used */}
+                  {onTogglePDF && (
+                    <button
+                      onClick={() => {
+                        onTogglePDF();
+                        setShowMenuDropdown(false);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                    >
+                      {showPDF ? (
+                        <>
+                          <PanelLeftOpen className="w-4 h-4" strokeWidth={2} />
+                          <span className="font-inter">Hide PDF</span>
+                        </>
+                      ) : (
+                        <>
+                          <FileText className="w-4 h-4" strokeWidth={2} />
+                          <span className="font-inter">Show PDF</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+
+                  {/* Prompt Enhancer */}
+                  <button
+                    onClick={() => {
+                      setShowPromptEnhancer(true);
+                      setShowMenuDropdown(false);
+                    }}
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors ${onTogglePDF ? 'border-t' : ''}`}
+                    style={{ borderColor: onTogglePDF ? COLORS.border : undefined }}
+                  >
+                    <Sparkles className="w-4 h-4" strokeWidth={2} />
+                    <span className="font-inter">Enhance Prompt</span>
+                  </button>
+
+                  {/* Export Chat */}
+                  {messages.length > 0 && (
+                    <button
+                      onClick={() => {
+                        exportChatToPDF();
+                        setShowMenuDropdown(false);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors border-t"
+                      style={{ borderColor: COLORS.border }}
+                    >
+                      <Download className="w-4 h-4" strokeWidth={2} />
+                      <span className="font-inter">Export Chat to PDF</span>
+                    </button>
+                  )}
+
+                  {/* End Session */}
+                  {onBackHome && (
+                    <button
+                      onClick={() => {
+                        handleEndSession();
+                        setShowMenuDropdown(false);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors border-t"
+                      style={{ borderColor: COLORS.border }}
+                    >
+                      <LogOut className="w-4 h-4" strokeWidth={2} />
+                      <span className="font-inter">End Session</span>
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

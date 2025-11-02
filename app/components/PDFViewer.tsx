@@ -312,32 +312,34 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
 
       {/* PDF Content */}
       <div ref={pdfContainerRef} className="flex-1 overflow-auto p-4 relative">
-        <div className="flex justify-center">
-          <Document
-            file={file}
-            onLoadSuccess={onDocumentLoadSuccess}
-            onLoadError={onDocumentLoadError}
-            loading={
-              <div className="flex flex-col items-center justify-center py-12">
-                <Loader2 className="w-10 h-10 text-purple-600 animate-spin mb-3" strokeWidth={2} />
-                <p className="font-display font-medium" style={{ color: COLORS.textPrimary }}>Loading PDF...</p>
+        <div className="inline-block min-w-full">
+          <div className="flex justify-center">
+            <Document
+              file={file}
+              onLoadSuccess={onDocumentLoadSuccess}
+              onLoadError={onDocumentLoadError}
+              loading={
+                <div className="flex flex-col items-center justify-center py-12">
+                  <Loader2 className="w-10 h-10 text-purple-600 animate-spin mb-3" strokeWidth={2} />
+                  <p className="font-display font-medium" style={{ color: COLORS.textPrimary }}>Loading PDF...</p>
+                </div>
+              }
+            >
+              <div className="shadow-lg rounded-xl overflow-hidden border inline-block" style={{ borderColor: COLORS.border }}>
+                <Page
+                  pageNumber={pageNumber}
+                  scale={scale}
+                  renderTextLayer={true}
+                  renderAnnotationLayer={true}
+                  loading={
+                    <div className="flex items-center justify-center bg-white" style={{ minHeight: '600px' }}>
+                      <Loader2 className="w-8 h-8 text-purple-600 animate-spin" strokeWidth={2} />
+                    </div>
+                  }
+                />
               </div>
-            }
-          >
-            <div className="shadow-lg rounded-xl overflow-hidden border" style={{ borderColor: COLORS.border }}>
-              <Page
-                pageNumber={pageNumber}
-                scale={scale}
-                renderTextLayer={true}
-                renderAnnotationLayer={true}
-                loading={
-                  <div className="flex items-center justify-center bg-white" style={{ minHeight: '600px' }}>
-                    <Loader2 className="w-8 h-8 text-purple-600 animate-spin" strokeWidth={2} />
-                  </div>
-                }
-              />
-            </div>
-          </Document>
+            </Document>
+          </div>
         </div>
 
         {/* Text Selection Popup */}
