@@ -26,7 +26,7 @@ interface PDFViewerProps {
 export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'YapPDF AI', onAskAboutSelection }: PDFViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState<number>(1);
-  const [scale, setScale] = useState<number>(1.5);
+  const [scale, setScale] = useState<number>(0.5);
   const [error, setError] = useState<string | null>(null);
   const [selectedText, setSelectedText] = useState<string>('');
   const [popupPosition, setPopupPosition] = useState<{ x: number; y: number } | null>(null);
@@ -35,7 +35,7 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
   useEffect(() => {
     if (file) {
       setPageNumber(1);
-      setScale(1.5);
+      setScale(0.5);
       setError(null);
     }
   }, [file]);
@@ -212,11 +212,10 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
           {onToggleChat && (
             <button
               onClick={onToggleChat}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all ${
-                showChat
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all ${showChat
                   ? 'bg-white text-gray-600 hover:bg-gray-100 border'
                   : `bg-gradient-to-r ${GRADIENTS.primaryLight} text-white hover:scale-105 shadow-md`
-              }`}
+                }`}
               style={{ borderColor: showChat ? COLORS.border : undefined }}
               title={showChat ? "Hide Chat" : "Show Chat"}
             >

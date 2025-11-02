@@ -34,12 +34,32 @@ export default function SplitView({
   streamingMessageIndex = null,
   onRegenerateResponse,
 }: SplitViewProps) {
+  const [selectedPDFText, setSelectedPDFText] = useState<string | null>(null);
+  const [pdfWidth, setPdfWidth] = useState(30); // Percentage width for PDF panel
+  const [isDragging, setIsDragging] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Detect screen size and set initial panel visibility
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
-  const [selectedPDFText, setSelectedPDFText] = useState<string | null>(null);
-  const [pdfWidth, setPdfWidth] = useState(50); // Percentage width for PDF panel
-  const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      const desktop = window.innerWidth >= 768;
+      setIsDesktop(desktop);
+
+      // On initial load, show only chat on mobile
+      if (!desktop && showPDF && showChat) {
+        setShowPDF(false);
+      }
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   const handleAskAboutSelection = (text: string) => {
     setSelectedPDFText(text);
@@ -96,15 +116,15 @@ export default function SplitView({
     <div ref={containerRef} className="flex flex-col md:flex-row h-screen w-full relative" style={{ backgroundColor: COLORS.background }}>
       {/* Left Panel - PDF Viewer */}
       <div
-        className={`relative border-r md:border-r md:border-b-0 border-b ${showPDF
+        className={`relative ${showPDF
             ? showChat
-              ? 'h-1/2 md:h-full'
+              ? 'h-1/2 md:h-full w-full'
               : 'w-full h-full'
             : 'w-0 h-0'
-          } overflow-hidden`}
+          } overflow-hidden border-b md:border-b-0 md:border-r`}
         style={{
           borderColor: COLORS.border,
-          width: showPDF && showChat ? `${pdfWidth}%` : showPDF ? '100%' : '0',
+          ...(isDesktop && showPDF && showChat ? { width: `${pdfWidth}%` } : {}),
           transition: showPDF && showChat ? 'none' : 'all 0.3s',
         }}
       >
@@ -139,12 +159,12 @@ export default function SplitView({
       <div
         className={`relative overflow-hidden ${showChat
             ? showPDF
-              ? 'h-1/2 md:h-full'
+              ? 'h-1/2 md:h-full w-full'
               : 'w-full h-full'
             : 'w-0 h-0'
           }`}
         style={{
-          width: showPDF && showChat ? `${100 - pdfWidth}%` : showChat ? '100%' : '0',
+          ...(isDesktop && showPDF && showChat ? { width: `${100 - pdfWidth}%` } : {}),
           transition: showPDF && showChat ? 'none' : 'all 0.3s',
         }}
       >

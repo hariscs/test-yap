@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, FileText, PanelLeftOpen, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff, Download, MoreVertical } from 'lucide-react';
+import { Sparkles, FileText, PanelLeftOpen, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff, Download, MoreVertical, Search, ChevronUp, ChevronDown } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
@@ -65,12 +65,18 @@ export default function ChatBox({
   const [isRecording, setIsRecording] = useState(false);
   const [recordingText, setRecordingText] = useState('');
   const [showMenuDropdown, setShowMenuDropdown] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [currentMatchIndex, setCurrentMatchIndex] = useState(0);
+  const [searchMatches, setSearchMatches] = useState<Array<{ messageIndex: number; matchIndex: number }>>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const speechSynthesisRef = useRef<SpeechSynthesisUtterance | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
   const menuDropdownRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const matchRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   // Scroll to bottom helper function
   const scrollToBottom = () => {
@@ -361,6 +367,162 @@ export default function ChatBox({
       // Keep the text in the input field, don't auto-submit
       // User can review and manually send
     }
+  };
+
+  // Search handlers
+  const handleSearchOpen = () => {
+    setShowSearch(true);
+    setTimeout(() => searchInputRef.current?.focus(), 100);
+  };
+
+  const handleSearchClose = () => {
+    setShowSearch(false);
+    setSearchQuery('');
+    setSearchMatches([]);
+    setCurrentMatchIndex(0);
+  };
+
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+    if (!query.trim()) {
+      setSearchMatches([]);
+      setCurrentMatchIndex(0);
+      return;
+    }
+
+    // Find all matches in messages
+    const matches: Array<{ messageIndex: number; matchIndex: number }> = [];
+    const lowerQuery = query.toLowerCase();
+
+    messages.forEach((message, messageIndex) => {
+      const content = message.content.toLowerCase();
+      let startIndex = 0;
+      let matchIndex = 0;
+
+      while (startIndex < content.length) {
+        const index = content.indexOf(lowerQuery, startIndex);
+        if (index === -1) break;
+
+        matches.push({ messageIndex, matchIndex });
+        matchIndex++;
+        startIndex = index + 1;
+      }
+    });
+
+    setSearchMatches(matches);
+    setCurrentMatchIndex(matches.length > 0 ? 0 : 0);
+  };
+
+  const handleSearchNext = () => {
+    if (searchMatches.length === 0) return;
+    const nextIndex = (currentMatchIndex + 1) % searchMatches.length;
+    setCurrentMatchIndex(nextIndex);
+  };
+
+  const handleSearchPrev = () => {
+    if (searchMatches.length === 0) return;
+    const prevIndex = (currentMatchIndex - 1 + searchMatches.length) % searchMatches.length;
+    setCurrentMatchIndex(prevIndex);
+  };
+
+  const scrollToMatch = (matchIndex: number) => {
+    if (matchIndex >= searchMatches.length) return;
+    const match = searchMatches[matchIndex];
+    const matchKey = `match-${match.messageIndex}-${match.matchIndex}`;
+
+    // Use requestAnimationFrame to ensure DOM is updated
+    requestAnimationFrame(() => {
+      const element = matchRefs.current.get(matchKey);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  };
+
+  // Scroll to current match when it changes
+  useEffect(() => {
+    if (searchMatches.length > 0 && currentMatchIndex < searchMatches.length) {
+      // Delay scroll slightly to ensure highlights are rendered
+      const timer = setTimeout(() => {
+        scrollToMatch(currentMatchIndex);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [currentMatchIndex, searchMatches]);
+
+  // Helper function to highlight search matches in text
+  // Uses character position from original message to determine match index
+  const highlightText = (text: string, messageIndex: number, startPosition: number = 0) => {
+    if (!searchQuery.trim() || searchMatches.length === 0) {
+      return <span>{text}</span>;
+    }
+
+    const lowerText = text.toLowerCase();
+    const lowerQuery = searchQuery.toLowerCase();
+    const parts: React.ReactNode[] = [];
+    let lastIndex = 0;
+
+    // Get the original message content to calculate absolute positions
+    const originalContent = messages[messageIndex]?.content || '';
+    const lowerOriginal = originalContent.toLowerCase();
+
+    while (lastIndex < text.length) {
+      const index = lowerText.indexOf(lowerQuery, lastIndex);
+      if (index === -1) {
+        parts.push(<span key={`text-${lastIndex}`}>{text.substring(lastIndex)}</span>);
+        break;
+      }
+
+      // Add text before match
+      if (index > lastIndex) {
+        parts.push(<span key={`text-${lastIndex}`}>{text.substring(lastIndex, index)}</span>);
+      }
+
+      // Calculate absolute position in original message
+      const absolutePosition = startPosition + index;
+
+      // Find match index by counting occurrences before this position
+      let localMatchIndex = 0;
+      let searchPos = 0;
+      while (searchPos < absolutePosition) {
+        const foundPos = lowerOriginal.indexOf(lowerQuery, searchPos);
+        if (foundPos === -1 || foundPos >= absolutePosition) break;
+        localMatchIndex++;
+        searchPos = foundPos + 1;
+      }
+
+      // Find the global match index
+      const globalMatchIndex = searchMatches.findIndex(
+        match => match.messageIndex === messageIndex && match.matchIndex === localMatchIndex
+      );
+
+      const matchKey = `match-${messageIndex}-${localMatchIndex}`;
+      const isCurrentMatch = globalMatchIndex === currentMatchIndex;
+
+      parts.push(
+        <mark
+          key={matchKey}
+          ref={(el) => {
+            if (el) {
+              matchRefs.current.set(matchKey, el);
+            } else {
+              matchRefs.current.delete(matchKey);
+            }
+          }}
+          className={`rounded px-0.5 ${
+            isCurrentMatch
+              ? 'bg-yellow-400 text-gray-900 font-medium'
+              : 'bg-yellow-200 text-gray-900'
+          }`}
+        >
+          {text.substring(index, index + searchQuery.length)}
+        </mark>
+      );
+
+      lastIndex = index + searchQuery.length;
+    }
+
+    return <>{parts}</>;
   };
 
   const exportChatToPDF = async () => {
@@ -806,12 +968,22 @@ export default function ChatBox({
             </p>
           </div>
           <div className="flex items-center gap-2">
+            {/* Search button */}
+            {!showSearch && (
+              <button
+                onClick={handleSearchOpen}
+                className="p-2 rounded-lg transition-all text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                title="Search in chat"
+              >
+                <Search className="w-5 h-5" strokeWidth={2} />
+              </button>
+            )}
+
             {/* Three-dot menu dropdown */}
             <div className="relative" ref={menuDropdownRef}>
               <button
                 onClick={() => setShowMenuDropdown(!showMenuDropdown)}
-                className="flex items-center justify-center w-9 h-9 rounded-lg font-display font-semibold text-xs transition-all bg-white text-gray-600 hover:bg-gray-100 border hover:scale-105 shadow-sm"
-                style={{ borderColor: COLORS.border }}
+                className="p-2 rounded-lg transition-all text-gray-500 hover:text-gray-700 hover:bg-gray-50"
                 title="Menu"
               >
                 <MoreVertical className="w-5 h-5" strokeWidth={2} />
@@ -890,6 +1062,54 @@ export default function ChatBox({
             </div>
           </div>
         </div>
+
+        {/* Search Bar - Appears when search is active */}
+        {showSearch && (
+          <div className="mt-3 flex items-center gap-2 bg-white border rounded-lg p-2 shadow-sm" style={{ borderColor: COLORS.border }}>
+            <Search className="w-4 h-4 text-gray-500 flex-shrink-0 ml-1" strokeWidth={2} />
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Search in chat..."
+              className="flex-1 text-sm font-inter bg-transparent border-0 focus:outline-none focus:ring-0"
+              style={{ color: COLORS.textPrimary }}
+            />
+            {searchMatches.length > 0 && (
+              <>
+                <div className="flex items-center gap-1 text-xs text-gray-600 font-inter px-2 border-l border-gray-200">
+                  <span className="font-medium">{currentMatchIndex + 1}</span>
+                  <span>of</span>
+                  <span className="font-medium">{searchMatches.length}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={handleSearchPrev}
+                    className="p-1.5 rounded hover:bg-gray-100 transition-colors"
+                    title="Previous match"
+                  >
+                    <ChevronUp className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                  </button>
+                  <button
+                    onClick={handleSearchNext}
+                    className="p-1.5 rounded hover:bg-gray-100 transition-colors"
+                    title="Next match"
+                  >
+                    <ChevronDown className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                  </button>
+                </div>
+              </>
+            )}
+            <button
+              onClick={handleSearchClose}
+              className="p-1.5 rounded hover:bg-gray-100 transition-colors flex-shrink-0 mr-1"
+              title="Close search"
+            >
+              <X className="w-4 h-4 text-gray-600" strokeWidth={2} />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Messages Container */}
@@ -949,7 +1169,7 @@ export default function ChatBox({
 
                 <div
                   className={`max-w-[80%] rounded-2xl px-3 py-2 shadow-md ${message.role === 'user'
-                    ? 'bg-purple-50 border border-purple-100'
+                    ? 'bg-gray-100 border border-gray-200'
                     : 'bg-white border'
                     }`}
                   style={{
@@ -969,7 +1189,47 @@ export default function ChatBox({
                         }
                       }}
                     >
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                          p: ({ children }) => {
+                            if (typeof children === 'string') {
+                              // Find position of this text in original message
+                              const position = message.content.indexOf(children);
+                              return <p>{highlightText(children, index, position >= 0 ? position : 0)}</p>;
+                            }
+                            return <p>{children}</p>;
+                          },
+                          li: ({ children }) => {
+                            if (typeof children === 'string') {
+                              const position = message.content.indexOf(children);
+                              return <li>{highlightText(children, index, position >= 0 ? position : 0)}</li>;
+                            }
+                            return <li>{children}</li>;
+                          },
+                          span: ({ children }) => {
+                            if (typeof children === 'string') {
+                              const position = message.content.indexOf(children);
+                              return highlightText(children, index, position >= 0 ? position : 0);
+                            }
+                            return <span>{children}</span>;
+                          },
+                          strong: ({ children }) => {
+                            if (typeof children === 'string') {
+                              const position = message.content.indexOf(children);
+                              return <strong>{highlightText(children, index, position >= 0 ? position : 0)}</strong>;
+                            }
+                            return <strong>{children}</strong>;
+                          },
+                          em: ({ children }) => {
+                            if (typeof children === 'string') {
+                              const position = message.content.indexOf(children);
+                              return <em>{highlightText(children, index, position >= 0 ? position : 0)}</em>;
+                            }
+                            return <em>{children}</em>;
+                          },
+                        }}
+                      >
                         {message.content}
                       </ReactMarkdown>
                     </div>
@@ -977,20 +1237,21 @@ export default function ChatBox({
                     <>
                       {(() => {
                         // Parse the message to extract actual message without PDF text
+                        let displayContent = message.content;
+                        let startPosition = 0;
+
                         if (message.content.startsWith('Regarding this text from the PDF:\n"')) {
                           const contentParts = message.content.split('\n\n');
                           if (contentParts.length >= 2) {
-                            const actualMessage = contentParts.slice(1).join('\n\n');
-                            return (
-                              <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">
-                                {actualMessage}
-                              </p>
-                            );
+                            displayContent = contentParts.slice(1).join('\n\n');
+                            // Calculate where this text starts in the original message
+                            startPosition = message.content.indexOf(displayContent);
                           }
                         }
+
                         return (
                           <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">
-                            {message.content}
+                            {highlightText(displayContent, index, startPosition)}
                           </p>
                         );
                       })()}
@@ -1218,7 +1479,7 @@ export default function ChatBox({
                 type="submit"
                 disabled={isLoading || !input.trim()}
                 className={`w-9 h-9 rounded-full font-display font-bold text-white transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-105 active:scale-95 flex-shrink-0 ${input.trim() && !isLoading
-                  ? 'bg-purple-600 hover:bg-purple-700'
+                  ? 'bg-gray-600 hover:bg-gray-700'
                   : 'bg-gray-300'
                   }`}
               >
