@@ -43,10 +43,23 @@ export default function SplitView({
   // Detect screen size and set initial panel visibility
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
-  const [selectedPDFText, setSelectedPDFText] = useState<string | null>(null);
-  const [pdfWidth, setPdfWidth] = useState(50); // Percentage width for PDF panel
-  const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      const desktop = window.innerWidth >= 768;
+      setIsDesktop(desktop);
+
+      // On initial load, show only chat on mobile
+      if (!desktop && showPDF && showChat) {
+        setShowPDF(false);
+      }
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   const handleAskAboutSelection = (text: string) => {
     setSelectedPDFText(text);
