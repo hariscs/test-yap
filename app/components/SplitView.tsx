@@ -44,6 +44,9 @@ export default function SplitView({
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
   const [selectedPDFText, setSelectedPDFText] = useState<string | null>(null);
+  const [pdfWidth, setPdfWidth] = useState(50); // Percentage width for PDF panel
+  const [isDragging, setIsDragging] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleAskAboutSelection = (text: string) => {
     setSelectedPDFText(text);

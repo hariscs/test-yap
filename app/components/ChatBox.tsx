@@ -974,7 +974,8 @@ export default function ChatBox({
           let interimTranscript = '';
           let finalTranscript = '';
 
-          for (let i = event.resultIndex; i < event.results.length; i++) {
+          // Process ALL results from the beginning to capture complete transcript
+          for (let i = 0; i < event.results.length; i++) {
             const transcript = event.results[i][0].transcript;
             if (event.results[i].isFinal) {
               finalTranscript += transcript + ' ';
@@ -983,7 +984,7 @@ export default function ChatBox({
             }
           }
 
-          const fullText = finalTranscript || interimTranscript;
+          const fullText = (finalTranscript + interimTranscript).trim();
           setRecordingText(fullText);
           setInput(fullText);
         };
