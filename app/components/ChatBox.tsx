@@ -11,15 +11,12 @@ import PromptEnhancerModal from './PromptEnhancerModal';
 import EndSessionModal from './EndSessionModal';
 
 export interface Reference {
-  type: 'url' | 'image';
   url: string;
   title: string;
   description?: string;
 }
 
 export interface Reference {
-  type: 'url' | 'image';
-  url: string;
   title: string;
   description?: string;
 }

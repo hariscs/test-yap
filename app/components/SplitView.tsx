@@ -43,6 +43,19 @@ export default function SplitView({
   // Detect screen size and set initial panel visibility
   const [showPDF, setShowPDF] = useState(true);
   const [showChat, setShowChat] = useState(true);
+  const [selectedPDFText, setSelectedPDFText] = useState<string | null>(null);
+
+  const handleAskAboutSelection = (text: string) => {
+    setSelectedPDFText(text);
+    // Show chat if it's hidden
+    if (!showChat) {
+      setShowChat(true);
+    }
+  };
+
+  const handleClearSelection = () => {
+    setSelectedPDFText(null);
+  };
 
   useEffect(() => {
     const checkScreenSize = () => {
