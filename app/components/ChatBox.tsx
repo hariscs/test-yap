@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X } from 'lucide-react';
+import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
@@ -62,10 +62,13 @@ export default function ChatBox({
   const [readingMessageIndex, setReadingMessageIndex] = useState<number | null>(null);
   const [loadingAudioIndex, setLoadingAudioIndex] = useState<number | null>(null);
   const [hasUserTyped, setHasUserTyped] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingText, setRecordingText] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const speechSynthesisRef = useRef<SpeechSynthesisUtterance | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
 
   // Scroll to bottom helper function
   const scrollToBottom = () => {
@@ -259,6 +262,85 @@ export default function ChatBox({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showSuggestions]);
+
+  // Initialize speech recognition once
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      if (SpeechRecognition && !recognitionRef.current) {
+        const recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onresult = (event: any) => {
+          let interimTranscript = '';
+          let finalTranscript = '';
+
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += transcript + ' ';
+            } else {
+              interimTranscript += transcript;
+            }
+          }
+
+          const fullText = finalTranscript || interimTranscript;
+          setRecordingText(fullText);
+          setInput(fullText);
+        };
+
+        recognition.onerror = (event: any) => {
+          console.error('Speech recognition error:', event.error);
+          setIsRecording(false);
+        };
+
+        recognition.onend = () => {
+          // Don't auto-restart, let the user control it
+        };
+
+        recognitionRef.current = recognition;
+      }
+    }
+
+    return () => {
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch (e) {
+          // Ignore if already stopped
+        }
+      }
+    };
+  }, []);
+
+  const startRecording = () => {
+    if (recognitionRef.current) {
+      try {
+        setIsRecording(true);
+        setRecordingText('');
+        setInput('');
+        recognitionRef.current.start();
+      } catch (e) {
+        console.error('Error starting recognition:', e);
+        setIsRecording(false);
+      }
+    }
+  };
+
+  const stopRecording = () => {
+    if (recognitionRef.current) {
+      try {
+        setIsRecording(false);
+        recognitionRef.current.stop();
+      } catch (e) {
+        console.error('Error stopping recognition:', e);
+      }
+      // Keep the text in the input field, don't auto-submit
+      // User can review and manually send
+    }
+  };
 
 
   return (
@@ -581,51 +663,103 @@ export default function ChatBox({
           )}
 
           <form onSubmit={handleSubmit} className="flex items-end gap-3 p-3">
-            <textarea
-              ref={inputRef}
-              value={input}
-              onChange={(e) => {
-                setInput(e.target.value);
-                if (!hasUserTyped) {
-                  setHasUserTyped(true);
-                }
-                // Auto-resize textarea
-                e.target.style.height = 'auto';
-                e.target.style.height = Math.min(e.target.scrollHeight, 200) + 'px';
-              }}
-              onKeyDown={(e) => {
-                // Submit on Enter (without Shift)
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  handleSubmit(e as any);
-                }
-              }}
-              placeholder="Type your message..."
-              className="flex-1 font-inter bg-transparent border-0 focus:outline-none focus:ring-0 text-sm resize-none overflow-y-auto py-2"
-              style={{
-                color: COLORS.textPrimary,
-                minHeight: '36px',
-                maxHeight: '200px',
-                lineHeight: '20px',
-              }}
-              rows={1}
-              disabled={isLoading || (streamingMessageIndex === 0)}
-            />
+            {isRecording ? (
+              /* Voice Recording Wave Animation */
+              <div className="flex-1 flex items-center gap-0.5 px-4 py-2">
+                {[...Array(12)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="flex-1 bg-gray-300 rounded-full"
+                    style={{
+                      height: '3px',
+                      animation: `wave 1s ease-in-out infinite`,
+                      animationDelay: `${i * 0.08}s`,
+                    }}
+                  />
+                ))}
+              </div>
+            ) : (
+              <textarea
+                ref={inputRef}
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  if (!hasUserTyped) {
+                    setHasUserTyped(true);
+                  }
+                  // Auto-resize textarea
+                  e.target.style.height = 'auto';
+                  e.target.style.height = Math.min(e.target.scrollHeight, 200) + 'px';
+                }}
+                onKeyDown={(e) => {
+                  // Submit on Enter (without Shift)
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSubmit(e as any);
+                  }
+                }}
+                placeholder="Type your message..."
+                className="flex-1 font-inter bg-transparent border-0 focus:outline-none focus:ring-0 text-sm resize-none overflow-y-auto py-2"
+                style={{
+                  color: COLORS.textPrimary,
+                  minHeight: '36px',
+                  maxHeight: '200px',
+                  lineHeight: '20px',
+                }}
+                rows={1}
+                disabled={isLoading || (streamingMessageIndex === 0)}
+              />
+            )}
+
+            {/* Voice Input Button */}
             <button
-              type="submit"
-              disabled={isLoading || !input.trim()}
-              className={`w-9 h-9 rounded-full font-display font-bold text-white transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-105 active:scale-95 flex-shrink-0 ${input.trim() && !isLoading
-                ? 'bg-purple-600 hover:bg-purple-700'
-                : 'bg-gray-300'
-                }`}
+              type="button"
+              onClick={isRecording ? stopRecording : startRecording}
+              disabled={isLoading || (streamingMessageIndex === 0)}
+              className={`w-9 h-9 rounded-full font-display font-bold transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0 ${
+                isRecording
+                  ? 'bg-red-500 hover:bg-red-600 animate-pulse'
+                  : 'bg-gray-100 hover:bg-gray-200'
+              }`}
+              title={isRecording ? "Stop recording" : "Start voice input"}
             >
-              {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
+              {isRecording ? (
+                <MicOff className="w-4 h-4 text-white" strokeWidth={2} />
               ) : (
-                <ArrowUp className="w-4 h-4" strokeWidth={2} />
+                <Mic className="w-4 h-4 text-gray-600" strokeWidth={2} />
               )}
             </button>
+
+            {/* Send Button */}
+            {!isRecording && (
+              <button
+                type="submit"
+                disabled={isLoading || !input.trim()}
+                className={`w-9 h-9 rounded-full font-display font-bold text-white transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-105 active:scale-95 flex-shrink-0 ${input.trim() && !isLoading
+                  ? 'bg-purple-600 hover:bg-purple-700'
+                  : 'bg-gray-300'
+                  }`}
+              >
+                {isLoading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
+                ) : (
+                  <ArrowUp className="w-4 h-4" strokeWidth={2} />
+                )}
+              </button>
+            )}
           </form>
+
+          {/* Add keyframes for wave animation */}
+          <style jsx>{`
+            @keyframes wave {
+              0%, 100% {
+                height: 3px;
+              }
+              50% {
+                height: 12px;
+              }
+            }
+          `}</style>
         </div>
       </div>
 
