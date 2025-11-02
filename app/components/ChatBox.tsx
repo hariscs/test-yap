@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff } from 'lucide-react';
+import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X, Mic, MicOff, Download } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
@@ -342,6 +342,428 @@ export default function ChatBox({
     }
   };
 
+  const exportChatToPDF = async () => {
+    const jsPDF = (await import('jspdf')).default;
+    const doc = new jsPDF();
+
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 20;
+    const maxWidth = pageWidth - 2 * margin;
+    let yPosition = margin;
+
+    // Helper function to check if message is an error/validation message
+    const isErrorMessage = (content: string): boolean => {
+      // Check for common error patterns
+      return (
+        content.includes('Sorry, unable to process your request') ||
+        content.includes('Please write something meaningful') ||
+        content.includes('Invalid query') ||
+        content.includes('Query too') ||
+        content.includes('#enhance-prompt') ||
+        content.includes('You get the best results with properly formatted')
+      );
+    };
+
+    // Helper function to clean text from special characters
+    const cleanText = (text: string): string => {
+      return text
+        // Remove markdown bold/italic
+        .replace(/\*\*/g, '')
+        .replace(/\*/g, '')
+        .replace(/__/g, '')
+        .replace(/_/g, '')
+        // Remove markdown links but keep text: [text](url) -> text
+        .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+        // Remove markdown headers
+        .replace(/^#+\s*/gm, '')
+        // Remove bullet points with special chars
+        .replace(/^[\-\*\+]\s*/gm, '- ')
+        // Remove emoji and special unicode characters
+        .replace(/[\u{1F600}-\u{1F64F}]/gu, '') // Emoticons
+        .replace(/[\u{1F300}-\u{1F5FF}]/gu, '') // Symbols & pictographs
+        .replace(/[\u{1F680}-\u{1F6FF}]/gu, '') // Transport & map
+        .replace(/[\u{1F1E0}-\u{1F1FF}]/gu, '') // Flags
+        .replace(/[\u{2600}-\u{26FF}]/gu, '')   // Misc symbols
+        .replace(/[\u{2700}-\u{27BF}]/gu, '')   // Dingbats
+        // Remove other special characters but keep basic punctuation
+        .replace(/[^\x20-\x7E\n\r]/g, '')
+        .trim();
+    };
+
+    // Filter messages to exclude error messages
+    const validMessages = messages.filter(msg => !isErrorMessage(msg.content));
+
+    if (validMessages.length === 0) {
+      alert('No valid messages to export');
+      return;
+    }
+
+    // Check if first message is the initial PDF analysis (assistant message without user question)
+    const firstMessage = validMessages[0];
+    const hasInitialAnalysis = firstMessage?.role === 'assistant';
+
+    let initialAnalysis: {
+      content: string;
+      references?: Reference[];
+    } | null = null;
+
+    let startIndex = 0;
+
+    if (hasInitialAnalysis) {
+      initialAnalysis = {
+        content: cleanText(firstMessage.content),
+        references: firstMessage.references,
+      };
+      startIndex = 1; // Start Q&A pairing from second message
+    }
+
+    // Group messages into Q&A pairs
+    const qaPairs: Array<{
+      question: string;
+      answer: string;
+      references?: Reference[];
+    }> = [];
+
+    for (let i = startIndex; i < validMessages.length; i++) {
+      if (validMessages[i].role === 'user') {
+        let question = validMessages[i].content;
+
+        // Clean PDF prefix from question
+        if (question.startsWith('Regarding this text from the PDF:\n"')) {
+          const parts = question.split('\n\n');
+          if (parts.length >= 2) {
+            question = parts.slice(1).join('\n\n');
+          }
+        }
+
+        const answer = validMessages[i + 1]?.role === 'assistant' ? validMessages[i + 1].content : '';
+        const refs = validMessages[i + 1]?.references;
+
+        if (answer) {
+          qaPairs.push({
+            question: cleanText(question),
+            answer: cleanText(answer),
+            references: refs,
+          });
+          i++; // Skip the answer message in the next iteration
+        }
+      }
+    }
+
+    if (!initialAnalysis && qaPairs.length === 0) {
+      alert('No content to export');
+      return;
+    }
+
+    // Helper to add new page if needed
+    const checkNewPage = (requiredSpace: number) => {
+      if (yPosition + requiredSpace > pageHeight - margin) {
+        doc.addPage();
+        yPosition = margin;
+        return true;
+      }
+      return false;
+    };
+
+    // Professional Header - Dark elegant design
+    doc.setFillColor(26, 26, 26); // Dark charcoal
+    doc.rect(0, 0, pageWidth, 35, 'F');
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18);
+    doc.setFont('helvetica', 'bold');
+    doc.text(`${SITE_CONFIG.name}`, margin, 13);
+
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Conversation Summary', margin, 22);
+
+    // Metadata in light gray
+    doc.setFontSize(8);
+    doc.setTextColor(200, 200, 200);
+    const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    doc.text(dateStr, pageWidth - margin - 45, 13);
+    doc.text(`${qaPairs.length} Q&A Pairs`, pageWidth - margin - 45, 20);
+
+    yPosition = 50;
+
+    // Render Initial PDF Analysis if present
+    if (initialAnalysis) {
+      // Parse the initial analysis content for sections
+      const content = initialAnalysis.content;
+      const lines = content.split('\n');
+
+      let i = 0;
+      let lastWasHeading = false;
+
+      while (i < lines.length) {
+        const line = lines[i].trim();
+
+        if (!line) {
+          i++;
+          continue;
+        }
+
+        checkNewPage(15);
+
+        // Check if line is a major heading (Document Summary, Detailed Analysis, Key Points)
+        // Match both with ## prefix and without (plain text)
+        const isMajorHeading = line.match(/^(##\s*)?(Document Summary|Detailed Analysis|Key Points):?$/i);
+
+        // Check if line is any heading (starts with ##)
+        const isHeading = line.startsWith('##');
+
+        if (isMajorHeading) {
+          // Major section headings - more prominent
+          const headingText = line.replace(/^#+\s*/, '').replace(/:$/, '').trim();
+
+          // Add extra space before heading (except first one)
+          if (yPosition > 50) {
+            yPosition += 8;
+          }
+
+          doc.setFontSize(12);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(0, 0, 0);
+          doc.text(headingText, margin, yPosition);
+          yPosition += 12; // More space after major headings
+          lastWasHeading = true;
+          i++;
+        }
+        else if (isHeading) {
+          // Regular headings
+          const headingText = line.replace(/^#+\s*/, '').trim();
+
+          if (yPosition > 50 && !lastWasHeading) {
+            yPosition += 6;
+          }
+
+          doc.setFontSize(10);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(20, 20, 20);
+          doc.text(headingText, margin, yPosition);
+          yPosition += 9;
+          lastWasHeading = true;
+          i++;
+        }
+        // Check for bold text pattern: **text**
+        else if (line.includes('**')) {
+          const boldText = line.replace(/\*\*/g, '');
+          doc.setFontSize(9);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(40, 40, 40);
+          doc.text(boldText, margin, yPosition);
+          yPosition += 7;
+          lastWasHeading = false;
+          i++;
+        }
+        // Regular content - handle bullet points and paragraphs
+        else {
+          // Collect paragraph lines until we hit empty line or heading
+          let paragraph = line;
+          i++;
+
+          while (i < lines.length && lines[i].trim() && !lines[i].startsWith('##') && !lines[i].includes('**')) {
+            paragraph += ' ' + lines[i].trim();
+            i++;
+          }
+
+          // Render paragraph
+          doc.setFontSize(9);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(50, 50, 50);
+
+          // Check if it's a bullet point
+          const isBullet = paragraph.match(/^[-•\*]\s/);
+          const textToRender = isBullet ? paragraph.replace(/^[-•\*]\s/, '') : paragraph;
+          const indent = isBullet ? margin + 5 : margin;
+          const textWidth = isBullet ? maxWidth - 8 : maxWidth - 2;
+
+          const wrappedLines = doc.splitTextToSize(textToRender, textWidth);
+
+          wrappedLines.forEach((wrappedLine: string, idx: number) => {
+            if (checkNewPage(5)) {
+              // Continue on new page
+            }
+
+            // Add bullet for first line if it's a bullet point
+            if (isBullet && idx === 0) {
+              doc.text('•', margin + 2, yPosition);
+            }
+
+            doc.text(wrappedLine, indent, yPosition);
+            yPosition += 5;
+          });
+
+          yPosition += 3; // More space after paragraph
+          lastWasHeading = false;
+        }
+      }
+
+      // Sources for initial analysis with URLs
+      if (initialAnalysis.references && initialAnalysis.references.length > 0) {
+        yPosition += 10;
+        checkNewPage(20);
+
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(0, 0, 0);
+        doc.text('Sources', margin, yPosition);
+        yPosition += 8;
+
+        doc.setFontSize(8);
+        initialAnalysis.references.forEach((ref, idx) => {
+          checkNewPage(20);
+
+          // Reference number and title
+          const refTitle = cleanText(ref.title);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(40, 40, 40);
+          doc.text(`[${idx + 1}]`, margin, yPosition);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(60, 60, 60);
+          const titleLines = doc.splitTextToSize(refTitle, maxWidth - 10);
+          titleLines.forEach((line: string, lineIdx: number) => {
+            if (checkNewPage(5)) {
+              // Continue on new page
+            }
+            doc.text(line, margin + 8, yPosition);
+            if (lineIdx < titleLines.length - 1) {
+              yPosition += 4;
+            }
+          });
+          yPosition += 5;
+
+          // Reference URL
+          doc.setFont('helvetica', 'italic');
+          doc.setTextColor(80, 80, 180);
+          const urlLines = doc.splitTextToSize(ref.url, maxWidth - 10);
+          urlLines.forEach((line: string) => {
+            if (checkNewPage(5)) {
+              // Continue on new page
+            }
+            doc.text(line, margin + 8, yPosition);
+            yPosition += 4;
+          });
+
+          yPosition += 5; // Space between sources
+        });
+      }
+
+      // Separator before Q&A section - Professional line
+      yPosition += 10;
+      doc.setDrawColor(200, 200, 200);
+      doc.setLineWidth(0.3);
+      doc.line(margin, yPosition, pageWidth - margin, yPosition);
+      yPosition += 15;
+
+      // Q&A Section Header if there are Q&A pairs
+      if (qaPairs.length > 0) {
+        checkNewPage(15);
+        doc.setFontSize(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(0, 0, 0);
+        doc.text('QUESTIONS & ANSWERS', margin, yPosition);
+
+        // Subtle underline
+        doc.setDrawColor(180, 180, 180);
+        doc.setLineWidth(0.5);
+        doc.line(margin, yPosition + 2, margin + 75, yPosition + 2);
+
+        yPosition += 12;
+      }
+    }
+
+    // Q&A Pairs with structured formatting
+    qaPairs.forEach((pair, index) => {
+      const qNumber = index + 1;
+
+      // Calculate required space
+      const questionLines = doc.splitTextToSize(pair.question, maxWidth - 10);
+      const answerLines = doc.splitTextToSize(pair.answer, maxWidth - 10);
+      const requiredSpace = 20 + (questionLines.length * 5) + (answerLines.length * 5);
+
+      checkNewPage(requiredSpace);
+
+      // Question Label - Professional minimal style
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(0, 0, 0);
+      doc.text(`Q${qNumber}`, margin, yPosition);
+
+      // Question Text
+      doc.setTextColor(50, 50, 50);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'normal');
+      questionLines.forEach((line: string) => {
+        doc.text(line, margin + 10, yPosition);
+        yPosition += 5;
+      });
+
+      yPosition += 4;
+
+      // Answer Label
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(0, 0, 0);
+      doc.text(`A${qNumber}`, margin, yPosition);
+
+      // Answer Text
+      doc.setTextColor(50, 50, 50);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'normal');
+      answerLines.forEach((line: string) => {
+        if (checkNewPage(5)) {
+          // Continue on new page
+        }
+        doc.text(line, margin + 10, yPosition);
+        yPosition += 5;
+      });
+
+      // References
+      if (pair.references && pair.references.length > 0) {
+        yPosition += 3;
+        checkNewPage(15);
+
+        doc.setFontSize(8);
+        doc.setFont('helvetica', 'italic');
+        doc.setTextColor(100, 100, 100);
+        doc.text('References:', margin + 10, yPosition);
+        yPosition += 5;
+
+        doc.setFont('helvetica', 'normal');
+        pair.references.forEach((ref) => {
+          checkNewPage(10);
+
+          const refTitle = cleanText(ref.title);
+          doc.setTextColor(110, 110, 110);
+          doc.text(`  ${refTitle}`, margin + 12, yPosition);
+          yPosition += 4;
+        });
+      }
+
+      // Separator line - subtle
+      yPosition += 6;
+      doc.setDrawColor(220, 220, 220);
+      doc.setLineWidth(0.3);
+      doc.line(margin, yPosition, pageWidth - margin, yPosition);
+      yPosition += 10;
+    });
+
+    // Footer on last page
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'italic');
+    doc.setTextColor(156, 163, 175);
+    const footerText = `This report was generated by ${SITE_CONFIG.name}`;
+    doc.text(footerText, pageWidth / 2, pageHeight - 10, { align: 'center' });
+
+    // Save the PDF
+    const filename = `${SITE_CONFIG.name}-conversation-${new Date().toISOString().split('T')[0]}.pdf`;
+    doc.save(filename);
+  };
+
 
   return (
     <div className="flex flex-col h-full" style={{ backgroundColor: COLORS.white }}>
@@ -363,6 +785,18 @@ export default function ChatBox({
             </p>
           </div>
           <div className="flex items-center gap-2">
+            {/* Export Chat Button */}
+            {messages.length > 0 && (
+              <button
+                onClick={exportChatToPDF}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg font-display font-semibold text-xs transition-all bg-white text-gray-600 hover:bg-gray-100 border hover:scale-105 shadow-sm"
+                style={{ borderColor: COLORS.border }}
+                title="Export Chat to PDF"
+              >
+                <Download className="w-4 h-4" strokeWidth={2} />
+                <span className="hidden sm:inline">Export</span>
+              </button>
+            )}
             {onTogglePDF && (
               <button
                 onClick={onTogglePDF}
