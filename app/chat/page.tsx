@@ -382,7 +382,7 @@ export default function ChatPage() {
     } catch (error) {
       const errorMessage: Message = {
         role: 'assistant',
-        content: 'Sorry, unable to process your request. I would need more context.',
+        content: 'Sorry, unable to process your request. I would need more context. And it should be related to the PDF you uploaded.',
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {

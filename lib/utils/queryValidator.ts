@@ -18,11 +18,38 @@ export interface QueryValidationResult {
  * One is randomly selected when a query is rejected
  */
 const REJECTION_MESSAGES = [
-  'Only PDF-related questions are allowed.',
-  'Please ask something about the uploaded document.',
-  'I only assist with the currently uploaded PDF.',
-  'Your question must be about the document you uploaded.',
-  'Please focus on questions related to your PDF.',
+  `Sorry, unable to process your request. I would need more context. And it should be related to the PDF you uploaded.
+
+**You get the best results with properly formatted and good prompts.** Want to use the built-in Prompt Enhancer? [Click here](#enhance-prompt)
+
+Here are some tips for effective questions:
+- Reference the document directly (e.g., "What does the document say about...")
+- Ask about specific sections, pages, or topics in the PDF
+- Select text from the PDF and ask questions about that selection
+- Request summaries, explanations, or analysis of the content
+- Ask for clarification on any part of the uploaded document`,
+
+  `I can only help with questions about your uploaded PDF.
+
+**Tip:** Get better AI responses with well-crafted prompts! Try our [Prompt Enhancer](#enhance-prompt) to improve your questions.
+
+To get the best results:
+- Ask specific questions about the document's content
+- Reference sections, clauses, or topics from the PDF
+- Use the text selection feature to ask about specific passages
+- Request analysis or explanation of document concepts
+- Focus on what's actually written in your PDF`,
+
+  `Please ask a question related to your uploaded PDF document.
+
+**Pro tip:** Use properly formatted prompts for better results. [Open Prompt Enhancer](#enhance-prompt)
+
+Effective question examples:
+- "What is the main topic discussed in this document?"
+- "Explain the section about [specific topic]"
+- "Summarize page [number] or chapter [name]"
+- Select text and click "Ask YAP AI" for targeted questions
+- "What does the document say about [specific subject]?"`,
 ] as const;
 
 /**
@@ -182,7 +209,7 @@ export function validateQuery(query: string): QueryValidationResult {
     console.log(`[QueryValidator] ❌ REJECTED - Empty query`);
     return {
       isValid: false,
-      reason: 'Empty query',
+      reason: 'Please write something meaningful and related to your PDF document.',
       response: getRandomRejectionMessage(),
     };
   }
@@ -192,7 +219,7 @@ export function validateQuery(query: string): QueryValidationResult {
     console.log(`[QueryValidator] ❌ REJECTED - Query too short`);
     return {
       isValid: false,
-      reason: 'Query too short',
+      reason: 'Please write something meaningful and related to your PDF document.',
       response: getRandomRejectionMessage(),
     };
   }
@@ -225,7 +252,7 @@ export function validateQuery(query: string): QueryValidationResult {
       console.log(`[QueryValidator] 💬 Response: Canned rejection message`);
       return {
         isValid: false,
-        reason: `Invalid query type: ${category}`,
+        reason: 'Please write something meaningful and related to your PDF document.',
         response: getRandomRejectionMessage(),
       };
     }
@@ -238,7 +265,7 @@ export function validateQuery(query: string): QueryValidationResult {
     console.log(`[QueryValidator] ❌ REJECTED - Query too vague`);
     return {
       isValid: false,
-      reason: 'Query too vague',
+      reason: 'Please write something meaningful and related to your PDF document.',
       response: 'Please ask a specific question about your PDF.',
     };
   }
@@ -248,7 +275,66 @@ export function validateQuery(query: string): QueryValidationResult {
     console.log(`[QueryValidator] ❌ REJECTED - Query too short and non-specific`);
     return {
       isValid: false,
-      reason: 'Query too short and non-specific',
+      reason: 'Please write something meaningful and related to your PDF document.',
+      response: getRandomRejectionMessage(),
+    };
+  }
+
+  // Advanced heuristics: Check for random phrases without context
+  const words = sanitized.split(/\s+/).filter(w => w.length > 0);
+
+  // Reject queries with fewer than 3 words unless they have strong PDF indicators
+  if (words.length < 3 && !hasPdfIndicator) {
+    console.log(`[QueryValidator] ❌ REJECTED - Too few words without PDF context`);
+    return {
+      isValid: false,
+      reason: 'Please write something meaningful and related to your PDF document.',
+      response: getRandomRejectionMessage(),
+    };
+  }
+
+  // Check for random phrases (words without question structure or PDF context)
+  const hasQuestionStructure = /^(what|why|how|when|where|who|can|could|would|should|is|are|does|do|did|will|explain|summarize|tell|show|find|list|describe|analyze)\b/i.test(sanitized);
+  const hasQuestionMark = sanitized.includes('?');
+  const looksLikeQuestion = hasQuestionStructure || hasQuestionMark;
+
+  // If it doesn't look like a question and has no PDF indicators, likely invalid
+  if (!looksLikeQuestion && !hasPdfIndicator && words.length <= 5) {
+    console.log(`[QueryValidator] ❌ REJECTED - Not a question and lacks PDF context`);
+    return {
+      isValid: false,
+      reason: 'Please write something meaningful and related to your PDF document.',
+      response: getRandomRejectionMessage(),
+    };
+  }
+
+  // Detect random religious/political/unrelated phrases without context
+  const suspiciousPatterns = [
+    /\b(god|jesus|christ|allah|buddha|religion|prayer|worship)\b/i,
+    /\b(trump|biden|liberal|conservative|democrat|republican)\b/i,
+    /\b(random|nonsense|gibberish|test|testing)\b/i,
+  ];
+
+  if (words.length <= 4 && !hasPdfIndicator && !looksLikeQuestion) {
+    for (const pattern of suspiciousPatterns) {
+      if (pattern.test(sanitized)) {
+        console.log(`[QueryValidator] ❌ REJECTED - Suspicious phrase without PDF context`);
+        return {
+          isValid: false,
+          reason: 'Please write something meaningful and related to your PDF document.',
+          response: getRandomRejectionMessage(),
+        };
+      }
+    }
+  }
+
+  // Check for queries that are just random capitalized words
+  const allWordsCapitalized = words.length > 1 && words.every(w => /^[A-Z]/.test(w));
+  if (allWordsCapitalized && !hasPdfIndicator && words.length <= 5) {
+    console.log(`[QueryValidator] ❌ REJECTED - Random capitalized words without context`);
+    return {
+      isValid: false,
+      reason: 'Please write something meaningful and related to your PDF document.',
       response: getRandomRejectionMessage(),
     };
   }

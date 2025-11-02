@@ -1,12 +1,13 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp } from 'lucide-react';
+import { Sparkles, FileText, PanelLeftOpen, Home, Lightbulb, LogOut, Copy, Check, Volume2, VolumeX, Loader2, ArrowUp, CornerDownRight, X } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
 import { QnAPair } from '@/lib/types/cache';
 import ShareDialog from './ShareDialog';
+import PromptEnhancerModal from './PromptEnhancerModal';
 
 export interface Reference {
   type: 'url' | 'image';
@@ -33,6 +34,8 @@ interface ChatBoxProps {
   onSuggestedQuestionClick?: (question: string) => void;
   pdfSessionId?: string;
   streamingMessageIndex?: number | null;
+  selectedPDFText?: string | null;
+  onClearPDFSelection?: () => void;
 }
 
 export default function ChatBox({
@@ -47,17 +50,20 @@ export default function ChatBox({
   onSuggestedQuestionClick,
   streamingMessageIndex = null,
   pdfSessionId = '',
+  selectedPDFText = null,
+  onClearPDFSelection,
 }: ChatBoxProps) {
   const [input, setInput] = useState('');
   const [dynamicSuggestions, setDynamicSuggestions] = useState<QnAPair[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showShareDialog, setShowShareDialog] = useState(false);
+  const [showPromptEnhancer, setShowPromptEnhancer] = useState(false);
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const [readingMessageIndex, setReadingMessageIndex] = useState<number | null>(null);
   const [loadingAudioIndex, setLoadingAudioIndex] = useState<number | null>(null);
   const [hasUserTyped, setHasUserTyped] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const speechSynthesisRef = useRef<SpeechSynthesisUtterance | null>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
 
@@ -81,9 +87,12 @@ export default function ChatBox({
   // Show suggestions when user types
   useEffect(() => {
     if (!input.trim()) {
-      // No input - hide suggestions
+      // No input - hide suggestions and reset textarea height
       setDynamicSuggestions([]);
       setShowSuggestions(false);
+      if (inputRef.current) {
+        inputRef.current.style.height = 'auto';
+      }
       return;
     }
 
@@ -112,9 +121,20 @@ export default function ChatBox({
       setReadingMessageIndex(null);
       setLoadingAudioIndex(null);
 
-      onSendMessage(input);
+      // Include selected PDF text in the message if present
+      let messageToSend = input;
+      if (selectedPDFText) {
+        messageToSend = `Regarding this text from the PDF:\n"${selectedPDFText}"\n\n${input}`;
+      }
+
+      onSendMessage(messageToSend);
       setInput('');
       setShowSuggestions(false);
+
+      // Clear the selected text after sending
+      if (selectedPDFText && onClearPDFSelection) {
+        onClearPDFSelection();
+      }
     }
   };
 
@@ -338,8 +358,33 @@ export default function ChatBox({
                 key={index}
                 className={`flex flex-col ${message.role === 'user' ? 'items-end' : 'items-start'}`}
               >
+                {/* Selected PDF Text - Outside the bubble for user messages */}
+                {message.role === 'user' && (() => {
+                  if (message.content.startsWith('Regarding this text from the PDF:\n"')) {
+                    const contentParts = message.content.split('\n\n');
+                    if (contentParts.length >= 2) {
+                      const pdfTextLine = contentParts[0];
+                      const pdfText = pdfTextLine.substring(
+                        'Regarding this text from the PDF:\n"'.length,
+                        pdfTextLine.lastIndexOf('"')
+                      );
+                      return (
+                        <div className="max-w-[80%] mb-1">
+                          <div className="flex items-start gap-2 px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg opacity-60">
+                            <CornerDownRight className="w-3.5 h-3.5 text-gray-600 mt-0.5 flex-shrink-0" strokeWidth={2} />
+                            <p className="text-xs text-gray-700 flex-1 line-clamp-2 font-inter">
+                              {pdfText}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    }
+                  }
+                  return null;
+                })()}
+
                 <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-md ${message.role === 'user'
+                  className={`max-w-[80%] rounded-2xl px-3 py-2 shadow-md ${message.role === 'user'
                     ? 'bg-purple-50 border border-purple-100'
                     : 'bg-white border'
                     }`}
@@ -350,61 +395,61 @@ export default function ChatBox({
                 >
 
                   {message.role === 'assistant' ? (
-                    <div className="prose prose-sm max-w-none">
+                    <div
+                      className="prose prose-sm max-w-none"
+                      onClick={(e) => {
+                        const target = e.target as HTMLElement;
+                        if (target.tagName === 'A' && target.getAttribute('href') === '#enhance-prompt') {
+                          e.preventDefault();
+                          setShowPromptEnhancer(true);
+                        }
+                      }}
+                    >
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {message.content}
                       </ReactMarkdown>
                     </div>
                   ) : (
-                    <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">
-                      {message.content}
-                    </p>
+                    <>
+                      {(() => {
+                        // Parse the message to extract actual message without PDF text
+                        if (message.content.startsWith('Regarding this text from the PDF:\n"')) {
+                          const contentParts = message.content.split('\n\n');
+                          if (contentParts.length >= 2) {
+                            const actualMessage = contentParts.slice(1).join('\n\n');
+                            return (
+                              <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">
+                                {actualMessage}
+                              </p>
+                            );
+                          }
+                        }
+                        return (
+                          <p className="text-sm font-inter whitespace-pre-wrap leading-relaxed">
+                            {message.content}
+                          </p>
+                        );
+                      })()}
+                    </>
                   )}
 
                   {/* References section - Only for assistant messages with references */}
                   {message.role === 'assistant' && streamingMessageIndex !== index && message.references && message.references.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-gray-100">
-                      <div className="flex items-center gap-1.5 mb-2.5">
-                        <svg className="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                        </svg>
-                        <p className="text-xs font-semibold text-gray-700 uppercase tracking-wide">Sources</p>
-                      </div>
-                      <div className="space-y-1.5">
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <p className="text-xs font-medium text-gray-600 mb-2">Sources</p>
+                      <div className="space-y-1">
                         {message.references.map((ref, refIndex) => (
                           <a
                             key={refIndex}
                             href={ref.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2.5 p-2.5 rounded-lg bg-gray-50 hover:bg-purple-50 border border-gray-200 hover:border-purple-300 transition-all group"
+                            className="flex items-center gap-2 py-1 text-xs text-gray-700 hover:text-gray-900 hover:underline transition-colors group"
                           >
-                            {ref.type === 'image' ? (
-                              <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0 bg-blue-100 group-hover:bg-blue-200 transition-colors">
-                                <svg className="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
-                              </div>
-                            ) : (
-                              <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0 bg-purple-100 group-hover:bg-purple-200 transition-colors">
-                                <svg className="w-3 h-3 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                                </svg>
-                              </div>
-                            )}
-                            <div className="flex-1 min-w-0">
-                              <p className="text-xs font-medium text-gray-800 group-hover:text-purple-700 transition-colors line-clamp-1">
-                                {ref.title}
-                              </p>
-                              {ref.description && (
-                                <p className="text-xs text-gray-500 line-clamp-1 mt-0.5">
-                                  {ref.description}
-                                </p>
-                              )}
-                            </div>
-                            <svg className="w-3.5 h-3.5 text-gray-400 group-hover:text-purple-500 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            <svg className="w-3 h-3 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                             </svg>
+                            <span className="flex-1 truncate">{ref.title}</span>
                           </a>
                         ))}
                       </div>
@@ -508,48 +553,90 @@ export default function ChatBox({
 
         {/* Helpful hint banner - Only show when suggestions are available and not already showing */}
         {suggestedQuestions.length > 0 && !showSuggestions && (
-          <div className={`mb-3 flex items-center justify-center gap-2 text-xs text-gray-500 bg-gradient-to-r from-purple-50 via-purple-100/60 to-purple-50 border border-purple-300 rounded-lg px-3 py-2 shadow-sm shadow-purple-200/50 ${!hasUserTyped ? 'animate-pulse' : ''}`}>
-            <Lightbulb className={`w-3.5 h-3.5 text-purple-600 ${!hasUserTyped ? 'animate-pulse' : ''}`} />
+          <div className={`mb-3 flex items-center justify-center gap-2 text-xs text-gray-500 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 ${!hasUserTyped ? 'animate-pulse' : ''}`}>
+            <Lightbulb className={`w-3.5 h-3.5 text-gray-600 ${!hasUserTyped ? 'animate-pulse' : ''}`} />
             <p>
-              <span className="font-medium text-gray-700">Tip:</span> Type <kbd className="px-1.5 py-0.5 bg-white border border-purple-300 rounded text-purple-700 font-mono text-xs mx-1 shadow-sm">/</kbd> to see all suggested questions, or start typing to filter
+              <span className="font-medium text-gray-700">Tip:</span> Type <kbd className="px-1.5 py-0.5 bg-white border border-gray-300 rounded text-gray-700 font-mono text-xs mx-1">/</kbd> to see all suggested questions, or start typing to filter
             </p>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex gap-3">
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => {
-              setInput(e.target.value);
-              if (!hasUserTyped) {
-                setHasUserTyped(true);
-              }
-            }}
-            placeholder="Type your message..."
-            className="input-field flex-1 font-inter rounded-xl"
-            disabled={isLoading || (streamingMessageIndex === 0)}
-          />
-          <button
-            type="submit"
-            disabled={isLoading || !input.trim()}
-            className={`w-11 h-11 rounded-full font-display font-bold text-white transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-110 active:scale-95 ${input.trim() && !isLoading
-              ? 'bg-purple-600'
-              : 'bg-gray-300'
-              }`}
-          >
-            {isLoading ? (
-              <Loader2 className="w-5 h-5 animate-spin" strokeWidth={2} />
-            ) : (
-              <ArrowUp className="w-5 h-5" strokeWidth={2} />
-            )}
-          </button>
-        </form>
+        {/* Input Form with Selected Text Connected */}
+        <div className="relative rounded-xl shadow-sm overflow-hidden" style={{ border: `1px solid ${COLORS.border}`, backgroundColor: COLORS.white }}>
+          {/* Selected PDF Text Display - Connected to Input */}
+          {selectedPDFText && (
+            <div className="flex items-start gap-2 px-3 py-2 bg-gray-50 border-b border-gray-200">
+              <CornerDownRight className="w-3.5 h-3.5 text-gray-600 mt-0.5 flex-shrink-0" strokeWidth={2} />
+              <p className="text-xs text-gray-700 flex-1 line-clamp-2 font-inter">
+                {selectedPDFText}
+              </p>
+              <button
+                onClick={onClearPDFSelection}
+                className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+                title="Clear selection"
+              >
+                <X className="w-3.5 h-3.5 text-gray-600" strokeWidth={2} />
+              </button>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="flex items-end gap-3 p-3">
+            <textarea
+              ref={inputRef}
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value);
+                if (!hasUserTyped) {
+                  setHasUserTyped(true);
+                }
+                // Auto-resize textarea
+                e.target.style.height = 'auto';
+                e.target.style.height = Math.min(e.target.scrollHeight, 200) + 'px';
+              }}
+              onKeyDown={(e) => {
+                // Submit on Enter (without Shift)
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSubmit(e as any);
+                }
+              }}
+              placeholder="Type your message..."
+              className="flex-1 font-inter bg-transparent border-0 focus:outline-none focus:ring-0 text-sm resize-none overflow-y-auto py-2"
+              style={{
+                color: COLORS.textPrimary,
+                minHeight: '36px',
+                maxHeight: '200px',
+                lineHeight: '20px',
+              }}
+              rows={1}
+              disabled={isLoading || (streamingMessageIndex === 0)}
+            />
+            <button
+              type="submit"
+              disabled={isLoading || !input.trim()}
+              className={`w-9 h-9 rounded-full font-display font-bold text-white transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center hover:scale-105 active:scale-95 flex-shrink-0 ${input.trim() && !isLoading
+                ? 'bg-purple-600 hover:bg-purple-700'
+                : 'bg-gray-300'
+                }`}
+            >
+              {isLoading ? (
+                <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
+              ) : (
+                <ArrowUp className="w-4 h-4" strokeWidth={2} />
+              )}
+            </button>
+          </form>
+        </div>
       </div>
 
       {/* Share Dialog */}
       <ShareDialog isOpen={showShareDialog} onClose={handleShareAndNavigate} />
+
+      {/* Prompt Enhancer Modal */}
+      <PromptEnhancerModal
+        isOpen={showPromptEnhancer}
+        onClose={() => setShowPromptEnhancer(false)}
+      />
     </div>
   );
 }
