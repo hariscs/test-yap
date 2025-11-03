@@ -14,106 +14,24 @@ interface PromptEnhancerModalProps {
 }
 
 /**
- * Pure deterministic prompt enhancer function
+ * Call the API to enhance prompt using Groq LLM
  */
-function enhancePrompt(raw: string): string {
-  // 1. Normalize input
-  const input = raw.trim();
-  if (!input) return '';
+async function enhancePromptWithAPI(prompt: string): Promise<string> {
+  const response = await fetch('/api/enhance-prompt', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ prompt }),
+  });
 
-  // 2. Detect intent from keywords
-  const lowerInput = input.toLowerCase();
-  let intent = 'general';
-  if (lowerInput.includes('summarize') || lowerInput.includes('summary')) {
-    intent = 'summarize';
-  } else if (lowerInput.includes('write') || lowerInput.includes('draft') || lowerInput.includes('create')) {
-    intent = 'generate';
-  } else if (lowerInput.includes('improve') || lowerInput.includes('rewrite') || lowerInput.includes('make better')) {
-    intent = 'rewrite';
-  } else if (lowerInput.includes('explain') || lowerInput.includes('teach') || lowerInput.includes('like i am 5')) {
-    intent = 'explain';
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || 'Failed to enhance prompt');
   }
 
-  // 3. Build the system role
-  let role = '';
-  let taskDescription = '';
-  switch (intent) {
-    case 'summarize':
-      role = 'You are a professional editor who creates concise and accurate summaries.';
-      taskDescription = 'Summarize the information from the PDF document as requested.';
-      break;
-    case 'generate':
-      role = 'You are a senior content writer who creates clear and engaging content.';
-      taskDescription = 'Generate content based on the information in the PDF document.';
-      break;
-    case 'rewrite':
-      role = 'You are a writing assistant who improves clarity, tone, and structure.';
-      taskDescription = 'Improve and rewrite the content while maintaining the original meaning.';
-      break;
-    case 'explain':
-      role = 'You are an expert teacher who explains complex topics in simple language.';
-      taskDescription = 'Explain the concepts from the PDF document in clear, simple terms.';
-      break;
-    default:
-      role = 'You are an AI assistant. Follow the user instructions carefully.';
-      taskDescription = 'Respond to the user request based on the PDF document content.';
-  }
-
-  // 4. Add context enrichment
-  let contextNotes: string[] = [];
-  contextNotes.push('You have access to the PDF context: fileName, summary, and keyPoints.');
-  contextNotes.push('Reference specific sections or information from the PDF in your response.');
-  contextNotes.push('If the user request is ambiguous, ask for clarification.');
-  contextNotes.push('Preserve the original intent of the user.');
-
-  // Domain detection
-  if (lowerInput.includes('legal') || lowerInput.includes('contract') || lowerInput.includes('agreement')) {
-    contextNotes.push('Use neutral, formal language. Do not give actual legal advice.');
-  } else if (lowerInput.includes('medical') || lowerInput.includes('health') || lowerInput.includes('diagnosis')) {
-    contextNotes.push('Use medically accurate wording. Remind the user to consult a doctor.');
-  } else if (lowerInput.includes('finance') || lowerInput.includes('investment') || lowerInput.includes('stock')) {
-    contextNotes.push('Use clear and responsible wording. Avoid guaranteed outcomes.');
-  }
-
-  // 5. Add output formatting
-  let outputFormat = '';
-  if (lowerInput.includes('list') || lowerInput.includes('bullet') || lowerInput.includes('step')) {
-    outputFormat = 'Return the answer in bullet points or numbered steps.';
-  } else if (lowerInput.includes('email')) {
-    outputFormat = 'Return the answer as a professional email.';
-  } else {
-    outputFormat = 'Return the answer in a structured format with headings if needed.';
-  }
-
-  // 6. Add constraints
-  const constraints = [
-    'Ask clarifying questions if the request is vague',
-    'Do not change the meaning of the user\'s request',
-    'Keep the answer concise if possible',
-    'Do not invent facts that are not present in the PDF document',
-    'If you do not know, say you do not know',
-    'Be explicit and practical',
-  ];
-
-  // 7. Compose final prompt
-  const finalPrompt = `${role}
-
-Task:
-${taskDescription}
-
-Context:
-${contextNotes.join('\n')}
-
-Output format:
-${outputFormat}
-
-Constraints:
-${constraints.map(c => `- ${c}`).join('\n')}
-
-User input:
-"${input}"`;
-
-  return finalPrompt;
+  const data = await response.json();
+  return data.enhancedPrompt;
 }
 
 export default function PromptEnhancerModal({
@@ -121,7 +39,7 @@ export default function PromptEnhancerModal({
   onClose,
   onGenerate,
   title = 'Prompt Enhancer',
-  description = 'Type your idea, generate, and copy the enhanced prompt.',
+  description = 'Type your rough prompt and we\'ll refine it for you using AI.',
 }: PromptEnhancerModalProps) {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
@@ -152,13 +70,18 @@ export default function PromptEnhancerModal({
         const enhanced = await onGenerate(input);
         setOutput(enhanced);
       } else {
-        // Use the deterministic enhancer function
-        const enhanced = enhancePrompt(input);
+        // Use Groq API to actually enhance the prompt
+        const enhanced = await enhancePromptWithAPI(input);
         setOutput(enhanced);
       }
     } catch (error) {
       console.error('Error generating prompt:', error);
-      setOutput('Error generating enhanced prompt. Please try again.');
+      setValidationError(
+        error instanceof Error
+          ? error.message
+          : 'Error generating enhanced prompt. Please try again.'
+      );
+      setOutput('');
     } finally {
       setIsGenerating(false);
     }

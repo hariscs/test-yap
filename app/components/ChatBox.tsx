@@ -8,6 +8,7 @@ import { COLORS, GRADIENTS, SITE_CONFIG } from '@/lib/constants';
 import { QnAPair } from '@/lib/types/cache';
 import ShareDialog from './ShareDialog';
 import PromptEnhancerModal from './PromptEnhancerModal';
+import EndSessionModal from './EndSessionModal';
 
 export interface Reference {
   type: 'url' | 'image';
@@ -58,6 +59,7 @@ export default function ChatBox({
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showShareDialog, setShowShareDialog] = useState(false);
   const [showPromptEnhancer, setShowPromptEnhancer] = useState(false);
+  const [showEndSessionModal, setShowEndSessionModal] = useState(false);
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null);
   const [readingMessageIndex, setReadingMessageIndex] = useState<number | null>(null);
   const [loadingAudioIndex, setLoadingAudioIndex] = useState<number | null>(null);
@@ -165,7 +167,14 @@ export default function ChatBox({
   };
 
   const handleEndSession = () => {
-    setShowShareDialog(true);
+    setShowEndSessionModal(true);
+  };
+
+  const handleEndSessionConfirm = () => {
+    setShowEndSessionModal(false);
+    if (onBackHome) {
+      onBackHome();
+    }
   };
 
   const handleShareDialogClose = () => {
@@ -1508,6 +1517,13 @@ export default function ChatBox({
 
       {/* Share Dialog */}
       <ShareDialog isOpen={showShareDialog} onClose={handleShareAndNavigate} />
+
+      {/* End Session Modal */}
+      <EndSessionModal
+        isOpen={showEndSessionModal}
+        onClose={() => setShowEndSessionModal(false)}
+        onConfirm={handleEndSessionConfirm}
+      />
 
       {/* Prompt Enhancer Modal */}
       <PromptEnhancerModal

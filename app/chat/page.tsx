@@ -82,6 +82,51 @@ export default function ChatPage() {
     };
   }, [messages]);
 
+  // Handle browser back button - navigate to home after confirmation
+  useEffect(() => {
+    if (messages.length === 0) return;
+
+    let isNavigatingAway = false;
+
+    const handlePopState = (e: PopStateEvent) => {
+      if (isNavigatingAway) return;
+
+      // Show confirmation dialog
+      setTimeout(() => {
+        const confirmed = window.confirm(
+          'Are you sure you want to leave? Your current session will be ended and chat history will be lost.'
+        );
+
+        if (confirmed) {
+          isNavigatingAway = true;
+
+          // Clear session storage
+          sessionStorage.removeItem('pdfFileName');
+          sessionStorage.removeItem('pdfFileSize');
+          sessionStorage.removeItem('pdfFileData');
+          sessionStorage.removeItem('initialQuestion');
+          sessionStorage.removeItem('pdfText');
+          sessionStorage.removeItem('userId');
+          sessionStorage.removeItem('userEmail');
+
+          // Navigate to home
+          window.location.href = '/';
+        } else {
+          // User cancelled - push state again to stay on page
+          window.history.pushState(null, '', window.location.href);
+        }
+      }, 10);
+    };
+
+    // Add initial history state
+    window.history.pushState(null, '', window.location.href);
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [messages]);
+
   // Load file and start analysis on mount
   useEffect(() => {
     if (!toolConfig) return;

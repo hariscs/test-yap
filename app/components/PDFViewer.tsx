@@ -199,10 +199,10 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
         className={`px-4 py-3 border-b bg-gradient-to-r ${GRADIENTS.bgLight}`}
         style={{ borderColor: COLORS.border }}
       >
-        <div className="flex items-center gap-2">
-          <FileText className="w-5 h-5 text-purple-500" strokeWidth={2} />
+        <div className="flex items-center gap-3">
+          <FileText className="w-5 h-5 text-gray-400" strokeWidth={2} />
           <div className="flex-1 min-w-0">
-            <p className="font-display font-bold text-sm truncate" style={{ color: COLORS.textPrimary }}>
+            <p className="font-display font-semibold text-sm truncate" style={{ color: COLORS.textPrimary }}>
               {file.name}
             </p>
             <p className="text-xs font-inter" style={{ color: COLORS.textSecondary }}>
