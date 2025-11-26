@@ -1,32 +1,8 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import AdsenseLoader from './components/AdsenseLoader';
-import DynamicHomePage from './components/DynamicHomePage';
+import HomeContent from './components/HomeContent';
 import { getToolConfigClient } from '@/lib/toolConfigs';
 
-export default function Home() {
-  const [subdomain, setSubdomain] = useState('general');
-
-  useEffect(() => {
-    const host = window.location.hostname;
-    const parts = host.split('.');
-    if (parts.length > 2) {
-      setSubdomain(parts[0]); // first part = subdomain
-    } else {
-      setSubdomain('general'); // main domain
-    }
-  }, []);
-
-  return (
-    <>
-      {/* Load correct AdSense client per subdomain */}
-      <AdsenseLoader subdomain={subdomain} />
-
-      {/* Main page content */}
-      <DynamicHomePage />
-    </>
-  );
+export default function Page() {
+  return <HomeContent />;
 }
 
 // Metadata stays the same
