@@ -1,24 +1,11 @@
 import DynamicHomePage from './components/DynamicHomePage';
-import AdsenseLoader from './components/AdsenseLoader';
 import { getToolConfigClient } from '@/lib/toolConfigs';
 
-interface PageProps {
-  subdomain: string;
+export default function Home() {
+  return <DynamicHomePage />;
 }
 
-export default function Home({ subdomain }: PageProps) {
-  return (
-    <>
-      {/* Client-side AdSense loader */}
-      <AdsenseLoader subdomain={subdomain || 'general'} />
-
-      {/* Main content */}
-      <DynamicHomePage />
-    </>
-  );
-}
-
-// Metadata remains same
+// Generate metadata dynamically based on subdomain
 export async function generateMetadata() {
   const toolConfig = getToolConfigClient();
 
