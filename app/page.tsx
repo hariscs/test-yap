@@ -1,11 +1,26 @@
+'use client'; // client component
+
+import { useState, useEffect } from 'react';
 import AdsenseLoader from './components/AdsenseLoader';
 import DynamicHomePage from './components/DynamicHomePage';
 import { getToolConfigClient } from '@/lib/toolConfigs';
 
-export default function Home({ subdomain }: { subdomain: string }) {
+export default function Home() {
+  const [subdomain, setSubdomain] = useState('general');
+
+  useEffect(() => {
+    const host = window.location.hostname;
+    const parts = host.split('.');
+    if (parts.length > 2) {
+      setSubdomain(parts[0]); // first part is subdomain
+    } else {
+      setSubdomain('general');
+    }
+  }, []);
+
   return (
     <>
-      <AdsenseLoader subdomain={subdomain || 'general'} />
+      <AdsenseLoader subdomain={subdomain} />
       <DynamicHomePage />
     </>
   );
