@@ -1,4 +1,4 @@
-'use client'; // client component
+'use client';
 
 import { useState, useEffect } from 'react';
 import AdsenseLoader from './components/AdsenseLoader';
@@ -12,15 +12,18 @@ export default function Home() {
     const host = window.location.hostname;
     const parts = host.split('.');
     if (parts.length > 2) {
-      setSubdomain(parts[0]); // first part is subdomain
+      setSubdomain(parts[0]); // first part = subdomain
     } else {
-      setSubdomain('general');
+      setSubdomain('general'); // main domain
     }
   }, []);
 
   return (
     <>
+      {/* Load correct AdSense client per subdomain */}
       <AdsenseLoader subdomain={subdomain} />
+
+      {/* Main page content */}
       <DynamicHomePage />
     </>
   );
