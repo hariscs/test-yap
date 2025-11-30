@@ -17,7 +17,7 @@ export default function AdsenseLoader({ subdomain }: AdsenseLoaderProps) {
     invoice: 'ca-pub-INVOICE-XXXX',
     resume: 'ca-pub-RESUME-XXXX',
     compliance: 'ca-pub-COMPLIANCE-XXXX',
-    general: 'ca-pub-GENERAL-6380651680439965',
+    general: 'ca-pub-6380651680439965',
   };
 
   const client = adsenseMapping[subdomain || 'general'];
