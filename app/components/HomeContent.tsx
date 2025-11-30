@@ -16,7 +16,9 @@ export default function HomeContent() {
 
   return (
     <>
-      <AdsenseLoader subdomain={subdomain} />
+      {/* <AdsenseLoader subdomain={subdomain} /> */}
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6380651680439965"
+        crossOrigin="anonymous"></script>
       <DynamicHomePage />
     </>
   );

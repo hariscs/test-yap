@@ -7,7 +7,7 @@ interface AdsenseLoaderProps {
 
 export default function AdsenseLoader({ subdomain }: AdsenseLoaderProps) {
   const adsenseMapping: { [key: string]: string } = {
-    finance: 'ca-pub-FINANCE-XXXX',
+    finance: 'ca-pub-6380651680439965',
     business: 'ca-pub-BUSINESS-XXXX',
     legal: 'ca-pub-LEGAL-XXXX',
     medical: 'ca-pub-MEDICAL-XXXX',
@@ -17,7 +17,7 @@ export default function AdsenseLoader({ subdomain }: AdsenseLoaderProps) {
     invoice: 'ca-pub-INVOICE-XXXX',
     resume: 'ca-pub-RESUME-XXXX',
     compliance: 'ca-pub-COMPLIANCE-XXXX',
-    general: 'ca-pub-GENERAL-6380651680439965',
+    general: 'ca-pub-6380651680439965',
   };
 
   const client = adsenseMapping[subdomain || 'general'];
