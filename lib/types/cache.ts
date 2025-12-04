@@ -10,7 +10,7 @@ export interface QnAPair {
   answer: string;
   relevance?: number; // Optional relevance score (0-1) for ranking
   references?: Array<{
-    type: 'url' | 'image';
+    type: 'url' | 'image' | 'page';
     url: string;
     title: string;
     description?: string;
@@ -36,7 +36,7 @@ export interface PDFCacheData {
   pageCount?: number;
   documentType?: string; // e.g., "contract", "research paper", "invoice"
   references?: Array<{
-    type: 'url' | 'image';
+    type: 'url' | 'image' | 'page';
     url: string;
     title: string;
     description?: string;
@@ -81,7 +81,7 @@ export interface ChatResponse {
   matchedQuestion?: string; // If from cache, shows which question was matched
   error?: string;
   references?: Array<{
-    type: 'url' | 'image';
+    type: 'url' | 'image' | 'page';
     url: string;
     title: string;
     description?: string;

@@ -20,9 +20,10 @@ import { getChatResponseWithHaiku } from '@/lib/claudeService';
 import { ChatRequest, ChatResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 import { validateQuery } from '@/lib/utils/queryValidator';
-import { generateDummyReferences, isDummyModeEnabled } from '@/lib/dummyData';
 
-export const runtime = 'edge';
+// NOTE: Using Node.js runtime (not edge) to share in-memory cache with /api/analyze
+// Edge runtime creates separate instances that don't share memory
+export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   try {
@@ -60,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     if (matchedQnA) {
       // Found a match in cache - return instantly!
-
+      // Note: References are only shown in initial analysis, not in chat responses
       return NextResponse.json({
         success: true,
         response: matchedQnA.answer,
@@ -105,12 +106,11 @@ export async function POST(request: NextRequest) {
       chatPromptConfig
     );
 
-    // Return response with references if in dummy mode
+    // Return response without references (references only shown in initial analysis)
     return NextResponse.json({
       success: true,
       response: haikuResponse,
       isFromCache: false,
-      references: isDummyModeEnabled() ? generateDummyReferences() : undefined,
     } as ChatResponse);
 
   } catch (error: any) {

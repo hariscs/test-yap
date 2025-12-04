@@ -123,6 +123,14 @@ Return your analysis in this JSON format:
       "question": "Sample question?",
       "answer": "Concise answer"
     }
+  ],
+  "references": [
+    {
+      "type": "page",
+      "title": "Section or content title",
+      "description": "Brief description of what this reference covers",
+      "location": "Page 1" or "Section: Introduction"
+    }
   ]
 }
 
@@ -132,6 +140,7 @@ REQUIREMENTS:
 3. keyPoints: 5-8 most important points
 4. qnaSet: Generate 8-12 diverse question-answer pairs covering:
 ${qnaFocusText}
+5. references:  Include 2–4 helpful online resources related to the document’s topic for deeper understanding.
 
 Keep answers concise (2-3 sentences each).
 Return ONLY the JSON object.`;
@@ -221,6 +230,36 @@ Return ONLY the JSON object.`;
       throw new Error('Invalid analysis response structure from Claude');
     }
 
+    // Transform references to match expected format
+    // Keep external URLs as-is, only convert page references to anchors
+    const references = (analysisResult.references || []).map((ref: any) => {
+      // If it's a URL type with a valid external URL, preserve it
+      if (ref.type === 'url' && ref.url && (ref.url.startsWith('http://') || ref.url.startsWith('https://'))) {
+        return {
+          type: 'url' as const,
+          url: ref.url,
+          title: ref.title || 'External Resource',
+          description: ref.description || 'Learn more about this topic',
+        };
+      }
+      // If it's an image type with a valid URL, preserve it
+      if (ref.type === 'image' && ref.url && (ref.url.startsWith('http://') || ref.url.startsWith('https://'))) {
+        return {
+          type: 'image' as const,
+          url: ref.url,
+          title: ref.title || 'Related Image',
+          description: ref.description || 'Visual reference',
+        };
+      }
+      // For page references or invalid URLs, create anchor links
+      return {
+        type: 'page' as const,
+        url: `#${ref.location?.replace(/\s+/g, '-').toLowerCase() || 'document'}`,
+        title: ref.title || 'Document Reference',
+        description: ref.description || ref.location || 'See document for details',
+      };
+    });
+
     // Return structured cache data (sessionId will be added by caller)
     return {
       pdfSessionId: '', // Will be set by caller
@@ -231,6 +270,7 @@ Return ONLY the JSON object.`;
       detailedAnalysis: analysisResult.detailedAnalysis,
       keyPoints: analysisResult.keyPoints,
       qnaSet: analysisResult.qnaSet,
+      references,
     };
   } catch (error) {
     throw error;

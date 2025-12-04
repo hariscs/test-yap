@@ -61,17 +61,7 @@ export default function SplitView({
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  const handleAskAboutSelection = (text: string) => {
-    setSelectedPDFText(text);
-    // Show chat if it's hidden
-    if (!showChat) {
-      setShowChat(true);
-    }
-  };
-
-  const handleClearSelection = () => {
-    setSelectedPDFText(null);
-  };
+   
 
   useEffect(() => {
     const checkScreenSize = () => {

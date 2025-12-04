@@ -14,7 +14,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cacheManager } from '@/lib/cacheManager';
 
-export const runtime = 'edge';
+// NOTE: Using Node.js runtime (not edge) to share in-memory cache with other API routes
+// Edge runtime creates separate instances that don't share memory
+export const runtime = 'nodejs';
 
 interface SuggestionsRequest {
   pdfSessionId: string;

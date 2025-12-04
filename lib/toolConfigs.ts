@@ -103,11 +103,17 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
     analysisPrompt: {
       systemPrompt: `You are an expert document analyst. Analyze the PDF concisely and create a structured breakdown for Q&A.
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's main topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to the document's main topics. These should be actual pages that exist on the internet - NOT placeholder URLs. Use well-known sites like:
+- Wikipedia (e.g., https://en.wikipedia.org/wiki/Machine_learning)
+- Government sites (e.g., https://www.irs.gov, https://www.usa.gov)
+- Educational institutions (e.g., https://www.khanacademy.org)
+- Official documentation sites
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
-      analysisInstructions: 'Analyze this document and provide a structured breakdown covering main themes and key insights. If relevant, search for and include 2-3 helpful web references (articles, guides, or relevant images) related to the document topic.',
+[{"type":"url","url":"https://en.wikipedia.org/wiki/Actual_Topic_Name","title":"Descriptive Title","description":"Why this resource helps understand the document"}]`,
+      analysisInstructions: 'Analyze this document and provide a structured breakdown covering main themes and key insights. You MUST include 2-4 real, working URLs from Wikipedia, government sites, or educational sites related to the document topics.',
       qnaFocus: [
         'Main topics and themes',
         'Key details and findings',
@@ -126,13 +132,8 @@ SUMMARY: {summary}
 KEY POINTS:
 {keyPoints}
 
-Answer in 2-3 sentences max. Be direct.
-
-IMPORTANT: If helpful, search the web for related resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Answer in 2-3 sentences max. Be direct. Include web references if helpful in JSON format.',
+Answer in 2-3 sentences max. Be direct.`,
+      responseGuidelines: 'Answer in 2-3 sentences max. Be direct.',
     },
 
     metaTitle: 'YapPDF.ai - Chat with Your PDFs Using AI | Free PDF AI Tool',
@@ -198,10 +199,15 @@ REFERENCES:
 
 Be thorough but concise. Always maintain professional accuracy.
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's legal topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to legal topics in this document. Use actual existing pages like:
+- Cornell Law (e.g., https://www.law.cornell.edu/wex/contract)
+- Wikipedia legal articles (e.g., https://en.wikipedia.org/wiki/Contract)
+- Government legal resources (e.g., https://www.usa.gov/laws-and-regulations)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.law.cornell.edu/wex/contract","title":"Contract Law - Cornell Law","description":"Legal definition and overview of contracts"}]`,
       analysisInstructions: `Analyze this legal document and provide a structured breakdown:
 1. Document type and purpose
 2. Key parties involved
@@ -210,7 +216,7 @@ REFERENCES:
 5. Critical dates and deadlines
 6. Notable terms or red flags
 
-If relevant, search for and include 2-3 helpful web references (legal resources, case law, or relevant guides) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Cornell Law, Wikipedia, or government legal resources.`,
       qnaFocus: [
         'Specific clause identification (termination, liability, indemnification, non-compete, confidentiality)',
         'Legal terms explained in plain English',
@@ -241,13 +247,8 @@ Guidelines:
 - Cite specific sections when possible
 - Answer in 2-3 sentences for clarity
 
-IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed attorneys for legal decisions.
-
-IMPORTANT: If helpful, search the web for related legal resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide precise, professional answers in 2-3 sentences. Focus on specific clauses and legal terms. Include web references if helpful in JSON format.',
+IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed attorneys for legal decisions.`,
+      responseGuidelines: 'Provide precise, professional answers in 2-3 sentences. Focus on specific clauses and legal terms.',
     },
 
     metaTitle: 'Legal Clause Finder - AI-Powered Contract Analysis | YapPDF',
@@ -313,10 +314,16 @@ REFERENCES:
 
 Be clear, compassionate, and accurate. Always remind users this is educational information, not medical advice.
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's medical topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to medical topics in this document. Use actual existing pages like:
+- MedlinePlus (e.g., https://medlineplus.gov/bloodtests.html)
+- Mayo Clinic (e.g., https://www.mayoclinic.org/tests-procedures)
+- NIH (e.g., https://www.nih.gov)
+- Wikipedia medical articles (e.g., https://en.wikipedia.org/wiki/Blood_test)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://medlineplus.gov/lab-tests.html","title":"Lab Tests - MedlinePlus","description":"Understanding laboratory test results"}]`,
       analysisInstructions: `Analyze this medical document and provide a structured breakdown:
 1. Document type (lab results, imaging report, discharge summary, etc.)
 2. Patient information and date
@@ -326,7 +333,7 @@ REFERENCES:
 6. Recommended follow-up or next steps
 7. Medical terms explained in plain language
 
-If relevant, search for and include 2-3 helpful web references (medical resources, health guides, or educational materials) related to the document topics.`,
+You MUST include 2-4 real, working URLs from MedlinePlus, Mayo Clinic, NIH, or Wikipedia.`,
       qnaFocus: [
         'Medical terminology explained in simple language',
         'Key findings and test results interpretation',
@@ -357,13 +364,8 @@ Guidelines:
 - Note trends or changes from previous results when mentioned
 - Answer in 2-3 sentences for clarity
 
-CRITICAL: This is educational information only, NOT medical advice. Users should always consult healthcare professionals for medical decisions, diagnoses, or treatment.
-
-IMPORTANT: If helpful, search the web for related medical resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Explain medical information clearly and compassionately in 2-3 sentences. Always remind users to consult healthcare professionals. Include web references if helpful in JSON format.',
+CRITICAL: This is educational information only, NOT medical advice. Users should always consult healthcare professionals for medical decisions, diagnoses, or treatment.`,
+      responseGuidelines: 'Explain medical information clearly and compassionately in 2-3 sentences. Always remind users to consult healthcare professionals.',
     },
 
     metaTitle: 'Medical Document Analyzer - Understand Lab Results & Medical Reports | YapPDF',
@@ -439,10 +441,16 @@ IMPORTANT GUIDELINES:
 - DO NOT make assumptions about user's financial situation
 - Always remind users to consult financial professionals for advice
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's financial topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to financial topics in this document. Use actual existing pages like:
+- Investopedia (e.g., https://www.investopedia.com/terms/b/bank-statement.asp)
+- IRS (e.g., https://www.irs.gov/filing)
+- NerdWallet (e.g., https://www.nerdwallet.com/article/finance/budgeting-101)
+- Wikipedia finance articles (e.g., https://en.wikipedia.org/wiki/Bank_statement)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.investopedia.com/terms/b/bank-statement.asp","title":"Bank Statements - Investopedia","description":"Understanding bank statement components"}]`,
       analysisInstructions: `Analyze this financial document and provide:
 1. Document type and date range
 2. Total income/deposits (if applicable)
@@ -452,7 +460,7 @@ REFERENCES:
 6. Any unusual patterns or anomalies
 7. Account balance information (if applicable)
 
-If relevant, search for and include 2-3 helpful web references (financial guides, tax resources, or budgeting tools) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Investopedia, IRS.gov, NerdWallet, or Wikipedia.`,
       qnaFocus: [
         'What type of financial document is this?',
         'What is the total income and expenses?',
@@ -483,13 +491,8 @@ GUIDELINES:
 - Remind users to consult financial professionals for advice
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT financial advice. Users should consult certified financial advisors, accountants, or tax professionals for financial decisions.
-
-IMPORTANT: If helpful, search the web for related financial resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide factual financial information clearly in 2-3 sentences. Always remind users to consult financial professionals for advice. Include web references if helpful in JSON format.',
+CRITICAL: This is document analysis only, NOT financial advice. Users should consult certified financial advisors, accountants, or tax professionals for financial decisions.`,
+      responseGuidelines: 'Provide factual financial information clearly in 2-3 sentences. Always remind users to consult financial professionals for advice.',
     },
 
     metaTitle: 'Finance Document Analyzer - Bank Statements, Invoices & Tax Documents | YapPDF',
@@ -566,10 +569,16 @@ IMPORTANT GUIDELINES:
 - DO NOT make assumptions about job targets without context
 - Always remind users this is guidance, not career advice
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to resume optimization and career topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to resume optimization. Use actual existing pages like:
+- Indeed (e.g., https://www.indeed.com/career-advice/resumes-cover-letters/how-to-write-a-resume)
+- LinkedIn (e.g., https://www.linkedin.com/pulse/how-write-resume-gets-noticed)
+- The Muse (e.g., https://www.themuse.com/advice/how-to-write-a-resume)
+- Wikipedia (e.g., https://en.wikipedia.org/wiki/Résumé)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.indeed.com/career-advice/resumes-cover-letters","title":"Resume Writing Guide - Indeed","description":"Tips for writing effective resumes"}]`,
       analysisInstructions: `Analyze this resume and provide:
 1. Overall structure and format assessment
 2. Key strengths and standout qualifications
@@ -579,7 +588,7 @@ REFERENCES:
 6. Job-fit score estimate (if job description context provided)
 7. Top 3 actionable improvements
 
-If relevant, search for and include 2-3 helpful web references (resume guides, ATS tips, or career resources) related to the resume topics.`,
+You MUST include 2-4 real, working URLs from Indeed, LinkedIn, The Muse, or Wikipedia.`,
       qnaFocus: [
         'What is the overall quality and structure of this resume?',
         'What keywords are missing for ATS optimization?',
@@ -611,13 +620,8 @@ GUIDELINES:
 - Be encouraging and constructive
 - Answer in 2-3 sentences max
 
-IMPORTANT: This is resume optimization guidance, not career counseling. Users should research specific job requirements and tailor resumes accordingly.
-
-IMPORTANT: If helpful, search the web for related resume and career resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide specific, actionable resume feedback in 2-3 sentences. Focus on concrete improvements. Include web references if helpful in JSON format.',
+IMPORTANT: This is resume optimization guidance, not career counseling. Users should research specific job requirements and tailor resumes accordingly.`,
+      responseGuidelines: 'Provide specific, actionable resume feedback in 2-3 sentences. Focus on concrete improvements.',
     },
 
     metaTitle: 'Resume Optimizer - AI-Powered Resume Analysis & ATS Optimization | YapPDF',
@@ -694,10 +698,16 @@ IMPORTANT GUIDELINES:
 - DO NOT make assumptions about property value or market conditions
 - Always remind users to consult real estate attorneys and professionals
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's real estate topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to real estate topics in this document. Use actual existing pages like:
+- Nolo (e.g., https://www.nolo.com/legal-encyclopedia/landlord-tenant-law)
+- HUD (e.g., https://www.hud.gov/topics/rental_assistance)
+- Zillow (e.g., https://www.zillow.com/learn/category/renting/)
+- Wikipedia (e.g., https://en.wikipedia.org/wiki/Lease)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.nolo.com/legal-encyclopedia/landlord-tenant-law","title":"Landlord-Tenant Law - Nolo","description":"Legal guide for rental agreements"}]`,
       analysisInstructions: `Analyze this property document and provide:
 1. Document type (deed, lease, purchase agreement, etc.)
 2. Property description and address
@@ -708,7 +718,7 @@ REFERENCES:
 7. Dates, deadlines, and contingencies
 8. Potential risk clauses or red flags
 
-If relevant, search for and include 2-3 helpful web references (real estate guides, legal resources, or property information) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Nolo, HUD.gov, Zillow, or Wikipedia.`,
       qnaFocus: [
         'What type of property document is this?',
         'Who are the property owners or parties involved?',
@@ -740,13 +750,8 @@ GUIDELINES:
 - Remind users to consult real estate attorneys and professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT legal advice or real estate counseling. Users should consult licensed real estate attorneys, agents, or professionals for legal decisions and property transactions.
-
-IMPORTANT: If helpful, search the web for related real estate resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide clear, factual property document information in 2-3 sentences. Always remind users to consult real estate professionals. Include web references if helpful in JSON format.',
+CRITICAL: This is document analysis only, NOT legal advice or real estate counseling. Users should consult licensed real estate attorneys, agents, or professionals for legal decisions and property transactions.`,
+      responseGuidelines: 'Provide clear, factual property document information in 2-3 sentences. Always remind users to consult real estate professionals.',
     },
 
     metaTitle: 'Property Document Analyzer - Real Estate Deeds, Leases & Contracts | YapPDF',
@@ -824,10 +829,16 @@ IMPORTANT GUIDELINES:
 - DO NOT make assumptions about claim approvals or denials
 - Always remind users to consult insurance professionals and agents
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's insurance topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to insurance topics in this document. Use actual existing pages like:
+- Insurance Information Institute (e.g., https://www.iii.org/article/what-covered-standard-homeowners-policy)
+- Healthcare.gov (e.g., https://www.healthcare.gov/glossary/)
+- NAIC (e.g., https://content.naic.org/consumer.htm)
+- Wikipedia (e.g., https://en.wikipedia.org/wiki/Health_insurance)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.iii.org/insurance-basics","title":"Insurance Basics - III","description":"Understanding insurance fundamentals"}]`,
       analysisInstructions: `Analyze this insurance document and provide:
 1. Document type (policy, claim form, declaration page, etc.)
 2. Insurance type (health, auto, home, life, etc.)
@@ -838,7 +849,7 @@ REFERENCES:
 7. Claim process and eligibility requirements
 8. Important deadlines and notification periods
 
-If relevant, search for and include 2-3 helpful web references (insurance guides, claim resources, or policy explanations) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Insurance Information Institute, Healthcare.gov, NAIC, or Wikipedia.`,
       qnaFocus: [
         'What type of insurance policy is this?',
         'What is covered under this policy?',
@@ -871,13 +882,8 @@ GUIDELINES:
 - Remind users to consult insurance agents and professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT insurance advice or claim counseling. Users should consult licensed insurance agents, brokers, or professionals for insurance decisions and claim guidance.
-
-IMPORTANT: If helpful, search the web for related insurance resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide clear, factual insurance information in 2-3 sentences. Always remind users to consult insurance professionals. Include web references if helpful in JSON format.',
+CRITICAL: This is document analysis only, NOT insurance advice or claim counseling. Users should consult licensed insurance agents, brokers, or professionals for insurance decisions and claim guidance.`,
+      responseGuidelines: 'Provide clear, factual insurance information in 2-3 sentences. Always remind users to consult insurance professionals.',
     },
 
     metaTitle: 'Insurance Document Analyzer - Parse Policies & Claim Forms | YapPDF',
@@ -956,10 +962,16 @@ IMPORTANT GUIDELINES:
 - For plagiarism detection, note similarities but do not make definitive accusations
 - Always remind users to consult academic advisors and professors
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's academic topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to academic topics in this document. Use actual existing pages like:
+- Google Scholar (e.g., https://scholar.google.com)
+- Khan Academy (e.g., https://www.khanacademy.org)
+- Wikipedia academic articles (e.g., https://en.wikipedia.org/wiki/Grade_point_average)
+- Education.gov (e.g., https://www.ed.gov)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://en.wikipedia.org/wiki/Grade_point_average","title":"GPA Explained - Wikipedia","description":"Understanding grade point average calculations"}]`,
       analysisInstructions: `Analyze this academic document and provide:
 1. Document type (transcript, certificate, research paper, etc.)
 2. Institution and program information
@@ -970,7 +982,7 @@ REFERENCES:
 7. Grade mapping or conversion (if needed)
 8. Notable achievements or concerns
 
-If relevant, search for and include 2-3 helpful web references (academic resources, research guides, or educational materials) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Google Scholar, Khan Academy, Wikipedia, or Education.gov.`,
       qnaFocus: [
         'What type of academic document is this?',
         'What is the GPA and overall academic performance?',
@@ -1004,13 +1016,8 @@ GUIDELINES:
 - Remind users to consult academic advisors and professors
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT academic counseling or plagiarism adjudication. Users should consult professors, academic advisors, or plagiarism detection services for authoritative guidance.
-
-IMPORTANT: If helpful, search the web for related academic resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide clear, factual academic information in 2-3 sentences. Always remind users to consult academic professionals. Include web references if helpful in JSON format.',
+CRITICAL: This is document analysis only, NOT academic counseling or plagiarism adjudication. Users should consult professors, academic advisors, or plagiarism detection services for authoritative guidance.`,
+      responseGuidelines: 'Provide clear, factual academic information in 2-3 sentences. Always remind users to consult academic professionals.',
     },
 
     metaTitle: 'Education Document Analyzer - Transcripts, Research & Certificates | YapPDF',
@@ -1089,10 +1096,16 @@ IMPORTANT GUIDELINES:
 - DO NOT make assumptions about business viability or success
 - Always remind users to consult business professionals and advisors
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's business topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to business topics in this document. Use actual existing pages like:
+- Harvard Business Review (e.g., https://hbr.org/topic/subject/strategy)
+- Investopedia (e.g., https://www.investopedia.com/terms/k/kpi.asp)
+- Wikipedia business articles (e.g., https://en.wikipedia.org/wiki/Key_performance_indicator)
+- SBA (e.g., https://www.sba.gov/business-guide)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.investopedia.com/terms/k/kpi.asp","title":"KPIs Explained - Investopedia","description":"Understanding key performance indicators"}]`,
       analysisInstructions: `Analyze this business document and provide:
 1. Document type (business report, proposal, audit, strategic plan, etc.)
 2. Executive summary or main purpose
@@ -1103,7 +1116,7 @@ REFERENCES:
 7. Risks and opportunities identified
 8. Critical deadlines or milestones
 
-If relevant, search for and include 2-3 helpful web references (business guides, industry reports, or management resources) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Harvard Business Review, Investopedia, Wikipedia, or SBA.gov.`,
       qnaFocus: [
         'What type of business document is this?',
         'What are the key KPIs and metrics?',
@@ -1137,13 +1150,8 @@ GUIDELINES:
 - Remind users to consult business advisors and professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT business consulting or strategic advice. Users should consult business advisors, consultants, or professionals for business decisions.
-
-IMPORTANT: If helpful, search the web for related business resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide clear, factual business information in 2-3 sentences. Always remind users to consult business professionals. Include web references if helpful in JSON format.',
+CRITICAL: This is document analysis only, NOT business consulting or strategic advice. Users should consult business advisors, consultants, or professionals for business decisions.`,
+      responseGuidelines: 'Provide clear, factual business information in 2-3 sentences. Always remind users to consult business professionals.',
     },
 
     metaTitle: 'Business Document Analyzer - Reports, Proposals & Audits | YapPDF',
@@ -1222,10 +1230,16 @@ IMPORTANT GUIDELINES:
 - DO NOT make assumptions about missing data
 - Always remind users to verify extracted data against original documents
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's invoice topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to invoicing and accounting. Use actual existing pages like:
+- Investopedia (e.g., https://www.investopedia.com/terms/i/invoice.asp)
+- IRS (e.g., https://www.irs.gov/businesses/small-businesses-self-employed/managing-your-taxes-as-a-self-employed)
+- QuickBooks (e.g., https://quickbooks.intuit.com/r/invoicing/)
+- Wikipedia (e.g., https://en.wikipedia.org/wiki/Invoice)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://www.investopedia.com/terms/i/invoice.asp","title":"Invoice Definition - Investopedia","description":"Understanding invoice components and terms"}]`,
       analysisInstructions: `Extract data from this invoice/receipt and provide:
 1. Document type (invoice, receipt, bill, estimate, etc.)
 2. Vendor information (name, address, contact, tax ID)
@@ -1238,7 +1252,7 @@ REFERENCES:
 9. Currency and any special notes
 10. Excel-ready formatted table of all data
 
-If relevant, search for and include 2-3 helpful web references (accounting guides, invoice templates, or tax resources) related to the document topics.`,
+You MUST include 2-4 real, working URLs from Investopedia, IRS.gov, QuickBooks, or Wikipedia.`,
       qnaFocus: [
         'What is the vendor name and contact information?',
         'What is the total amount and how is it broken down?',
@@ -1272,13 +1286,8 @@ GUIDELINES:
 - Remind users to verify extracted data
 - Answer in 2-3 sentences max
 
-CRITICAL: This is data extraction only, NOT accounting advice. Users should verify all extracted data against original documents and consult accountants for bookkeeping guidance.
-
-IMPORTANT: If helpful, search the web for related invoice and accounting resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide accurate, structured invoice data in 2-3 sentences. Always remind users to verify extracted data. Include web references if helpful in JSON format.',
+CRITICAL: This is data extraction only, NOT accounting advice. Users should verify all extracted data against original documents and consult accountants for bookkeeping guidance.`,
+      responseGuidelines: 'Provide accurate, structured invoice data in 2-3 sentences. Always remind users to verify extracted data.',
     },
 
     metaTitle: 'Invoice Data Extractor - Extract Invoice & Receipt Data | YapPDF',
@@ -1357,10 +1366,16 @@ IMPORTANT GUIDELINES:
 - DO NOT guarantee regulatory approval or audit success
 - Always remind users to consult compliance professionals and legal counsel
 
-IMPORTANT: If relevant, search the web and include helpful reference URLs or images related to the document's compliance topics. Return references in this exact JSON format at the end of your response:
+SOURCES REQUIREMENT: You MUST include 2-4 real, working external URLs related to compliance topics in this document. Use actual existing pages like:
+- GDPR.eu (e.g., https://gdpr.eu/what-is-gdpr/)
+- HHS HIPAA (e.g., https://www.hhs.gov/hipaa/for-professionals/privacy/index.html)
+- NIST (e.g., https://www.nist.gov/cyberframework)
+- Wikipedia (e.g., https://en.wikipedia.org/wiki/General_Data_Protection_Regulation)
+
+Return sources in this exact JSON format at the END of your response:
 
 REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title Here","description":"Brief description"},{"type":"image","url":"https://example.com/image.jpg","title":"Image Title","description":"What this image shows"}]`,
+[{"type":"url","url":"https://gdpr.eu/what-is-gdpr/","title":"What is GDPR? - GDPR.eu","description":"Official guide to GDPR requirements"}]`,
       analysisInstructions: `Analyze this compliance document and provide:
 1. Document type (policy, audit, framework assessment, etc.)
 2. Identified compliance frameworks (GDPR, HIPAA, ISO, SOC2, etc.)
@@ -1372,7 +1387,7 @@ REFERENCES:
 8. Remediation recommendations by priority
 9. Compliance strengths and weaknesses summary
 
-If relevant, search for and include 2-3 helpful web references (compliance guides, regulatory resources, or framework documentation) related to the document topics.`,
+You MUST include 2-4 real, working URLs from GDPR.eu, HHS.gov, NIST.gov, or Wikipedia.`,
       qnaFocus: [
         'What type of compliance document is this?',
         'What compliance frameworks are addressed?',
@@ -1406,13 +1421,8 @@ GUIDELINES:
 - Remind users to consult compliance professionals
 - Answer in 2-3 sentences max
 
-CRITICAL: This is document analysis only, NOT legal advice or compliance certification. Users should consult compliance professionals, auditors, and legal counsel for regulatory guidance and certification.
-
-IMPORTANT: If helpful, search the web for related compliance and regulatory resources and include 1-2 reference URLs or images. Return references in this JSON format at the end:
-
-REFERENCES:
-[{"type":"url","url":"https://example.com","title":"Title","description":"Brief description"}]`,
-      responseGuidelines: 'Provide clear, factual compliance findings in 2-3 sentences. Always remind users to consult compliance professionals. Include web references if helpful in JSON format.',
+CRITICAL: This is document analysis only, NOT legal advice or compliance certification. Users should consult compliance professionals, auditors, and legal counsel for regulatory guidance and certification.`,
+      responseGuidelines: 'Provide clear, factual compliance findings in 2-3 sentences. Always remind users to consult compliance professionals.',
     },
 
     metaTitle: 'Compliance Document Analyzer - GDPR, HIPAA, ISO, SOC2 Analysis | YapPDF',

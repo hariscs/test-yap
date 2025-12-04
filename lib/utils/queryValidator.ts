@@ -190,6 +190,11 @@ const PDF_RELATED_INDICATORS = [
   /\bcontract|agreement|legal\s+document|terms/i,
   /\bpage\s+\d+/i,
   /\bquote|excerpt|passage|text/i,
+  // Document analysis questions
+  /\b(strongest|weakest|best|worst|main|key|important|critical)\s+(section|part|point|aspect|area|feature)/i,
+  /\b(summary|overview|breakdown|analysis|review|assessment)\b/i,
+  /\b(what|how|which|where|why|when)\s+(are|is|does|do|did|would|should|can|could)\b/i,
+  /\b(list|give|tell|show|identify|highlight|explain)\s+(me|the|all|some)?\b/i,
 ];
 
 /**

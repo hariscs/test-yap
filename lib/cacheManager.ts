@@ -50,6 +50,8 @@ class CacheManager {
 
     console.log(`[CacheManager] ✅ STORED analysis for session: ${sessionId}`);
     console.log(`[CacheManager] 📊 Cached ${data.qnaSet.length} Q&A pairs`);
+    console.log(`[CacheManager] 📋 Current cache size: ${this.cache.size} entries`);
+    console.log(`[CacheManager] 📋 All cached sessions:`, Array.from(this.cache.keys()));
   }
 
   /**
@@ -58,6 +60,10 @@ class CacheManager {
    * @returns Cached data or null if not found/expired
    */
   get(sessionId: string): PDFCacheData | null {
+    console.log(`[CacheManager] 🔎 Looking for session: ${sessionId}`);
+    console.log(`[CacheManager] 📋 Current cache size: ${this.cache.size} entries`);
+    console.log(`[CacheManager] 📋 Available sessions:`, Array.from(this.cache.keys()));
+
     const entry = this.cache.get(sessionId);
 
     if (!entry) {
@@ -343,8 +349,22 @@ class CacheManager {
   }
 }
 
-// Export singleton instance
-export const cacheManager = new CacheManager(60); // 60 minutes TTL
+// Use global to persist cache across hot reloads in development
+// This prevents the cache from being reset when modules are re-imported
+declare global {
+  // eslint-disable-next-line no-var
+  var __cacheManager: CacheManager | undefined;
+}
+
+// Export singleton instance - use global in development to persist across hot reloads
+export const cacheManager = global.__cacheManager || new CacheManager(60); // 60 minutes TTL
+
+// Store in global for development hot reloading
+if (process.env.NODE_ENV !== 'production') {
+  global.__cacheManager = cacheManager;
+}
+
+console.log('[CacheManager] 🚀 Instance initialized, cache size:', cacheManager.getStats().totalEntries);
 
 // Export class for testing
 export default CacheManager;

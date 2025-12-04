@@ -32,7 +32,9 @@ import { analyzePDFWithHaiku } from '@/lib/claudeService';
 import { AnalyzePDFRequest, AnalyzePDFResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 
-export const runtime = 'edge';
+// NOTE: Using Node.js runtime (not edge) to share in-memory cache with /api/chatpdf
+// Edge runtime creates separate instances that don't share memory
+export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   console.log('========================================');
