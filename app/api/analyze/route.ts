@@ -34,6 +34,9 @@ import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 // Edge runtime for Cloudflare Pages
 export const runtime = 'edge';
 
+// Feature flag for authentication requirement
+const ENABLE_AUTH = process.env.NEXT_PUBLIC_ENABLE_AUTH === 'true';
+
 export async function POST(request: NextRequest) {
   try {
     // Verify API key is set
@@ -53,8 +56,8 @@ export async function POST(request: NextRequest) {
     const body: AnalyzePDFRequest & { userId?: string; userEmail?: string; toolConfigId?: string } = await request.json();
     const { pdfSessionId, fileName, fileSize, pdfText, userId, userEmail, toolConfigId = 'general' } = body;
 
-    // 1. AUTHENTICATION CHECK - Require user to be authenticated
-    if (!userId || !userEmail) {
+    // 1. AUTHENTICATION CHECK - Only require if auth is enabled
+    if (ENABLE_AUTH && (!userId || !userEmail)) {
       return NextResponse.json(
         {
           success: false,

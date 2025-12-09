@@ -8,6 +8,10 @@ import { SITE_CONFIG, COLORS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { useUsageStats } from '@/lib/hooks/useUsageStats';
 
+// Feature flags from environment variables
+const ENABLE_AUTH = process.env.NEXT_PUBLIC_ENABLE_AUTH === 'true';
+const ENABLE_DAILY_LIMITS = process.env.NEXT_PUBLIC_ENABLE_DAILY_LIMITS === 'true';
+
 export default function NavBar() {
   const { user, loading, signInWithGoogle, signOut } = useAuth();
   const { currentTool, isLoading: usageLoading } = useUsageStats();
@@ -139,8 +143,8 @@ export default function NavBar() {
               Articles
             </Link>
 
-            {/* Auth Section */}
-            {!loading && (
+            {/* Auth Section - Only show if ENABLE_AUTH is true */}
+            {ENABLE_AUTH && !loading && (
               <>
                 {user ? (
                   /* User Profile Dropdown */
@@ -180,7 +184,7 @@ export default function NavBar() {
                         </div>
 
                         {/* Daily Usage - Current Tool Only */}
-                        {!usageLoading && currentTool && (
+                        {ENABLE_DAILY_LIMITS && !usageLoading && currentTool && (
                           <div className="px-4 py-3 border-b border-gray-100">
                             {currentTool.remainingToday === 0 ? (
                               // Limit Reached
@@ -261,8 +265,8 @@ export default function NavBar() {
           }`}
         >
           <div className="pt-4 space-y-2">
-            {/* User Info in Mobile Menu */}
-            {user && (
+            {/* User Info in Mobile Menu - Only show if ENABLE_AUTH is true */}
+            {ENABLE_AUTH && user && (
               <div className="mb-2 space-y-2">
                 {/* User Profile Card */}
                 <div className="px-4 py-3 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
@@ -293,7 +297,7 @@ export default function NavBar() {
                 </div>
 
                 {/* Daily Usage - Mobile */}
-                {!usageLoading && currentTool && (
+                {ENABLE_DAILY_LIMITS && !usageLoading && currentTool && (
                   <div className="px-4 py-3 rounded-xl bg-white border border-gray-200">
                     {currentTool.remainingToday === 0 ? (
                       // Limit Reached
@@ -366,8 +370,8 @@ export default function NavBar() {
               Articles
             </Link>
 
-            {/* Mobile Auth Button */}
-            {!loading && (
+            {/* Mobile Auth Button - Only show if ENABLE_AUTH is true */}
+            {ENABLE_AUTH && !loading && (
               <>
                 {user ? (
                   <button

@@ -9,6 +9,9 @@ import { extractPDFText, validatePDFFile } from '@/lib/pdfExtractor';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
 
+// Feature flag for daily limits (controls Firebase usage tracking)
+const ENABLE_DAILY_LIMITS = process.env.NEXT_PUBLIC_ENABLE_DAILY_LIMITS === 'true';
+
 export default function ChatPage() {
   const router = useRouter();
   const { user, loading } = useAuth();
@@ -204,8 +207,6 @@ export default function ChatPage() {
       const userId = storedUserId || user?.uid;
       const userEmail = storedUserEmail || user?.email;
 
-      console.log('Calling /api/analyze with:', { userId, userEmail, sessionId });
-
       // Call analyze endpoint with extracted text and user auth info
       const response = await fetch('/api/analyze', {
         method: 'POST',
@@ -238,23 +239,16 @@ export default function ChatPage() {
 
       if (result.success && result.data) {
         // INCREMENT USAGE COUNTER (client-side after successful analysis)
-        console.log('[Chat] Analysis successful, incrementing usage counter...');
-        if (userId && userEmail) {
+        // Only track usage if daily limits feature is enabled
+        if (ENABLE_DAILY_LIMITS && userId && userEmail) {
           const { incrementUserUsage } = await import('@/lib/usageTracking');
-          const incrementResult = await incrementUserUsage(
+          await incrementUserUsage(
             userId,
             userEmail,
             toolConfig?.id || 'general',
             pdfFile.name,
             pdfFile.size
           );
-          if (incrementResult.success) {
-            console.log('[Chat] ✅ Usage counter incremented');
-          } else {
-            console.error('[Chat] ⚠️ Failed to increment counter:', incrementResult.error);
-          }
-        } else {
-          console.warn('[Chat] ⚠️ Missing userId or userEmail, skipping usage increment');
         }
 
         // Store summary and keyPoints
@@ -379,18 +373,15 @@ export default function ChatPage() {
       const data = await response.json();
 
       if (data.success) {
-        console.log('[REFERENCES DEBUG] API Response:', { references: data.references });
         // Add empty message first - references will come from API response if available
         const aiMessage: Message = {
           role: 'assistant',
           content: '',
           references: data.references || []
         };
-        console.log('[REFERENCES DEBUG] Message created with references:', aiMessage.references);
         setMessages((prev) => {
           const newMessages = [...prev, aiMessage];
           setStreamingMessageIndex(newMessages.length - 1);
-          console.log('[REFERENCES DEBUG] Message added to state:', newMessages[newMessages.length - 1]);
           return newMessages;
         });
 
@@ -462,13 +453,10 @@ export default function ChatPage() {
    * Directly uses the cached answer instead of going through API
    */
   const handleSuggestedQuestion = (question: string) => {
-    console.log(`[Chat] 📌 Suggested question clicked: "${question}"`);
-
     // Find the Q&A pair from all questions
     const qnaPair = allQuestions.find(q => q.question === question);
 
     if (qnaPair) {
-      console.log(`[Chat] ✅ Using cached answer directly (no API call needed)`);
 
       // Add user message
       const userMessage: Message = {
@@ -524,8 +512,7 @@ export default function ChatPage() {
 
       requestAnimationFrame(streamText);
     } else {
-      // Fallback: send through normal flow (shouldn't happen)
-      console.warn(`[Chat] ⚠️ Q&A pair not found, falling back to normal flow`);
+      // Fallback: send through normal flow
       handleSendMessage(question);
     }
 

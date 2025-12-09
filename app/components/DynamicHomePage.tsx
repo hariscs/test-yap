@@ -15,8 +15,10 @@ import { extractPDFText } from '@/lib/pdfExtractor';
 import { getToolConfigClient, getOtherTools, type ToolConfig } from '@/lib/toolConfigs';
 import { checkUserUsageLimit } from '@/lib/usageTracking';
 
-// Feature flag for upload functionality
+// Feature flags
 const UPLOAD_ENABLED = process.env.NEXT_PUBLIC_UPLOAD_ENABLED === 'true';
+const ENABLE_AUTH = process.env.NEXT_PUBLIC_ENABLE_AUTH === 'true';
+const ENABLE_DAILY_LIMITS = process.env.NEXT_PUBLIC_ENABLE_DAILY_LIMITS === 'true';
 
 export default function DynamicHomePage() {
   const router = useRouter();
@@ -42,6 +44,9 @@ export default function DynamicHomePage() {
 
   // Store selected file (after validation, waiting for user to click Start Conversation)
   const [file, setFile] = useState<File | null>(null);
+
+  // Loading state for Start Conversation button
+  const [isStartingConversation, setIsStartingConversation] = useState(false);
 
   // Load tool configuration on mount
   useEffect(() => {
@@ -85,30 +90,29 @@ export default function DynamicHomePage() {
   }, [user, pendingFile, loading]);
 
   const handleFileUpload = async (uploadedFile: File) => {
-    // STEP 1: Check if user is authenticated
-    if (!user) {
+    // STEP 1: Check if user is authenticated (only if auth is enabled)
+    if (ENABLE_AUTH && !user) {
       // Store the file for retry after sign-in
       setPendingFile(uploadedFile);
       setShowAuthModal(true);
       return;
     }
 
-    // STEP 2: Check daily usage limit BEFORE any file processing
-    const usageCheck = await checkUserUsageLimit(
-      user.uid,
-      user.email || '',
-      toolConfig?.id || 'general'
-    );
+    // STEP 2: Check daily usage limit BEFORE any file processing (only if limits are enabled)
+    if (ENABLE_DAILY_LIMITS && user) {
+      const usageCheck = await checkUserUsageLimit(
+        user.uid,
+        user.email || '',
+        toolConfig?.id || 'general'
+      );
 
-    if (!usageCheck.canProceed) {
-      console.log('Daily limit reached for tool:', toolConfig?.id);
-      setLimitType('daily');
-      setLimitDetails({ resetTime: usageCheck.resetTime });
-      setShowLimitModal(true);
-      return;
+      if (!usageCheck.canProceed) {
+        setLimitType('daily');
+        setLimitDetails({ resetTime: usageCheck.resetTime });
+        setShowLimitModal(true);
+        return;
+      }
     }
-
-    console.log(`User can proceed. Remaining analyses for ${toolConfig?.id}:`, usageCheck.remainingAnalyses);
 
     // STEP 3: Show uploading modal and start file processing
     setShowModal(true);
@@ -153,13 +157,17 @@ export default function DynamicHomePage() {
       const fileData = await fileDataPromise;
       setModalProgress(90);
 
-      // Store file data AND user info in sessionStorage for chat page
+      // Store file data in sessionStorage for chat page
       sessionStorage.setItem('pdfFileName', uploadedFile.name);
       sessionStorage.setItem('pdfFileSize', uploadedFile.size.toString());
       sessionStorage.setItem('pdfFileData', fileData);
       sessionStorage.setItem('pdfText', pdfText);
-      sessionStorage.setItem('userId', user.uid);
-      sessionStorage.setItem('userEmail', user.email || '');
+
+      // Store user info only if auth is enabled and user exists
+      if (ENABLE_AUTH && user) {
+        sessionStorage.setItem('userId', user.uid);
+        sessionStorage.setItem('userEmail', user.email || '');
+      }
 
       setModalProgress(100);
 
@@ -178,19 +186,29 @@ export default function DynamicHomePage() {
   };
 
   const handleStartConversation = () => {
-    if (!file || !user) {
-      console.error('Missing file or user:', { file: !!file, user: !!user });
-      alert('Please ensure you are signed in and have uploaded a file.');
+    // Check for file (always required)
+    if (!file) {
+      alert('Please upload a file first.');
       return;
     }
 
-    // User info is already stored in sessionStorage during file upload
-    // Just verify they exist
-    if (!sessionStorage.getItem('userId')) {
-      sessionStorage.setItem('userId', user.uid);
+    // Check for user only if auth is enabled
+    if (ENABLE_AUTH && !user) {
+      alert('Please sign in to continue.');
+      return;
     }
-    if (!sessionStorage.getItem('userEmail')) {
-      sessionStorage.setItem('userEmail', user.email || '');
+
+    // Show loading state
+    setIsStartingConversation(true);
+
+    // Store user info only if auth is enabled and user exists
+    if (ENABLE_AUTH && user) {
+      if (!sessionStorage.getItem('userId')) {
+        sessionStorage.setItem('userId', user.uid);
+      }
+      if (!sessionStorage.getItem('userEmail')) {
+        sessionStorage.setItem('userEmail', user.email || '');
+      }
     }
 
     // Navigate to chat page using Next.js router (client-side navigation)
@@ -309,12 +327,29 @@ export default function DynamicHomePage() {
                   <div className="flex justify-center">
                     <button
                       onClick={handleStartConversation}
-                      className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-3"
+                      disabled={isStartingConversation}
+                      className={`group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-2xl shadow-lg transition-all duration-300 flex items-center gap-3 ${
+                        isStartingConversation
+                          ? 'opacity-80 cursor-not-allowed'
+                          : 'hover:shadow-xl transform hover:scale-105'
+                      }`}
                     >
-                      <span className="text-lg">Start Conversation</span>
-                      <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                      </svg>
+                      {isStartingConversation ? (
+                        <>
+                          <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                          <span className="text-lg">Starting...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="text-lg">Start Conversation</span>
+                          <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                          </svg>
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>
