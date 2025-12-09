@@ -47,11 +47,6 @@ class CacheManager {
       data,
       expiresAt,
     });
-
-    console.log(`[CacheManager] ✅ STORED analysis for session: ${sessionId}`);
-    console.log(`[CacheManager] 📊 Cached ${data.qnaSet.length} Q&A pairs`);
-    console.log(`[CacheManager] 📋 Current cache size: ${this.cache.size} entries`);
-    console.log(`[CacheManager] 📋 All cached sessions:`, Array.from(this.cache.keys()));
   }
 
   /**
@@ -60,25 +55,18 @@ class CacheManager {
    * @returns Cached data or null if not found/expired
    */
   get(sessionId: string): PDFCacheData | null {
-    console.log(`[CacheManager] 🔎 Looking for session: ${sessionId}`);
-    console.log(`[CacheManager] 📋 Current cache size: ${this.cache.size} entries`);
-    console.log(`[CacheManager] 📋 Available sessions:`, Array.from(this.cache.keys()));
-
     const entry = this.cache.get(sessionId);
 
     if (!entry) {
-      console.log(`[CacheManager] ❌ MISS - No cache entry for session: ${sessionId}`);
       return null;
     }
 
     // Check if entry has expired
     if (Date.now() > entry.expiresAt) {
-      console.log(`[CacheManager] ⏰ EXPIRED - Cache entry expired for session: ${sessionId}`);
       this.cache.delete(sessionId);
       return null;
     }
 
-    console.log(`[CacheManager] ✅ HIT - Retrieved cache for session: ${sessionId}`);
     return entry.data;
   }
 
@@ -168,12 +156,9 @@ class CacheManager {
     userQuestion: string,
     threshold: number = 0.7
   ): QnAPair | null {
-    console.log(`[CacheManager] 🔍 Searching for match: "${userQuestion}"`);
-
     const cacheData = this.get(sessionId);
 
     if (!cacheData || !cacheData.qnaSet.length) {
-      console.log(`[CacheManager] ❌ No cache data available for matching`);
       return null;
     }
 
@@ -193,14 +178,9 @@ class CacheManager {
     }
 
     if (bestMatch) {
-      console.log(`[CacheManager] ✅ CACHE HIT! Found match with ${(bestMatch.score * 100).toFixed(0)}% similarity`);
-      console.log(`[CacheManager] 📝 Matched question: "${bestMatch.qna.question}"`);
-      console.log(`[CacheManager] 💬 Response source: CACHED ANSWER`);
       return bestMatch.qna;
     }
 
-    console.log(`[CacheManager] ❌ No match found (best score below ${threshold * 100}% threshold)`);
-    console.log(`[CacheManager] 💬 Response source: WILL CALL CLAUDE API`);
     return null;
   }
 
@@ -363,8 +343,6 @@ export const cacheManager = global.__cacheManager || new CacheManager(60); // 60
 if (process.env.NODE_ENV !== 'production') {
   global.__cacheManager = cacheManager;
 }
-
-console.log('[CacheManager] 🚀 Instance initialized, cache size:', cacheManager.getStats().totalEntries);
 
 // Export class for testing
 export default CacheManager;

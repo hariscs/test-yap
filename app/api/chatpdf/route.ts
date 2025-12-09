@@ -15,39 +15,47 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { cacheManager } from '@/lib/cacheManager';
 import { getChatResponseWithHaiku } from '@/lib/claudeService';
-import { ChatRequest, ChatResponse } from '@/lib/types/cache';
+import { ChatResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 import { validateQuery } from '@/lib/utils/queryValidator';
 
-// NOTE: Using Node.js runtime (not edge) to share in-memory cache with /api/analyze
-// Edge runtime creates separate instances that don't share memory
-export const runtime = 'nodejs';
+// Edge runtime for Cloudflare Pages
+export const runtime = 'edge';
+
+// Extended request type that includes PDF context from client
+interface ChatRequestWithContext {
+  message: string;
+  conversationHistory?: Array<{ role: 'user' | 'assistant'; content: string }>;
+  pdfContext: {
+    summary: string;
+    keyPoints: string[];
+    fileName: string;
+    toolConfigId: string;
+  };
+}
 
 export async function POST(request: NextRequest) {
   try {
-    // Parse request body
-    const body: ChatRequest = await request.json();
-
-    const { pdfSessionId, message, conversationHistory = [] } = body;
+    // Parse request body - now includes pdfContext from client
+    const body: ChatRequestWithContext = await request.json();
+    const { message, conversationHistory = [], pdfContext } = body;
 
     // Validate required fields
-    if (!pdfSessionId || !message) {
+    if (!message || !pdfContext) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Missing required fields: pdfSessionId or message',
+          error: 'Missing required fields: message or pdfContext',
         } as ChatResponse,
         { status: 400 }
       );
     }
 
-    // Step 1: Validate query is PDF-related (BEFORE cache lookup or Claude call)
+    // Step 1: Validate query is PDF-related
     const validation = validateQuery(message);
 
     if (!validation.isValid) {
-      // Return canned response immediately - no cache lookup, no Claude call
       return NextResponse.json({
         success: true,
         response: validation.response || 'Please ask a question about your uploaded PDF.',
@@ -56,57 +64,23 @@ export async function POST(request: NextRequest) {
       } as ChatResponse & { validationRejected?: boolean });
     }
 
-    // Step 2: Try to find matching Q&A in cache
-    const matchedQnA = cacheManager.findMatchingQnA(pdfSessionId, message, 0.75);
-
-    if (matchedQnA) {
-      // Found a match in cache - return instantly!
-      // Note: References are only shown in initial analysis, not in chat responses
-      return NextResponse.json({
-        success: true,
-        response: matchedQnA.answer,
-        isFromCache: true,
-        matchedQuestion: matchedQnA.question,
-      } as ChatResponse);
-    }
-
-    // Step 3: No cache match - call Claude Haiku for new response
-    // Get cached PDF data for context
-    const cacheData = cacheManager.get(pdfSessionId);
-
-    if (!cacheData) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'PDF session not found. Please upload and analyze PDF first.',
-        } as ChatResponse,
-        { status: 404 }
-      );
-    }
-
-    // Get tool-specific chat prompts
-    const toolConfigId = cacheManager.getToolConfig(pdfSessionId);
+    // Step 2: Get tool-specific chat prompts
+    const toolConfigId = pdfContext.toolConfigId || 'general';
     const toolConfig = TOOL_CONFIGS[toolConfigId] || TOOL_CONFIGS.general;
     const chatPromptConfig = toolConfig.chatPrompt;
 
-    // Prepare context for Haiku (optimized - no detailedAnalysis to save tokens)
-    const pdfContext = {
-      fileName: cacheData.fileName,
-      summary: cacheData.summary,
-      keyPoints: cacheData.keyPoints,
-      // Note: detailedAnalysis is intentionally omitted to reduce token usage
-      // Summary + keyPoints provide sufficient context for most questions
-    };
-
-    // Call Claude Haiku for response with tool-specific prompts
+    // Step 3: Call Claude Haiku with context from client
     const haikuResponse = await getChatResponseWithHaiku(
       message,
-      pdfContext,
+      {
+        fileName: pdfContext.fileName,
+        summary: pdfContext.summary,
+        keyPoints: pdfContext.keyPoints,
+      },
       conversationHistory,
       chatPromptConfig
     );
 
-    // Return response without references (references only shown in initial analysis)
     return NextResponse.json({
       success: true,
       response: haikuResponse,

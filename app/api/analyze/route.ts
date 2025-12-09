@@ -27,20 +27,14 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { cacheManager } from '@/lib/cacheManager';
 import { analyzePDFWithHaiku } from '@/lib/claudeService';
 import { AnalyzePDFRequest, AnalyzePDFResponse } from '@/lib/types/cache';
 import { TOOL_CONFIGS } from '@/lib/toolConfigs';
 
-// NOTE: Using Node.js runtime (not edge) to share in-memory cache with /api/chatpdf
-// Edge runtime creates separate instances that don't share memory
-export const runtime = 'nodejs';
+// Edge runtime for Cloudflare Pages
+export const runtime = 'edge';
 
 export async function POST(request: NextRequest) {
-  console.log('========================================');
-  console.log('[API] /api/analyze endpoint called');
-  console.log('========================================');
-
   try {
     // Verify API key is set
     const apiKey = process.env.CLAUDE_API_KEY;
@@ -85,23 +79,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if already cached (avoid redundant analysis)
-    const existingCache = cacheManager.get(pdfSessionId);
-    if (existingCache) {
-      return NextResponse.json({
-        success: true,
-        data: existingCache,
-      } as AnalyzePDFResponse);
-    }
-
-    // 3. Get tool-specific prompts
+    // Get tool-specific prompts
     const toolConfig = TOOL_CONFIGS[toolConfigId] || TOOL_CONFIGS.general;
     const analysisPromptConfig = toolConfig.analysisPrompt;
 
-    // 4. Call Claude Haiku 3.5 for optimized analysis with tool-specific prompts
-    console.log('[API] Calling Claude API for analysis...');
+    // Call Claude Haiku 3.5 for optimized analysis with tool-specific prompts
     const analysisResult = await analyzePDFWithHaiku(pdfText, fileName, analysisPromptConfig);
-    console.log('[API] Claude API call successful');
 
     // Add session metadata
     analysisResult.pdfSessionId = pdfSessionId;
@@ -110,13 +93,7 @@ export async function POST(request: NextRequest) {
     // NOTE: Usage counter increment happens CLIENT-SIDE (in chat/page.tsx)
     // This prevents permission errors with Firestore client SDK in API routes
 
-    // 5. Store in cache with tool config ID
-    cacheManager.set(pdfSessionId, analysisResult);
-
-    // Store tool config ID separately for chat API
-    cacheManager.setToolConfig(pdfSessionId, toolConfigId);
-
-    // Return successful response
+    // Return successful response (client stores data in React state)
     return NextResponse.json({
       success: true,
       data: analysisResult,

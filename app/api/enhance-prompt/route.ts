@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { enhancePromptWithGroq } from '@/lib/groqService';
 
+// Edge runtime for Cloudflare Pages
+export const runtime = 'edge';
+
 /**
  * POST /api/enhance-prompt
  * Enhances a user's prompt using Groq's free API

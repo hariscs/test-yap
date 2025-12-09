@@ -20,6 +20,7 @@ export default function ChatPage() {
   const [initialQuestion, setInitialQuestion] = useState('');
   const [pdfSessionId, setPdfSessionId] = useState<string>('');
   const [summary, setSummary] = useState<string>('');
+  const [keyPoints, setKeyPoints] = useState<string[]>([]);
   const [suggestedQuestions, setSuggestedQuestions] = useState<QnAPair[]>([]);
   const [allQuestions, setAllQuestions] = useState<QnAPair[]>([]); // Store all Q&A pairs
   const [isAnalysisComplete, setIsAnalysisComplete] = useState(false);
@@ -256,8 +257,9 @@ export default function ChatPage() {
           console.warn('[Chat] ⚠️ Missing userId or userEmail, skipping usage increment');
         }
 
-        // Store summary
+        // Store summary and keyPoints
         setSummary(result.data.summary);
+        setKeyPoints(result.data.keyPoints);
 
         // Store ALL questions for rotation and display
         const shuffledQuestions = shuffleArray<QnAPair>(result.data.qnaSet);
@@ -363,9 +365,14 @@ export default function ChatPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          pdfSessionId,
           message,
           conversationHistory,
+          pdfContext: {
+            summary,
+            keyPoints,
+            fileName: file?.name || '',
+            toolConfigId: toolConfig?.id || 'general',
+          },
         }),
       });
 
