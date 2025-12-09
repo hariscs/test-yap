@@ -2,18 +2,30 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { FileText, Loader2, MessageSquare, PanelRightOpen, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Maximize2, Quote, Sparkles } from 'lucide-react';
-import { Document, Page, pdfjs } from 'react-pdf';
+import dynamic from 'next/dynamic';
 import { COLORS, GRADIENTS } from '@/lib/constants';
 
 // Import react-pdf styles
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 
-// Configure PDF.js worker - use npm package instead of CDN
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url,
-).toString();
+// Dynamically import react-pdf to avoid SSR issues with DOMMatrix
+const Document = dynamic(
+  () => import('react-pdf').then((mod) => {
+    // Configure PDF.js worker inside the dynamic import
+    mod.pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+      'pdfjs-dist/build/pdf.worker.min.mjs',
+      import.meta.url,
+    ).toString();
+    return mod.Document;
+  }),
+  { ssr: false }
+);
+
+const Page = dynamic(
+  () => import('react-pdf').then((mod) => mod.Page),
+  { ssr: false }
+);
 
 interface PDFViewerProps {
   file: File | null;
