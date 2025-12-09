@@ -72,22 +72,22 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
 
     features: [
       {
-        icon: '',
+        icon: 'lightning',
         title: 'Instant Analysis',
         description: 'Get a complete summary and key insights in seconds',
       },
       {
-        icon: '',
+        icon: 'chat',
         title: 'Natural Chat',
         description: 'Ask questions in plain English, get clear answers',
       },
       {
-        icon: '',
+        icon: 'brain',
         title: 'Smart Context',
         description: 'AI understands your document\'s full context',
       },
       {
-        icon: '',
+        icon: 'shield',
         title: '100% Secure',
         description: 'Your documents are processed securely and privately',
       },
@@ -161,22 +161,22 @@ Answer in 2-3 sentences max. Be direct.`,
 
     features: [
       {
-        icon: '',
+        icon: 'chat',
         title: 'Interactive Chat',
         description: 'Ask questions about any clause, term, or obligation in your document',
       },
       {
-        icon: '',
+        icon: 'search',
         title: 'Clause Identification',
         description: 'Instantly find termination, liability, indemnification clauses',
       },
       {
-        icon: '',
+        icon: 'document-text',
         title: 'Plain English Explanations',
         description: 'Complex legal terms explained in simple language via chat',
       },
       {
-        icon: '',
+        icon: 'warning',
         title: 'Risk Analysis',
         description: 'Ask about unusual or potentially problematic terms',
       },
@@ -276,22 +276,22 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
 
     features: [
       {
-        icon: '',
+        icon: 'heart',
         title: 'Interactive Health Chat',
         description: 'Ask questions about your test results, diagnoses, and medical terms',
       },
       {
-        icon: '',
+        icon: 'document-text',
         title: 'Plain Language Explanations',
         description: 'Complex medical jargon translated to everyday language via chat',
       },
       {
-        icon: '',
+        icon: 'chart',
         title: 'Abnormal Value Analysis',
         description: 'Chat to understand what abnormal results mean for your health',
       },
       {
-        icon: '',
+        icon: 'lock',
         title: 'HIPAA-Compliant Chat',
         description: 'Secure, private conversations about your health documents',
       },
@@ -393,22 +393,22 @@ CRITICAL: This is educational information only, NOT medical advice. Users should
 
     features: [
       {
-        icon: '',
+        icon: 'folder',
         title: 'Expense Categorization',
         description: 'Automatically categorize transactions and expenses',
       },
       {
-        icon: '',
+        icon: 'calculator',
         title: 'Financial Summaries',
         description: 'Get clear breakdowns of income, expenses, and balances',
       },
       {
-        icon: '',
+        icon: 'eye',
         title: 'Anomaly Detection',
         description: 'Identify unusual transactions and spending patterns',
       },
       {
-        icon: '',
+        icon: 'shield',
         title: 'Bank-Level Security',
         description: 'Your financial data is encrypted and never stored',
       },
@@ -520,22 +520,22 @@ CRITICAL: This is document analysis only, NOT financial advice. Users should con
 
     features: [
       {
-        icon: '',
+        icon: 'tag',
         title: 'Keyword Matching',
         description: 'Identify missing keywords and optimize for ATS systems',
       },
       {
-        icon: '',
+        icon: 'layout',
         title: 'Formatting Suggestions',
         description: 'Get professional formatting and structure recommendations',
       },
       {
-        icon: '',
+        icon: 'star',
         title: 'Job-Fit Score',
         description: 'See how well your resume matches job requirements',
       },
       {
-        icon: '',
+        icon: 'lock',
         title: 'Private & Secure',
         description: 'Your resume is analyzed securely and never stored',
       },
@@ -649,22 +649,22 @@ IMPORTANT: This is resume optimization guidance, not career counseling. Users sh
 
     features: [
       {
-        icon: '',
+        icon: 'users',
         title: 'Owner Details Extraction',
         description: 'Automatically identify property owners, parties, and stakeholders',
       },
       {
-        icon: '',
+        icon: 'clipboard',
         title: 'Term Summaries',
         description: 'Get clear summaries of lease terms, durations, and renewal clauses',
       },
       {
-        icon: '',
+        icon: 'warning',
         title: 'Risk Clause Identification',
         description: 'Identify potential risk clauses and problematic terms',
       },
       {
-        icon: '',
+        icon: 'lock',
         title: 'Confidential & Secure',
         description: 'Your property documents are encrypted and never stored',
       },
@@ -779,22 +779,22 @@ CRITICAL: This is document analysis only, NOT legal advice or real estate counse
 
     features: [
       {
-        icon: '',
+        icon: 'check-circle',
         title: 'Coverage Highlights',
         description: 'Identify what is covered under your insurance policy',
       },
       {
-        icon: '',
+        icon: 'x-circle',
         title: 'Exclusion Detection',
         description: 'Understand what is NOT covered and important limitations',
       },
       {
-        icon: '',
+        icon: 'document-check',
         title: 'Claim Eligibility',
         description: 'Analyze claim forms and understand eligibility requirements',
       },
       {
-        icon: '',
+        icon: 'lock',
         title: 'Private & Secure',
         description: 'Your insurance documents are encrypted and never stored',
       },
@@ -911,22 +911,22 @@ CRITICAL: This is document analysis only, NOT insurance advice or claim counseli
 
     features: [
       {
-        icon: '',
+        icon: 'book',
         title: 'Academic Summaries',
         description: 'Summarize research papers, transcripts, and academic documents',
       },
       {
-        icon: '',
+        icon: 'search',
         title: 'Plagiarism Detection',
         description: 'Identify potential plagiarism and citation issues in documents',
       },
       {
-        icon: '',
+        icon: 'chart',
         title: 'Grade Mapping',
         description: 'Convert and analyze GPA, credits, and academic performance',
       },
       {
-        icon: '',
+        icon: 'lock',
         title: 'Secure & Private',
         description: 'Your academic documents are encrypted and never stored',
       },
@@ -1045,22 +1045,22 @@ CRITICAL: This is document analysis only, NOT academic counseling or plagiarism 
 
     features: [
       {
-        icon: '',
+        icon: 'chart',
         title: 'KPI Extraction',
         description: 'Automatically identify and extract key performance indicators',
       },
       {
-        icon: '',
+        icon: 'annotation',
         title: 'Tone Analysis',
         description: 'Analyze document tone, sentiment, and communication style',
       },
       {
-        icon: '',
+        icon: 'list',
         title: 'Action Points',
         description: 'Identify actionable items, recommendations, and next steps',
       },
       {
-        icon: '',
+        icon: 'lock',
         title: 'Confidential & Secure',
         description: 'Your business documents are encrypted and never stored',
       },
@@ -1179,22 +1179,22 @@ CRITICAL: This is document analysis only, NOT business consulting or strategic a
 
     features: [
       {
-        icon: '',
+        icon: 'building',
         title: 'Vendor Detection',
         description: 'Automatically identify vendor name, address, and contact info',
       },
       {
-        icon: '',
+        icon: 'currency',
         title: 'Amount & Tax Extraction',
         description: 'Extract subtotals, taxes, discounts, and total amounts',
       },
       {
-        icon: '',
+        icon: 'calendar',
         title: 'Date Identification',
         description: 'Detect invoice date, due date, and payment terms',
       },
       {
-        icon: '',
+        icon: 'table',
         title: 'Excel-Ready Format',
         description: 'Get structured data ready for Excel or accounting software',
       },
@@ -1315,22 +1315,22 @@ CRITICAL: This is data extraction only, NOT accounting advice. Users should veri
 
     features: [
       {
-        icon: '',
+        icon: 'puzzle',
         title: 'Missing Clause Detection',
         description: 'Identify missing or incomplete policy clauses and requirements',
       },
       {
-        icon: '',
+        icon: 'clipboard-check',
         title: 'Compliance Summarization',
         description: 'Summarize GDPR, HIPAA, ISO, SOC2, and regulatory requirements',
       },
       {
-        icon: '',
+        icon: 'flag',
         title: 'Red Flag Identification',
         description: 'Highlight potential compliance risks and policy gaps',
       },
       {
-        icon: '',
+        icon: 'refresh',
         title: 'Review Recommendations',
         description: 'Identify sections needing updates or further review',
       },
