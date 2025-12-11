@@ -153,7 +153,7 @@ export const TOOL_TYPES = {
 export const SITE_CONFIG = {
   name: 'YapPDF.ai',
   tagline: 'Because even PDFs love to chat.',
-  description: 'Upload any PDF and talk to it instantly. Contracts, research papers, invoices, or resumes — just upload and ask questions. The AI understands your document and gives clear, human-like answers.',
+  description: 'Upload any PDF and talk to it instantly. Contracts, research papers, invoices, or resumes - just upload and ask questions. The AI understands your document and gives clear, human-like answers.',
   url: 'https://yappdf.ai',
   ogImage: 'https://yappdf.ai/yap-logo.png',
   logo: '/yap-logo.png',
