@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap } from 'lucide-react';
+import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap, Shield, FileText, AlertTriangle } from 'lucide-react';
 import { SITE_CONFIG, COLORS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { useUsageStats } from '@/lib/hooks/useUsageStats';
@@ -142,6 +142,43 @@ export default function NavBar() {
             >
               Articles
             </Link>
+
+            {/* Legal Dropdown */}
+            <div className="relative group">
+              <span
+                className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 cursor-pointer"
+                style={{ color: COLORS.textSecondary }}
+              >
+                Legal
+              </span>
+
+              {/* Legal Dropdown Menu - Shows on hover */}
+              <div className="absolute top-full left-0 pt-1 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <div className="bg-white rounded-xl shadow-2xl border border-gray-200 py-2">
+                  <Link
+                    href="/privacy"
+                    className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+                  >
+                    <Shield className="w-4 h-4 text-purple-600" />
+                    Privacy Policy
+                  </Link>
+                  <Link
+                    href="/terms"
+                    className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-blue-600" />
+                    Terms of Service
+                  </Link>
+                  <Link
+                    href="/disclaimer"
+                    className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+                  >
+                    <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    Disclaimer
+                  </Link>
+                </div>
+              </div>
+            </div>
 
             {/* Auth Section - Only show if ENABLE_AUTH is true */}
             {ENABLE_AUTH && !loading && (
@@ -369,6 +406,40 @@ export default function NavBar() {
             >
               Articles
             </Link>
+
+            {/* Legal Section - Mobile */}
+            <div className="mt-2 pt-2 border-t border-gray-200">
+              <p className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                Legal
+              </p>
+              <Link
+                href="/privacy"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Shield className="w-4 h-4 text-purple-600" />
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <FileText className="w-4 h-4 text-blue-600" />
+                Terms of Service
+              </Link>
+              <Link
+                href="/disclaimer"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <AlertTriangle className="w-4 h-4 text-amber-600" />
+                Disclaimer
+              </Link>
+            </div>
 
             {/* Mobile Auth Button - Only show if ENABLE_AUTH is true */}
             {ENABLE_AUTH && !loading && (

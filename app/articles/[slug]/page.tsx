@@ -346,7 +346,7 @@ export default function ArticlePage() {
 
         .article-body ul, .article-body ol {
           margin-bottom: 1.75rem;
-          padding-left: 2rem;
+          padding-left: 1.5rem;
           line-height: 1.8;
         }
 
@@ -385,6 +385,7 @@ export default function ArticlePage() {
           border-radius: 0.75rem;
           overflow: hidden;
           box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+          table-layout: auto;
         }
 
         .article-body thead {
@@ -395,13 +396,24 @@ export default function ArticlePage() {
           color: white;
           font-weight: 600;
           text-align: left;
-          padding: 1rem;
+          padding: 1rem 1.5rem;
           font-size: 0.95rem;
         }
 
+        .article-body th:first-child {
+          text-align: center;
+          padding-left: 1rem;
+        }
+
+        .article-body td:first-child {
+          
+          padding-left: 1rem;
+        }
+
         .article-body td {
-          padding: 1rem;
+          padding: 1rem 1.5rem;
           border-bottom: 1px solid #e5e7eb;
+          vertical-align: top;
         }
 
         .article-body tbody tr:hover {

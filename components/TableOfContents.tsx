@@ -65,7 +65,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
         </div>
 
         {/* TOC Links */}
-        <div className="p-4 max-h-[calc(100vh-12rem)] overflow-y-auto">
+        <div className="p-4 max-h-[calc(100vh-12rem)] overflow-y-auto scrollbar-hide">
           <nav>
             <ul className="space-y-1">
               {items.map((item) => (
@@ -86,6 +86,17 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
           </nav>
         </div>
       </div>
+
+      {/* Hide scrollbar styles */}
+      <style jsx>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
     </div>
   );
 }

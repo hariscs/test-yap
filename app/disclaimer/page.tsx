@@ -19,7 +19,7 @@ export default function ToolDisclaimerPage() {
             <main className="max-w-4xl mx-auto px-6 py-16" style={{ backgroundColor: 'var(--bg-page)' }}>
                 {/* Header Section */}
                 <div className="text-center mb-16">
-                    <div className="flex justify-center mb-8">
+                    <div className="flex justify-center mt-4">
                         <div className="p-4 rounded-full" style={{ backgroundColor: 'var(--bg-accent)' }}>
                             <AlertTriangle className="w-12 h-12" style={{ color: 'var(--primary)' }} />
                         </div>

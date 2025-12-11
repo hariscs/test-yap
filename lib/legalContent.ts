@@ -173,7 +173,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     disclaimer: {
-      introduction: "Important disclaimers about using YapPDF.ai:",
+      introduction: "Important disclaimers about using YapPDF.ai: Please read this disclaimer carefully before using our service. By accessing or using YapPDF.ai, you acknowledge that you have read, understood, and agree to be bound by the following terms.",
       noWarranty: "YapPDF.ai is provided \"as-is\" without any warranties, express or implied. We do not guarantee accuracy, reliability, or availability of the service.",
       accuracyLimitation: "AI-generated analysis may contain errors, inaccuracies, or misinterpretations. Our AI reads PDFs and provides responses based on its training, but it is not perfect. Always verify critical information independently.",
       professionalAdviceWarning: "YapPDF.ai is a general-purpose tool and NOT a substitute for professional advice. Do not use it for legal, medical, financial, or other professional decisions. Consult qualified professionals for expert guidance.",
