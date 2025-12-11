@@ -401,7 +401,6 @@ export default function ArticlePage() {
         }
 
         .article-body th:first-child {
-          text-align: center;
           padding-left: 1rem;
         }
 
