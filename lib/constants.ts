@@ -5,7 +5,7 @@ export const COLORS = {
   // Primary colors
   primary: '#545454',        // Dark Gray - professional, modern, minimalist
   secondary: '#1E293B',      // Slate Blue-Grey - headings, darker backgrounds
-  accent: '#10B981',         // Emerald Green - success/confirmation
+  accent: '#9333EA',         // Purple-600 - matches homepage icons
 
   // Background colors
   background: '#F8FAFC',     // Soft off-white - main background

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap, Shield, FileText, AlertTriangle, ChevronDown, Scale, Stethoscope, DollarSign, FileUser, Home, Umbrella, GraduationCap, Building2, Receipt, CheckCircle } from 'lucide-react';
+import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap } from 'lucide-react';
 import { SITE_CONFIG, COLORS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { useUsageStats } from '@/lib/hooks/useUsageStats';

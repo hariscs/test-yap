@@ -144,14 +144,14 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       steps: [
         {
           number: 1,
-          title: "Sign In with Google",
-          description: "Securely sign in using your Google account. We use Google authentication to ensure security and prevent abuse.",
+          title: "Upload Your PDF",
+          description: "Upload any PDF document (max 2MB, 3 pages). We support contracts, reports, articles, resumes, and more.",
           icon: "",
         },
         {
           number: 2,
-          title: "Upload Your PDF",
-          description: "Upload any PDF (max 2MB, 3 pages). We support contracts, reports, articles, resumes, and more.",
+          title: "AI Analysis",
+          description: "Our AI reads your document, generates a summary, extracts key points, and creates suggested questions.",
           icon: "",
         },
         {
@@ -278,36 +278,30 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     howItWorks: {
-      introduction: "Legal Clause Finder uses AI to analyze legal documents and provide interactive chat for Q&A. Here's how it protects your confidentiality:",
+      introduction: "Legal Clause Finder uses AI to analyze legal documents and provide interactive chat for Q&A. Here's how it works:",
       steps: [
         {
           number: 1,
-          title: "Secure Sign In",
-          description: "Sign in with Google. Your authentication is secure and separate from document processing.",
-          icon: "",
-        },
-        {
-          number: 2,
           title: "Upload Legal Document",
           description: "Upload contracts, agreements, or legal documents (max 2MB, 3 pages). Processing happens in real-time with no storage.",
           icon: "",
         },
         {
-          number: 3,
+          number: 2,
           title: "Get Instant Analysis",
           description: "Our AI specializes in legal documents. It identifies clauses (termination, liability, indemnification), explains terms, and flags unusual provisions.",
           icon: "",
         },
         {
-          number: 4,
+          number: 3,
           title: "Chat with Your Contract",
-          description: "Use the interactive chat to ask unlimited questions about specific clauses, obligations, deadlines, or terms. Get instant answers in plain English while maintaining legal precision.",
+          description: "Use the interactive chat to ask questions about specific clauses, obligations, deadlines, or terms. Get instant answers in plain English while maintaining legal precision.",
           icon: "",
         },
       ],
-      technicalDetails: "Uses Claude 3.5 Haiku with legal-specific prompts. Documents processed in-memory only. No disk storage. Results cached for 60 minutes (session only). All communication encrypted (HTTPS).",
-      security: "Legal documents are NEVER stored permanently. Processed in real-time and immediately discarded. We understand attorney-client privilege. Your confidential documents remain confidential. Zero-storage policy for document content.",
-      limitations: "Free tier: 1 legal document/day, 2MB max, 3 pages max. AI is NOT a lawyer. Always verify analysis with legal counsel. Not a substitute for professional legal review.",
+      technicalDetails: "Uses Groq's LLaMA model with legal-specific prompts. Documents processed in-memory only. No disk storage. All communication encrypted (HTTPS).",
+      security: "Legal documents are NEVER stored permanently. Processed in real-time and immediately discarded. Your confidential documents remain confidential. Zero-storage policy for document content.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. AI is NOT a lawyer. Always verify analysis with legal counsel. Not a substitute for professional legal review.",
     },
 
     disclaimer: {
@@ -418,42 +412,30 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     howItWorks: {
-      introduction: "Medical Document Analyzer uses AI to analyze health documents and provide interactive chat for medical Q&A. Translate complex medical terminology into clear language and get instant answers to your health questions.",
+      introduction: "Medical Document Analyzer uses AI to analyze health documents and provide interactive chat for medical Q&A. Translate complex medical terminology into clear language.",
       steps: [
         {
           number: 1,
           title: "Upload Your Medical Document",
-          description: "Upload lab results, imaging reports, discharge summaries, or any medical PDF. Your document is processed securely and immediately deleted after analysis.",
+          description: "Upload lab results, imaging reports, discharge summaries, or any medical PDF (max 2MB, 3 pages). Your document is processed securely and immediately deleted after analysis.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analyzes Medical Content",
-          description: "Our specialized medical AI reads the document, identifies key findings, abnormal values, diagnoses, and medical terminology. It understands medical context and reference ranges.",
+          description: "Our AI reads the document, identifies key findings, abnormal values, diagnoses, and medical terminology. It understands medical context and reference ranges.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Plain Language Explanation",
-          description: "Receive a summary with medical terms translated to everyday language, key findings highlighted, and abnormal values explained with their reference ranges.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Chat with Your Health Report",
-          description: "Use the interactive chat to ask unlimited questions about your test results, diagnoses, abnormal values, medical terms, or treatment recommendations. Get clear, compassionate answers instantly in plain language.",
-          icon: "",
-        },
-        {
-          number: 5,
-          title: "Consult Your Healthcare Provider",
-          description: "Use the AI analysis and chat insights to prepare informed questions for your doctor. REMEMBER: This is educational information, not medical advice. Always consult healthcare professionals.",
+          description: "Use the interactive chat to ask questions about your test results, diagnoses, abnormal values, or medical terms. Get clear answers in plain language. REMEMBER: Always consult healthcare professionals.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for medical document interpretation. The AI is trained to recognize medical terminology, lab values, diagnostic codes, and clinical language. Processing is HIPAA-conscious with immediate document deletion.",
-      security: "CRITICAL SECURITY: Your medical documents are encrypted in transit (TLS), processed in secure cloud infrastructure, and IMMEDIATELY deleted after analysis. We never store medical document content. Only metadata (file name, timestamp) is logged.",
-      limitations: "IMPORTANT LIMITATIONS: (1) AI may misinterpret complex medical language, (2) Cannot replace professional medical judgment, (3) May not catch all abnormalities, (4) Limited to text-based analysis (cannot analyze medical images), (5) Not suitable for emergency medical situations. ALWAYS verify with healthcare professionals.",
+      technicalDetails: "We use Groq's LLaMA model for medical document interpretation. The AI recognizes medical terminology, lab values, diagnostic codes, and clinical language. Documents are processed securely and immediately deleted.",
+      security: "Your medical documents are encrypted in transit (HTTPS), processed securely, and IMMEDIATELY deleted after analysis. We never store medical document content.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. IMPORTANT: AI may misinterpret complex medical language, cannot replace professional medical judgment, and is not suitable for emergencies. ALWAYS verify with healthcare professionals.",
     },
 
     disclaimer: {
@@ -570,31 +552,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a bank statement, invoice, tax document, or receipt (PDF format, max 2MB, min 3 pages). Your document is encrypted during upload.",
+          description: "Upload a bank statement, invoice, tax document, or receipt (PDF format, max 2MB, 3 pages). Your document is encrypted during upload.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) analyzes the document to categorize expenses, identify patterns, detect anomalies, and create a summary. Processing takes 5-10 seconds.",
+          description: "Our AI analyzes the document to categorize expenses, identify patterns, detect anomalies, and create a summary.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Insights",
-          description: "Receive a structured breakdown: document type, income/expenses, expense categories, largest transactions, unusual patterns, and balance information.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with your document to ask specific questions about transactions, categories, dates, or patterns. Get instant answers based on your financial data.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Anthropic's Claude 3.5 Haiku for natural language processing and financial document analysis. Documents are processed in encrypted memory and immediately deleted after analysis. We use Firebase for authentication and Firestore for usage tracking (metadata only - no financial data).",
-      security: "<strong>Bank-Level Security:</strong> Your financial documents are transmitted via HTTPS encryption. Processing happens in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted. Only metadata (filename, size, date) is retained for usage limits.",
-      limitations: "This tool analyzes document content but cannot: (1) access your bank accounts, (2) make financial recommendations, (3) file taxes, (4) provide legal or accounting services, (5) detect all types of fraud, (6) guarantee 100% accuracy. Always verify critical information and consult professionals.",
+      technicalDetails: "We use Groq's LLaMA model for financial document analysis. Documents are processed in encrypted memory and immediately deleted after analysis.",
+      security: "Your financial documents are transmitted via HTTPS encryption. Processing happens in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot access bank accounts, make financial recommendations, file taxes, or provide legal/accounting services. AI may make mistakes - always verify critical information with professionals.",
     },
 
     disclaimer: {
@@ -718,31 +694,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Resume",
-          description: "Upload your resume or CV in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Upload your resume or CV in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) analyzes structure, formatting, keywords, ATS compatibility, and content quality. Processing takes 5-10 seconds.",
+          description: "Our AI analyzes structure, formatting, keywords, ATS compatibility, and content quality.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Feedback",
-          description: "Receive detailed feedback including keyword gaps, formatting suggestions, ATS optimization tips, content improvements, and a job-fit assessment.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about improving keywords, formatting sections, quantifying achievements, or tailoring for specific roles.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for resume analysis and ATS optimization. The AI evaluates structure, keywords, formatting consistency, achievement quantification, and professional presentation. Processing is privacy-focused with immediate document deletion.",
-      security: "Your resume is transmitted via HTTPS encryption and processed in secure, isolated memory. Resumes are NEVER stored on disk. After analysis, all resume content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking.",
-      limitations: "This tool provides optimization guidance but cannot: (1) guarantee job interviews or offers, (2) replace professional career counselors, (3) ensure ATS compatibility for all systems, (4) provide industry-specific advice for every field, (5) guarantee 100% accuracy in suggestions, (6) rewrite your resume for you. Always research specific job requirements and verify suggestions.",
+      technicalDetails: "We use Groq's LLaMA model for resume analysis and ATS optimization. The AI evaluates structure, keywords, formatting consistency, and professional presentation. Documents are immediately deleted after analysis.",
+      security: "Your resume is transmitted via HTTPS encryption and processed in secure, isolated memory. Resumes are NEVER stored on disk. After analysis, all resume content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot guarantee job interviews, replace career counselors, or ensure ATS compatibility for all systems. AI may make mistakes - always verify suggestions.",
     },
 
     disclaimer: {
@@ -866,31 +836,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a property deed, lease agreement, or real estate contract in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload.",
+          description: "Upload a property deed, lease agreement, or real estate contract in PDF format (max 2MB, 3 pages). Your document is encrypted during upload.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) extracts owner details, property descriptions, lease terms, financial obligations, and identifies risk clauses. Processing takes 5-10 seconds.",
+          description: "Our AI extracts owner details, property descriptions, lease terms, financial obligations, and identifies risk clauses.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Summary",
-          description: "Receive detailed analysis including parties involved, property details, key terms, financial obligations, important clauses, dates, and potential risk factors.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about clauses, terms, obligations, dates, or any aspect of your property document.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for real estate document analysis. The AI identifies parties, extracts property details, summarizes lease terms, and flags risk clauses. Processing is privacy-focused with immediate document deletion.",
-      security: "Your property documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking.",
-      limitations: "This tool provides document analysis but cannot: (1) provide legal advice, (2) replace real estate attorneys or agents, (3) guarantee completeness of clause identification, (4) assess property value or market conditions, (5) ensure 100% accuracy in extraction, (6) handle complex multi-party agreements perfectly. Always consult licensed professionals for property decisions.",
+      technicalDetails: "We use Groq's LLaMA model for real estate document analysis. The AI identifies parties, extracts property details, summarizes lease terms, and flags risk clauses. Documents are immediately deleted after analysis.",
+      security: "Your property documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide legal advice, replace real estate attorneys, or assess property values. AI may make mistakes - always consult licensed professionals.",
     },
 
     disclaimer: {
@@ -1015,31 +979,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload an insurance policy or claim form in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Upload an insurance policy or claim form in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) identifies coverage details, exclusions, claim requirements, deductibles, and important policy terms. Processing takes 5-10 seconds.",
+          description: "Our AI identifies coverage details, exclusions, claim requirements, deductibles, and important policy terms.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Summary",
-          description: "Receive detailed analysis including coverage highlights, key exclusions, claim eligibility requirements, deductibles, limits, and important deadlines.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about coverage, exclusions, claim processes, or any aspect of your insurance document.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for insurance document analysis. The AI identifies coverage, detects exclusions, summarizes claim requirements, and explains policy terms. Processing is privacy-focused with immediate document deletion.",
-      security: "Your insurance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking.",
-      limitations: "This tool provides document analysis but cannot: (1) provide insurance advice, (2) predict claim approvals or denials, (3) replace insurance agents or brokers, (4) guarantee complete coverage identification, (5) ensure 100% accuracy in exclusion detection, (6) interpret ambiguous policy language authoritatively. Always consult licensed insurance professionals for coverage questions and claim guidance.",
+      technicalDetails: "We use Groq's LLaMA model for insurance document analysis. The AI identifies coverage, detects exclusions, summarizes claim requirements, and explains policy terms. Documents are immediately deleted after analysis.",
+      security: "Your insurance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide insurance advice, predict claim outcomes, or replace insurance agents. AI may make mistakes - always consult licensed insurance professionals.",
     },
 
     disclaimer: {
@@ -1165,31 +1123,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload an academic transcript, certificate, or research paper in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Upload an academic transcript, certificate, or research paper in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) extracts grades, credits, GPA, summarizes research findings, and identifies potential plagiarism indicators. Processing takes 5-10 seconds.",
+          description: "Our AI extracts grades, credits, GPA, summarizes research findings, and identifies potential plagiarism indicators.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Summary",
-          description: "Receive detailed analysis including academic performance, grade breakdowns, research summaries, plagiarism concerns, and grade conversions.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about grades, credits, research findings, or any aspect of your academic document.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for academic document analysis. The AI extracts grades, summarizes research, identifies plagiarism patterns, and converts grade systems. Processing is privacy-focused with immediate document deletion in compliance with FERPA principles.",
-      security: "Your academic documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking. We follow FERPA principles for student privacy protection.",
-      limitations: "This tool provides document analysis but cannot: (1) provide academic counseling, (2) serve as authoritative plagiarism detection, (3) replace professors or academic advisors, (4) guarantee 100% accuracy in grade calculations, (5) detect all forms of plagiarism, (6) interpret ambiguous academic policies. Always consult professors and academic advisors for academic decisions.",
+      technicalDetails: "We use Groq's LLaMA model for academic document analysis. The AI extracts grades, summarizes research, identifies plagiarism patterns, and converts grade systems. Documents are immediately deleted after analysis.",
+      security: "Your academic documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide academic counseling, serve as authoritative plagiarism detection, or replace professors. AI may make mistakes - always consult academic advisors.",
     },
 
     disclaimer: {
@@ -1314,31 +1266,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a business report, proposal, or audit in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Upload a business report, proposal, or audit in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) extracts KPIs, identifies action items, analyzes tone and sentiment, and summarizes key findings. Processing takes 5-10 seconds.",
+          description: "Our AI extracts KPIs, identifies action items, analyzes tone and sentiment, and summarizes key findings.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Insights",
-          description: "Receive detailed analysis including KPI extraction, action points, tone analysis, recommendations, risks, opportunities, and critical deadlines.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about metrics, action items, findings, or any aspect of your business document.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for business document analysis. The AI extracts KPIs, identifies action items, analyzes tone, and summarizes findings. Processing is privacy-focused with immediate document deletion.",
-      security: "Your business documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking.",
-      limitations: "This tool provides document analysis but cannot: (1) provide business consulting or strategic advice, (2) replace business advisors or consultants, (3) guarantee 100% accuracy in KPI extraction, (4) ensure complete action item identification, (5) make business decisions for you, (6) predict business outcomes or success. Always consult business professionals for strategic decisions.",
+      technicalDetails: "We use Groq's LLaMA model for business document analysis. The AI extracts KPIs, identifies action items, analyzes tone, and summarizes findings. Documents are immediately deleted after analysis.",
+      security: "Your business documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide business consulting, replace advisors, or make decisions for you. AI may make mistakes - always consult business professionals.",
     },
 
     disclaimer: {
@@ -1463,31 +1409,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Invoice",
-          description: "Upload an invoice or receipt in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Upload an invoice or receipt in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Data Extraction",
-          description: "Our AI (powered by Claude 3.5 Haiku) extracts vendor info, line items, amounts, taxes, dates, and formats everything in Excel-ready structure. Processing takes 5-10 seconds.",
+          description: "Our AI extracts vendor info, line items, amounts, taxes, dates, and formats everything in a structured format.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Structured Data",
-          description: "Receive extracted data including vendor details, invoice number, dates, line items, subtotal, tax, total, and payment terms in structured format.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about vendor details, amounts, dates, or any aspect of your invoice.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for invoice and receipt data extraction. The AI identifies structured data, preserves decimal precision, and formats output for Excel. Processing is privacy-focused with immediate document deletion.",
-      security: "Your invoices are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After extraction, all document content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking.",
-      limitations: "This tool provides data extraction but cannot: (1) provide accounting advice, (2) guarantee 100% accuracy in all extractions, (3) handle handwritten invoices, (4) replace professional bookkeeping, (5) ensure tax compliance, (6) interpret ambiguous invoice formats. Always verify extracted data against original documents and consult accountants.",
+      technicalDetails: "We use Groq's LLaMA model for invoice and receipt data extraction. The AI identifies structured data, preserves decimal precision, and formats output for easy use. Documents are immediately deleted after extraction.",
+      security: "Your invoices are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After extraction, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only (no handwritten invoices). This tool cannot provide accounting advice, replace bookkeeping, or ensure tax compliance. AI may make mistakes - always verify extracted data against originals.",
     },
 
     disclaimer: {
@@ -1612,31 +1552,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a compliance policy, audit report, or regulatory framework document in PDF format (max 2MB, min 3 pages). Your document is encrypted during upload.",
+          description: "Upload a compliance policy, audit report, or regulatory framework document in PDF format (max 2MB, 3 pages). Your document is encrypted during upload.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Compliance Analysis",
-          description: "Our AI (powered by Claude 3.5 Haiku) analyzes the document against compliance frameworks, identifies missing clauses, detects red flags, and highlights review areas. Processing takes 5-10 seconds.",
+          description: "Our AI analyzes the document against compliance frameworks, identifies missing clauses, detects red flags, and highlights review areas.",
           icon: "",
         },
         {
           number: 3,
-          title: "Get Findings Report",
-          description: "Receive detailed analysis including missing clauses, policy gaps, red flags, compliance framework summary, and prioritized remediation recommendations.",
-          icon: "",
-        },
-        {
-          number: 4,
           title: "Ask Questions",
           description: "Chat with the AI to ask specific questions about GDPR, HIPAA, ISO, SOC2, missing clauses, or any aspect of your compliance document.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Claude AI (Anthropic) specialized for compliance and regulatory document analysis. The AI identifies policy gaps, compares against standard frameworks, and prioritizes findings by severity. Processing is privacy-focused with immediate document deletion.",
-      security: "Your compliance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted. Only metadata (filename, size, timestamp) is retained for usage tracking.",
-      limitations: "This tool provides document analysis but cannot: (1) provide legal advice or compliance certification, (2) guarantee regulatory approval, (3) replace professional compliance audits, (4) ensure 100% gap identification, (5) interpret ambiguous regulations authoritatively, (6) provide industry-specific compliance guidance for all sectors. Always consult compliance professionals and auditors.",
+      technicalDetails: "We use Groq's LLaMA model for compliance and regulatory document analysis. The AI identifies policy gaps, compares against standard frameworks, and prioritizes findings by severity. Documents are immediately deleted after analysis.",
+      security: "Your compliance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide legal advice, guarantee regulatory approval, or replace professional compliance audits. AI may make mistakes - always consult compliance professionals.",
     },
 
     disclaimer: {
