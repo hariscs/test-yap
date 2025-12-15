@@ -61,25 +61,6 @@ export default function SplitView({
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-   
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      const desktop = window.innerWidth >= 768;
-      setIsDesktop(desktop);
-
-      // On initial load, show only chat on mobile
-      if (!desktop && showPDF && showChat) {
-        setShowPDF(false);
-      }
-    };
-
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
-
   const handleAskAboutSelection = (text: string) => {
     setSelectedPDFText(text);
     // Show chat if it's hidden

@@ -8,6 +8,7 @@ import { QnAPair } from '@/lib/types/cache';
 import { extractPDFText, validatePDFFile } from '@/lib/pdfExtractor';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
+import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 
 // Feature flag for daily limits (controls Firebase usage tracking)
 const ENABLE_DAILY_LIMITS = process.env.NEXT_PUBLIC_ENABLE_DAILY_LIMITS === 'true';
@@ -67,13 +68,13 @@ export default function ChatPage() {
     const handleUnload = () => {
       // Clear session storage when leaving
       if (messages.length > 0) {
-        sessionStorage.removeItem('pdfFileName');
-        sessionStorage.removeItem('pdfFileSize');
-        sessionStorage.removeItem('pdfFileData');
-        sessionStorage.removeItem('initialQuestion');
-        sessionStorage.removeItem('pdfText');
-        sessionStorage.removeItem('userId');
-        sessionStorage.removeItem('userEmail');
+        safeRemoveItem('pdfFileName');
+        safeRemoveItem('pdfFileSize');
+        safeRemoveItem('pdfFileData');
+        safeRemoveItem('initialQuestion');
+        safeRemoveItem('pdfText');
+        safeRemoveItem('userId');
+        safeRemoveItem('userEmail');
       }
     };
 
@@ -105,13 +106,13 @@ export default function ChatPage() {
           isNavigatingAway = true;
 
           // Clear session storage
-          sessionStorage.removeItem('pdfFileName');
-          sessionStorage.removeItem('pdfFileSize');
-          sessionStorage.removeItem('pdfFileData');
-          sessionStorage.removeItem('initialQuestion');
-          sessionStorage.removeItem('pdfText');
-          sessionStorage.removeItem('userId');
-          sessionStorage.removeItem('userEmail');
+          safeRemoveItem('pdfFileName');
+          safeRemoveItem('pdfFileSize');
+          safeRemoveItem('pdfFileData');
+          safeRemoveItem('initialQuestion');
+          safeRemoveItem('pdfText');
+          safeRemoveItem('userId');
+          safeRemoveItem('userEmail');
 
           // Navigate to home
           window.location.href = '/';
@@ -135,45 +136,57 @@ export default function ChatPage() {
   useEffect(() => {
     if (!toolConfig) return;
 
-    const storedFileName = sessionStorage.getItem('pdfFileName');
-    const storedFileSize = sessionStorage.getItem('pdfFileSize');
-    const storedFileData = sessionStorage.getItem('pdfFileData');
-    const storedPdfText = sessionStorage.getItem('pdfText');
-    const storedQuestion = sessionStorage.getItem('initialQuestion');
-    const storedUserId = sessionStorage.getItem('userId');
-    const storedUserEmail = sessionStorage.getItem('userEmail');
+    const storedFileName = safeGetItem('pdfFileName');
+    const storedFileSize = safeGetItem('pdfFileSize');
+    const storedFileData = safeGetItem('pdfFileData');
+    const storedPdfText = safeGetItem('pdfText');
+    const storedQuestion = safeGetItem('initialQuestion');
+    const storedUserId = safeGetItem('userId');
+    const storedUserEmail = safeGetItem('userEmail');
 
     if (storedFileName && storedFileSize && storedFileData) {
-      // Reconstruct the File object from stored data
-      const byteCharacters = atob(storedFileData);
-      const byteNumbers = new Array(byteCharacters.length);
-      for (let i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      try {
+        // Reconstruct the File object from stored data
+        // Note: atob() can throw on invalid base64 (e.g., corrupted data in iOS Safari)
+        const byteCharacters = atob(storedFileData);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+          byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const blob = new Blob([byteArray], { type: 'application/pdf' });
+        const reconstructedFile = new File([blob], storedFileName, { type: 'application/pdf' });
+
+        setFile(reconstructedFile);
+
+        // Generate session ID
+        const sessionId = generateSessionId();
+        setPdfSessionId(sessionId);
+
+        // Store initial question for later
+        if (storedQuestion) {
+          setInitialQuestion(storedQuestion);
+        }
+
+        // Start PDF analysis (pass stored pdfText and user info to avoid re-extraction)
+        analyzePDF(
+          reconstructedFile,
+          sessionId,
+          storedQuestion || '',
+          storedPdfText || null,
+          storedUserId || null,
+          storedUserEmail || null
+        );
+      } catch (e) {
+        // Failed to reconstruct file (corrupted data, iOS private mode issues, etc.)
+        console.error('Failed to reconstruct PDF file:', e);
+        // Clear corrupted data and redirect to home
+        safeRemoveItem('pdfFileName');
+        safeRemoveItem('pdfFileSize');
+        safeRemoveItem('pdfFileData');
+        safeRemoveItem('pdfText');
+        router.push('/');
       }
-      const byteArray = new Uint8Array(byteNumbers);
-      const blob = new Blob([byteArray], { type: 'application/pdf' });
-      const reconstructedFile = new File([blob], storedFileName, { type: 'application/pdf' });
-
-      setFile(reconstructedFile);
-
-      // Generate session ID
-      const sessionId = generateSessionId();
-      setPdfSessionId(sessionId);
-
-      // Store initial question for later
-      if (storedQuestion) {
-        setInitialQuestion(storedQuestion);
-      }
-
-      // Start PDF analysis (pass stored pdfText and user info to avoid re-extraction)
-      analyzePDF(
-        reconstructedFile,
-        sessionId,
-        storedQuestion || '',
-        storedPdfText || null,
-        storedUserId || null,
-        storedUserEmail || null
-      );
     } else {
       // No file found, redirect to home
       router.push('/');
@@ -229,9 +242,9 @@ export default function ChatPage() {
       // Check for daily limit exceeded
       if (!result.success && result.dailyLimitReached) {
         // Redirect back to home with daily limit info
-        sessionStorage.setItem('dailyLimitReached', 'true');
+        safeSetItem('dailyLimitReached', 'true');
         if (result.resetTime) {
-          sessionStorage.setItem('limitResetTime', result.resetTime);
+          safeSetItem('limitResetTime', result.resetTime);
         }
         router.push('/');
         return;
@@ -313,7 +326,7 @@ export default function ChatPage() {
 
         // If there's an initial question, send it
         if (initialQ) {
-          sessionStorage.removeItem('initialQuestion');
+          safeRemoveItem('initialQuestion');
           // Wait a bit for user to see summary
           setTimeout(() => {
             handleSendMessage(initialQ);
@@ -524,10 +537,10 @@ export default function ChatPage() {
    */
   const handleBackHome = () => {
     // Clear session storage
-    sessionStorage.removeItem('pdfFileName');
-    sessionStorage.removeItem('pdfFileSize');
-    sessionStorage.removeItem('pdfFileData');
-    sessionStorage.removeItem('initialQuestion');
+    safeRemoveItem('pdfFileName');
+    safeRemoveItem('pdfFileSize');
+    safeRemoveItem('pdfFileData');
+    safeRemoveItem('initialQuestion');
 
     // Navigate to home
     router.push('/');
