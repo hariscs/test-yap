@@ -63,17 +63,23 @@ Follow @YapPDF on X, LinkedIn, and Facebook for AI insights!
         setShowHint(true);
         // Wait 1 second before opening so user sees the hint
         setTimeout(() => {
-          window.open(socialLinks[platform], '_blank', 'noopener,noreferrer');
+          if (typeof window !== 'undefined') {
+            window.open(socialLinks[platform], '_blank', 'noopener,noreferrer');
+          }
           // Hide hint after 3 more seconds
           setTimeout(() => setShowHint(false), 3000);
         }, 1000);
       } catch (err) {
         console.error('Failed to copy:', err);
-        window.open(socialLinks[platform], '_blank', 'noopener,noreferrer');
+        if (typeof window !== 'undefined') {
+          window.open(socialLinks[platform], '_blank', 'noopener,noreferrer');
+        }
       }
     } else {
       // X/Twitter opens immediately with pre-filled text
-      window.open(socialLinks[platform], '_blank', 'noopener,noreferrer');
+      if (typeof window !== 'undefined') {
+        window.open(socialLinks[platform], '_blank', 'noopener,noreferrer');
+      }
     }
   };
 

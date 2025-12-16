@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import SplitView from '../components/SplitView';
 import { Message } from '../components/ChatBox';
@@ -88,13 +88,19 @@ export default function ChatPage() {
   }, [messages]);
 
   // Handle browser back button - navigate to home after confirmation
+  // Use a ref to track if we've already set up the history state
+  const historyStateSet = useRef(false);
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
   useEffect(() => {
-    if (messages.length === 0) return;
+    if (typeof window === 'undefined') return;
 
     let isNavigatingAway = false;
 
-    const handlePopState = (e: PopStateEvent) => {
+    const handlePopState = () => {
       if (isNavigatingAway) return;
+      if (messagesRef.current.length === 0) return;
 
       // Show confirmation dialog
       setTimeout(() => {
@@ -118,19 +124,31 @@ export default function ChatPage() {
           window.location.href = '/';
         } else {
           // User cancelled - push state again to stay on page
-          window.history.pushState(null, '', window.location.href);
+          try {
+            window.history.pushState(null, '', window.location.href);
+          } catch (e) {
+            // Ignore pushState errors
+          }
         }
       }, 10);
     };
 
-    // Add initial history state
-    window.history.pushState(null, '', window.location.href);
+    // Only set up history state once
+    if (!historyStateSet.current) {
+      try {
+        window.history.pushState(null, '', window.location.href);
+        historyStateSet.current = true;
+      } catch (e) {
+        // Ignore pushState errors
+      }
+    }
+
     window.addEventListener('popstate', handlePopState);
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [messages]);
+  }, []); // Empty dependency - only run once on mount
 
   // Load file and start analysis on mount
   useEffect(() => {
@@ -254,73 +272,91 @@ export default function ChatPage() {
         // INCREMENT USAGE COUNTER (client-side after successful analysis)
         // Only track usage if daily limits feature is enabled
         if (ENABLE_DAILY_LIMITS && userId && userEmail) {
-          const { incrementUserUsage } = await import('@/lib/usageTracking');
-          await incrementUserUsage(
-            userId,
-            userEmail,
-            toolConfig?.id || 'general',
-            pdfFile.name,
-            pdfFile.size
-          );
+          try {
+            const { incrementUserUsage } = await import('@/lib/usageTracking');
+            await incrementUserUsage(
+              userId,
+              userEmail,
+              toolConfig?.id || 'general',
+              pdfFile.name,
+              pdfFile.size
+            );
+          } catch (e) {
+            console.warn('Usage tracking failed:', e);
+          }
         }
 
+        // Safely extract data with fallbacks
+        const summaryText = result.data.summary || 'Summary not available';
+        const keyPointsArray = Array.isArray(result.data.keyPoints) ? result.data.keyPoints : [];
+        const detailedAnalysisText = result.data.detailedAnalysis || '';
+        const qnaSetArray = Array.isArray(result.data.qnaSet) ? result.data.qnaSet : [];
+        const referencesArray = Array.isArray(result.data.references) ? result.data.references : [];
+
         // Store summary and keyPoints
-        setSummary(result.data.summary);
-        setKeyPoints(result.data.keyPoints);
+        setSummary(summaryText);
+        setKeyPoints(keyPointsArray);
 
         // Store ALL questions for rotation and display
-        const shuffledQuestions = shuffleArray<QnAPair>(result.data.qnaSet);
+        const shuffledQuestions = shuffleArray<QnAPair>(qnaSetArray);
         setAllQuestions(shuffledQuestions);
 
         // Set ALL questions as suggested questions (for "/" trigger in ChatBox)
         setSuggestedQuestions(shuffledQuestions);
 
         // Show comprehensive analysis as first message with streaming effect
-        const keyPointsList = result.data.keyPoints.map((point: string) => `- ${point}`).join('\n');
-        const fullContent = `## Document Summary\n\n${result.data.summary}\n\n## Detailed Analysis\n\n${result.data.detailedAnalysis}\n\n## Key Points\n\n${keyPointsList}`;
+        const keyPointsList = keyPointsArray.map((point: string) => `- ${point}`).join('\n');
+        const fullContent = `## Document Summary\n\n${summaryText}\n\n## Detailed Analysis\n\n${detailedAnalysisText}\n\n## Key Points\n\n${keyPointsList}`;
 
         // Stream the message character by character
         const summaryMessage: Message = {
           role: 'assistant',
           content: '',
-          references: result.data.references || []
+          references: referencesArray
         };
         setMessages([summaryMessage]);
         setStreamingMessageIndex(0);
 
-        // Smooth streaming effect using requestAnimationFrame
-        let currentIndex = 0;
-        let lastUpdateTime = performance.now();
-        const charsPerSecond = 150; // Adjust speed here (higher = faster)
+        // Smooth streaming effect - use setInterval for iOS compatibility
+        try {
+          let currentIndex = 0;
+          const charsPerUpdate = 5; // Characters to add per update
+          const updateInterval = 16; // ~60fps
 
-        const streamText = (timestamp: number) => {
-          const elapsed = timestamp - lastUpdateTime;
+          const streamInterval = setInterval(() => {
+            try {
+              currentIndex = Math.min(currentIndex + charsPerUpdate, fullContent.length);
 
-          // Update every ~16ms (60fps) but add multiple characters based on speed
-          if (elapsed >= 16) {
-            const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
-            currentIndex = Math.min(currentIndex + charsToAdd, fullContent.length);
+              setMessages((prev) => {
+                const newMessages = [...prev];
+                const lastMsg = newMessages[0];
+                return [{
+                  ...lastMsg,
+                  content: fullContent.substring(0, currentIndex),
+                }];
+              });
 
-            setMessages((prev) => {
-              const newMessages = [...prev];
-              const lastMsg = newMessages[0];
-              return [{
-                ...lastMsg,
-                content: fullContent.substring(0, currentIndex),
-              }];
-            });
-
-            lastUpdateTime = timestamp;
-          }
-
-          if (currentIndex < fullContent.length) {
-            requestAnimationFrame(streamText);
-          } else {
-            setStreamingMessageIndex(null);
-          }
-        };
-
-        requestAnimationFrame(streamText);
+              if (currentIndex >= fullContent.length) {
+                clearInterval(streamInterval);
+                setStreamingMessageIndex(null);
+              }
+            } catch (e) {
+              clearInterval(streamInterval);
+              setMessages([{
+                ...summaryMessage,
+                content: fullContent,
+              }]);
+              setStreamingMessageIndex(null);
+            }
+          }, updateInterval);
+        } catch (e) {
+          // Fallback: show full content immediately if streaming fails
+          setMessages([{
+            ...summaryMessage,
+            content: fullContent,
+          }]);
+          setStreamingMessageIndex(null);
+        }
 
         setIsAnalysisComplete(true);
 
@@ -386,11 +422,15 @@ export default function ChatPage() {
       const data = await response.json();
 
       if (data.success) {
+        // Safely extract response data
+        const fullResponse = data.response || 'Response not available';
+        const responseReferences = Array.isArray(data.references) ? data.references : [];
+
         // Add empty message first - references will come from API response if available
         const aiMessage: Message = {
           role: 'assistant',
           content: '',
-          references: data.references || []
+          references: responseReferences
         };
         setMessages((prev) => {
           const newMessages = [...prev, aiMessage];
@@ -398,40 +438,55 @@ export default function ChatPage() {
           return newMessages;
         });
 
-        // Smooth streaming effect using requestAnimationFrame
-        const fullResponse = data.response;
-        let currentIndex = 0;
-        let lastUpdateTime = performance.now();
-        const charsPerSecond = 150;
+        // Smooth streaming effect - use setInterval for iOS compatibility
+        try {
+          let currentIndex = 0;
+          const charsPerUpdate = 5;
+          const updateInterval = 16;
 
-        const streamText = (timestamp: number) => {
-          const elapsed = timestamp - lastUpdateTime;
+          const streamInterval = setInterval(() => {
+            try {
+              currentIndex = Math.min(currentIndex + charsPerUpdate, fullResponse.length);
 
-          if (elapsed >= 16) {
-            const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
-            currentIndex = Math.min(currentIndex + charsToAdd, fullResponse.length);
+              setMessages((prev) => {
+                const newMessages = [...prev];
+                const lastMsg = newMessages[newMessages.length - 1];
+                newMessages[newMessages.length - 1] = {
+                  ...lastMsg,
+                  content: fullResponse.substring(0, currentIndex),
+                };
+                return newMessages;
+              });
 
-            setMessages((prev) => {
-              const newMessages = [...prev];
-              const lastMsg = newMessages[newMessages.length - 1];
-              newMessages[newMessages.length - 1] = {
-                ...lastMsg,
-                content: fullResponse.substring(0, currentIndex),
-              };
-              return newMessages;
-            });
-
-            lastUpdateTime = timestamp;
-          }
-
-          if (currentIndex < fullResponse.length) {
-            requestAnimationFrame(streamText);
-          } else {
-            setStreamingMessageIndex(null);
-          }
-        };
-
-        requestAnimationFrame(streamText);
+              if (currentIndex >= fullResponse.length) {
+                clearInterval(streamInterval);
+                setStreamingMessageIndex(null);
+              }
+            } catch (e) {
+              clearInterval(streamInterval);
+              setMessages((prev) => {
+                const newMessages = [...prev];
+                newMessages[newMessages.length - 1] = {
+                  ...newMessages[newMessages.length - 1],
+                  content: fullResponse,
+                };
+                return newMessages;
+              });
+              setStreamingMessageIndex(null);
+            }
+          }, updateInterval);
+        } catch (e) {
+          // Fallback: show full response immediately
+          setMessages((prev) => {
+            const newMessages = [...prev];
+            newMessages[newMessages.length - 1] = {
+              ...newMessages[newMessages.length - 1],
+              content: fullResponse,
+            };
+            return newMessages;
+          });
+          setStreamingMessageIndex(null);
+        }
       } else {
         throw new Error(data.error || 'Failed to get response');
       }
@@ -470,6 +525,9 @@ export default function ChatPage() {
     const qnaPair = allQuestions.find(q => q.question === question);
 
     if (qnaPair) {
+      // Safely extract data
+      const fullAnswer = qnaPair.answer || 'Answer not available';
+      const qnaReferences = Array.isArray(qnaPair.references) ? qnaPair.references : [];
 
       // Add user message
       const userMessage: Message = {
@@ -481,7 +539,7 @@ export default function ChatPage() {
       const assistantMessage: Message = {
         role: 'assistant',
         content: '',
-        references: qnaPair.references || []
+        references: qnaReferences
       };
 
       setMessages(prev => {
@@ -490,40 +548,55 @@ export default function ChatPage() {
         return newMessages;
       });
 
-      // Smooth streaming effect using requestAnimationFrame
-      const fullAnswer = qnaPair.answer;
-      let currentIndex = 0;
-      let lastUpdateTime = performance.now();
-      const charsPerSecond = 150;
+      // Smooth streaming effect - use setInterval for iOS compatibility
+      try {
+        let currentIndex = 0;
+        const charsPerUpdate = 5;
+        const updateInterval = 16;
 
-      const streamText = (timestamp: number) => {
-        const elapsed = timestamp - lastUpdateTime;
+        const streamInterval = setInterval(() => {
+          try {
+            currentIndex = Math.min(currentIndex + charsPerUpdate, fullAnswer.length);
 
-        if (elapsed >= 16) {
-          const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
-          currentIndex = Math.min(currentIndex + charsToAdd, fullAnswer.length);
+            setMessages((prev) => {
+              const newMessages = [...prev];
+              const lastMsg = newMessages[newMessages.length - 1];
+              newMessages[newMessages.length - 1] = {
+                ...lastMsg,
+                content: fullAnswer.substring(0, currentIndex),
+              };
+              return newMessages;
+            });
 
-          setMessages((prev) => {
-            const newMessages = [...prev];
-            const lastMsg = newMessages[newMessages.length - 1];
-            newMessages[newMessages.length - 1] = {
-              ...lastMsg,
-              content: fullAnswer.substring(0, currentIndex),
-            };
-            return newMessages;
-          });
-
-          lastUpdateTime = timestamp;
-        }
-
-        if (currentIndex < fullAnswer.length) {
-          requestAnimationFrame(streamText);
-        } else {
-          setStreamingMessageIndex(null);
-        }
-      };
-
-      requestAnimationFrame(streamText);
+            if (currentIndex >= fullAnswer.length) {
+              clearInterval(streamInterval);
+              setStreamingMessageIndex(null);
+            }
+          } catch (e) {
+            clearInterval(streamInterval);
+            setMessages((prev) => {
+              const newMessages = [...prev];
+              newMessages[newMessages.length - 1] = {
+                ...newMessages[newMessages.length - 1],
+                content: fullAnswer,
+              };
+              return newMessages;
+            });
+            setStreamingMessageIndex(null);
+          }
+        }, updateInterval);
+      } catch (e) {
+        // Fallback: show full answer immediately
+        setMessages((prev) => {
+          const newMessages = [...prev];
+          newMessages[newMessages.length - 1] = {
+            ...newMessages[newMessages.length - 1],
+            content: fullAnswer,
+          };
+          return newMessages;
+        });
+        setStreamingMessageIndex(null);
+      }
     } else {
       // Fallback: send through normal flow
       handleSendMessage(question);

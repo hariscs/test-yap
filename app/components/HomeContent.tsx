@@ -8,10 +8,17 @@ export default function HomeContent() {
   const [subdomain, setSubdomain] = useState('general');
 
   useEffect(() => {
-    const host = window.location.hostname;
-    const parts = host.split('.');
-    if (parts.length > 2) setSubdomain(parts[0]);
-    else setSubdomain('general');
+    if (typeof window === 'undefined') return;
+
+    try {
+      const host = window.location.hostname;
+      const parts = host.split('.');
+      if (parts.length > 2) setSubdomain(parts[0]);
+      else setSubdomain('general');
+    } catch (e) {
+      // Fallback to general if location access fails
+      setSubdomain('general');
+    }
   }, []);
 
   return (

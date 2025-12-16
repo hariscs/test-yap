@@ -45,13 +45,20 @@ export default function SplitView({
   const [showChat, setShowChat] = useState(true);
 
   useEffect(() => {
-    const checkScreenSize = () => {
-      const desktop = window.innerWidth >= 768;
-      setIsDesktop(desktop);
+    if (typeof window === 'undefined') return;
 
-      // On initial load, show only chat on mobile
-      if (!desktop && showPDF && showChat) {
-        setShowPDF(false);
+    const checkScreenSize = () => {
+      try {
+        const desktop = window.innerWidth >= 768;
+        setIsDesktop(desktop);
+
+        // On initial load, show only chat on mobile
+        if (!desktop && showPDF && showChat) {
+          setShowPDF(false);
+        }
+      } catch (e) {
+        // Fallback to mobile view
+        setIsDesktop(false);
       }
     };
 

@@ -199,9 +199,11 @@ export default function ChatBox({
 
   const handleCopyMessage = async (content: string, index: number) => {
     try {
-      await navigator.clipboard.writeText(content);
-      setCopiedMessageIndex(index);
-      setTimeout(() => setCopiedMessageIndex(null), 2000);
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(content);
+        setCopiedMessageIndex(index);
+        setTimeout(() => setCopiedMessageIndex(null), 2000);
+      }
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -1166,46 +1168,40 @@ export default function ChatBox({
 
         {/* Search Bar - Appears when search is active */}
         {showSearch && (
-          <div className="mt-3 flex items-center gap-2 bg-white border rounded-lg p-2 shadow-sm" style={{ borderColor: COLORS.border }}>
-            <Search className="w-4 h-4 text-gray-500 flex-shrink-0 ml-1" strokeWidth={2} />
+          <div className="mt-3 flex items-center gap-1 bg-white border rounded-lg p-1.5 shadow-sm" style={{ borderColor: COLORS.border }}>
+            <Search className="w-4 h-4 text-gray-500 flex-shrink-0" strokeWidth={2} />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search in chat..."
-              className="flex-1 text-sm font-inter bg-transparent border-0 focus:outline-none focus:ring-0"
-              style={{ color: COLORS.textPrimary }}
+              placeholder="Search..."
+              className="flex-1 min-w-0 text-sm font-inter bg-transparent border-0 focus:outline-none focus:ring-0"
+              style={{ color: COLORS.textPrimary, minWidth: '60px' }}
             />
             {searchMatches.length > 0 && (
               <>
-                <div className="flex items-center gap-1 text-xs text-gray-600 font-inter px-2 border-l border-gray-200">
-                  <span className="font-medium">{currentMatchIndex + 1}</span>
-                  <span>of</span>
-                  <span className="font-medium">{searchMatches.length}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={handleSearchPrev}
-                    className="p-1.5 rounded hover:bg-gray-100 transition-colors"
-                    title="Previous match"
-                  >
-                    <ChevronUp className="w-4 h-4 text-gray-600" strokeWidth={2} />
-                  </button>
-                  <button
-                    onClick={handleSearchNext}
-                    className="p-1.5 rounded hover:bg-gray-100 transition-colors"
-                    title="Next match"
-                  >
-                    <ChevronDown className="w-4 h-4 text-gray-600" strokeWidth={2} />
-                  </button>
-                </div>
+                <span className="text-xs text-gray-500 font-inter flex-shrink-0">{currentMatchIndex + 1}/{searchMatches.length}</span>
+                <button
+                  onClick={handleSearchPrev}
+                  className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+                  title="Previous"
+                >
+                  <ChevronUp className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                </button>
+                <button
+                  onClick={handleSearchNext}
+                  className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+                  title="Next"
+                >
+                  <ChevronDown className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                </button>
               </>
             )}
             <button
               onClick={handleSearchClose}
-              className="p-1.5 rounded hover:bg-gray-100 transition-colors flex-shrink-0 mr-1"
-              title="Close search"
+              className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+              title="Close"
             >
               <X className="w-4 h-4 text-gray-600" strokeWidth={2} />
             </button>

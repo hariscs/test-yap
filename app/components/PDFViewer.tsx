@@ -122,6 +122,8 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
 
   // Handle text selection in PDF
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+
     const handleMouseUp = (e: MouseEvent) => {
       // Only process if mouse up is within PDF container
       if (!pdfContainerRef.current?.contains(e.target as Node)) {
