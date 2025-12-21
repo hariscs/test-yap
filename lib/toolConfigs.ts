@@ -137,7 +137,7 @@ Answer in 2-3 sentences max. Be direct.`,
     },
 
     metaTitle: 'YapPDF.ai - Chat with Your PDFs Using AI | Free PDF AI Tool',
-    metaDescription: 'Upload any PDF and interact with it using smart AI. Get instant summaries, ask questions, and extract key insights quickly — completely free, no signup required.',
+    metaDescription: 'Upload any PDF and interact with it using smart AI. Get instant summaries, ask questions, and extract key insights quickly. Free to use, no signup required.',
     metaKeywords: 'PDF chat, AI PDF reader, PDF analyzer, document AI, PDF questions, free PDF tool',
   },
 
