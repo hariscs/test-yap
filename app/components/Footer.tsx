@@ -34,13 +34,13 @@ export default function Footer() {
   return (
     <footer className="relative mt-auto overflow-hidden">
       {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
+<div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
 
       {/* Subtle Pattern Overlay */}
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjAzIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-50"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 mb-6 group">
@@ -181,7 +181,106 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* All Tools */}
+          <div>
+            <h3 className="font-display font-bold text-white mb-4 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-blue-400" />
+              All Tools
+            </h3>
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href="https://legal.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Legal Clause Finder
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://medical.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Medical Document Analyzer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://finance.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Finance Document Analyzer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://resume.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Resume Optimizer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://property.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Property Document Analyzer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://insurance.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Insurance Document Analyzer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://education.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Education Document Analyzer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://business.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Business Document Analyzer
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://invoice.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Invoice Data Extractor
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://compliance.yappdf.ai"
+                  className="text-gray-400 hover:text-white transition-colors text-sm font-display inline-flex items-center gap-2 group"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Compliance Document Analyzer
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <div>
             <h3 className="font-display font-bold text-white mb-4">
               Legal
@@ -216,8 +315,7 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-        </div>
-
+</div>
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">

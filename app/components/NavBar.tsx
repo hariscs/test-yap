@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap, Shield, FileText, AlertTriangle } from 'lucide-react';
+import { Sparkles, Menu, X, LogOut, User, AlertCircle, Zap, Shield, FileText, AlertTriangle, ChevronDown, Scale, Stethoscope, DollarSign, FileUser, Home, Umbrella, GraduationCap, Building2, Receipt, CheckCircle } from 'lucide-react';
 import { SITE_CONFIG, COLORS } from '@/lib/constants';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { useUsageStats } from '@/lib/hooks/useUsageStats';
@@ -119,21 +119,107 @@ export default function NavBar() {
               style={{ color: COLORS.textSecondary }}
             >
               Home
-            </Link>
+              </Link>
+              
+            {/* Tools Dropdown */}
+            <div className="relative group">
+              <span
+                className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 cursor-pointer flex items-center gap-1"
+                style={{ color: COLORS.textSecondary }}
+              >
+                All Tools
+                
+              </span>
+
+              <div className="absolute top-full left-1/2 transform -translate-x-1/2 pt-1 w-[600px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="bg-white rounded-xl shadow-2xl border border-gray-200 py-4">
+                  <div className="grid grid-cols-2 gap-2 px-4">
+                    <div className="space-y-1">
+                      <a
+                        href="https://legal.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Legal Clause Finder
+                      </a>
+                      <a
+                        href="https://medical.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Medical Document Analyzer
+                      </a>
+                      <a
+                        href="https://finance.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Finance Document Analyzer
+                      </a>
+                      <a
+                        href="https://resume.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Resume Optimizer
+                      </a>
+                      <a
+                        href="https://property.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Property Document Analyzer
+                      </a>
+                    </div>
+                    
+                    {/* Right Column */}
+                    <div className="space-y-1">
+                      <a
+                        href="https://insurance.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Insurance Document Analyzer
+                      </a>
+                      <a
+                        href="https://education.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Education Document Analyzer
+                      </a>
+                      <a
+                        href="https://business.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Business Document Analyzer
+                      </a>
+                      <a
+                        href="https://invoice.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Invoice Data Extractor
+                      </a>
+                      <a
+                        href="https://compliance.yappdf.ai"
+                        className="block px-2 py-2 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors rounded-lg whitespace-nowrap"
+                      >
+                        Compliance Document Analyzer
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <Link
               href="/about"
               className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
             >
               About
-            </Link>
+              </Link>
+              
             <Link
               href="/how-it-works"
               className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
             >
               How It Works
-            </Link>
+              </Link>
+              
             <Link
               href="/contact"
               className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
@@ -149,44 +235,43 @@ export default function NavBar() {
               Articles
             </Link>
 
-            {/* Legal Dropdown */}
-            <div className="relative group">
-              <span
-                className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 cursor-pointer"
-                style={{ color: COLORS.textSecondary }}
-              >
-                Legal
-              </span>
 
-              {/* Legal Dropdown Menu - Shows on hover */}
-              <div className="absolute top-full left-0 pt-1 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                <div className="bg-white rounded-xl shadow-2xl border border-gray-200 py-2">
-                  <Link
-                    href="/privacy"
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+              { 
+                <div className="relative group">
+                  <span
+                    className="px-4 py-2 rounded-xl font-medium font-display text-sm transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 cursor-pointer"
+                    style={{ color: COLORS.textSecondary }}
                   >
-                    <Shield className="w-4 h-4 text-purple-600" />
-                    Privacy Policy
-                  </Link>
-                  <Link
-                    href="/terms"
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
-                  >
-                    <FileText className="w-4 h-4 text-blue-600" />
-                    Terms of Service
-                  </Link>
-                  <Link
-                    href="/disclaimer"
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
-                  >
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    Disclaimer
-                  </Link>
+                    Legal
+                  </span>
+
+                  <div className="absolute top-full left-0 pt-1 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div className="bg-white rounded-xl shadow-2xl border border-gray-200 py-2">
+                      <Link
+                        href="/privacy"
+                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+                      >
+                     
+                        Privacy Policy
+                      </Link>
+                      <Link
+                        href="/terms"
+                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+                      >
+                    
+                        Terms of Service
+                      </Link>
+                      <Link
+                        href="/disclaimer"
+                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50 transition-colors"
+                      >
+                    
+                        Disclaimer
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Auth Section - Only show if ENABLE_AUTH is true */}
+              }
             {ENABLE_AUTH && !loading && (
               <>
                 {user ? (
@@ -217,7 +302,7 @@ export default function NavBar() {
                     {isProfileOpen && (
                       <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 animate-fade-in">
                         {/* User Info */}
-                        <div className="px-4 py-3 border-b border-gray-100">
+                        <div className="px-2 py-2 border-b border-gray-100">
                           <p className="text-sm font-semibold text-gray-900 truncate">
                             {user.displayName || 'User'}
                           </p>
@@ -228,7 +313,7 @@ export default function NavBar() {
 
                         {/* Daily Usage - Current Tool Only */}
                         {ENABLE_DAILY_LIMITS && !usageLoading && currentTool && (
-                          <div className="px-4 py-3 border-b border-gray-100">
+                          <div className="px-2 py-2 border-b border-gray-100">
                             {currentTool.remainingToday === 0 ? (
                               // Limit Reached
                               <div className="flex items-center gap-2 p-3 bg-red-50 rounded-lg border border-red-200">
@@ -312,7 +397,7 @@ export default function NavBar() {
             {ENABLE_AUTH && user && (
               <div className="mb-2 space-y-2">
                 {/* User Profile Card */}
-                <div className="px-4 py-3 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
+                <div className="px-2 py-2 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
                   <div className="flex items-center gap-3">
                     {user.photoURL ? (
                       <Image
@@ -341,7 +426,7 @@ export default function NavBar() {
 
                 {/* Daily Usage - Mobile */}
                 {ENABLE_DAILY_LIMITS && !usageLoading && currentTool && (
-                  <div className="px-4 py-3 rounded-xl bg-white border border-gray-200">
+                  <div className="px-2 py-2 rounded-xl bg-white border border-gray-200">
                     {currentTool.remainingToday === 0 ? (
                       // Limit Reached
                       <div className="flex items-center gap-2 p-3 bg-red-50 rounded-lg border border-red-200">
@@ -374,7 +459,7 @@ export default function NavBar() {
 
             <Link
               href="/"
-              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              className="block px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
               onClick={() => setIsMenuOpen(false)}
             >
@@ -382,7 +467,7 @@ export default function NavBar() {
             </Link>
             <Link
               href="/about"
-              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              className="block px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
               onClick={() => setIsMenuOpen(false)}
             >
@@ -390,7 +475,7 @@ export default function NavBar() {
             </Link>
             <Link
               href="/how-it-works"
-              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              className="block px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
               onClick={() => setIsMenuOpen(false)}
             >
@@ -398,7 +483,7 @@ export default function NavBar() {
             </Link>
             <Link
               href="/contact"
-              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              className="block px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
               onClick={() => setIsMenuOpen(false)}
             >
@@ -406,48 +491,131 @@ export default function NavBar() {
             </Link>
             <Link
               href="/articles"
-              className="block px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              className="block px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
               style={{ color: COLORS.textSecondary }}
               onClick={() => setIsMenuOpen(false)}
             >
               Articles
             </Link>
 
-            {/* Legal Section - Mobile */}
+            {/* Tools Section - Mobile */}
             <div className="mt-2 pt-2 border-t border-gray-200">
               <p className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Legal
+                All Tools
               </p>
-              <Link
-                href="/privacy"
-                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+              <a
+                href="https://legal.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
                 style={{ color: COLORS.textSecondary }}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <Shield className="w-4 h-4 text-purple-600" />
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                Legal Clause Finder
+              </a>
+              <a
+                href="https://medical.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
                 style={{ color: COLORS.textSecondary }}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <FileText className="w-4 h-4 text-blue-600" />
-                Terms of Service
-              </Link>
-              <Link
-                href="/disclaimer"
-                className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                Medical Document Analyzer
+              </a>
+              <a
+                href="https://finance.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
                 style={{ color: COLORS.textSecondary }}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <AlertTriangle className="w-4 h-4 text-amber-600" />
-                Disclaimer
-              </Link>
+                Finance Document Analyzer
+              </a>
+              <a
+                href="https://resume.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Resume Optimizer
+              </a>
+              <a
+                href="https://property.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Property Document Analyzer
+              </a>
+              <a
+                href="https://insurance.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Insurance Document Analyzer
+              </a>
+              <a
+                href="https://education.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Education Document Analyzer
+              </a>
+              <a
+                href="https://business.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Business Document Analyzer
+              </a>
+              <a
+                href="https://invoice.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Invoice Data Extractor
+              </a>
+              <a
+                href="https://compliance.yappdf.ai"
+                className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                style={{ color: COLORS.textSecondary }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Compliance Document Analyzer
+              </a>
             </div>
 
-            {/* Mobile Auth Button - Only show if ENABLE_AUTH is true */}
+              {/* Legal Section - Mobile */
+                <div className="mt-2 pt-2 border-t border-gray-200">
+                  <p className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    Legal
+                  </p>
+                  <Link
+                    href="/privacy"
+                    className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                    style={{ color: COLORS.textSecondary }}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Privacy Policy
+                  </Link>
+                  <Link
+                    href="/terms"
+                    className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                    style={{ color: COLORS.textSecondary }}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Terms of Service
+                  </Link>
+                  <Link
+                    href="/disclaimer"
+                    className="flex items-center gap-3 px-2 py-2 rounded-xl font-medium font-display transition-all hover:bg-gradient-to-br hover:from-purple-50 hover:to-blue-50"
+                    style={{ color: COLORS.textSecondary }}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Disclaimer
+                  </Link>
+                </div>
+              }
             {ENABLE_AUTH && !loading && (
               <>
                 {user ? (
