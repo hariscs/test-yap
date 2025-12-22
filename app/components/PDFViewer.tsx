@@ -122,6 +122,8 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
 
   // Handle text selection in PDF
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+
     const handleMouseUp = (e: MouseEvent) => {
       // Only process if mouse up is within PDF container
       if (!pdfContainerRef.current?.contains(e.target as Node)) {
@@ -130,25 +132,37 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
 
       // Wait longer for selection to complete smoothly
       setTimeout(() => {
-        const selection = window.getSelection();
-        const text = selection?.toString().trim();
-
-        if (text && text.length > 0) {
-          const range = selection?.getRangeAt(0);
-          const rect = range?.getBoundingClientRect();
-
-          if (rect && pdfContainerRef.current) {
-            const containerRect = pdfContainerRef.current.getBoundingClientRect();
-            const scrollTop = pdfContainerRef.current.scrollTop;
-
-            setSelectedText(text);
-            setPopupPosition({
-              x: rect.left + rect.width / 2 - containerRect.left,
-              y: rect.bottom - containerRect.top + scrollTop + 10,
-            });
+        try {
+          // Check if getSelection is available (can be undefined on some iOS browsers)
+          if (typeof window === 'undefined' || !window.getSelection) {
+            return;
           }
-        } else {
-          // Clear popup if no text selected
+
+          const selection = window.getSelection();
+          const text = selection?.toString().trim();
+
+          if (text && text.length > 0 && selection && selection.rangeCount > 0) {
+            const range = selection.getRangeAt(0);
+            const rect = range?.getBoundingClientRect();
+
+            if (rect && pdfContainerRef.current) {
+              const containerRect = pdfContainerRef.current.getBoundingClientRect();
+              const scrollTop = pdfContainerRef.current.scrollTop;
+
+              setSelectedText(text);
+              setPopupPosition({
+                x: rect.left + rect.width / 2 - containerRect.left,
+                y: rect.bottom - containerRect.top + scrollTop + 10,
+              });
+            }
+          } else {
+            // Clear popup if no text selected
+            setPopupPosition(null);
+            setSelectedText('');
+          }
+        } catch (e) {
+          // Selection API can throw on iOS in certain scenarios
+          console.warn('Selection handling error:', e);
           setPopupPosition(null);
           setSelectedText('');
         }
@@ -168,7 +182,13 @@ export default function PDFViewer({ file, showChat, onToggleChat, agentName = 'Y
       // Clear selection and popup
       setPopupPosition(null);
       setSelectedText('');
-      window.getSelection()?.removeAllRanges();
+      try {
+        if (typeof window !== 'undefined' && window.getSelection) {
+          window.getSelection()?.removeAllRanges();
+        }
+      } catch (e) {
+        // Ignore errors when clearing selection on iOS
+      }
     }
   };
 

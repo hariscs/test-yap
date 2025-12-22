@@ -45,32 +45,20 @@ export default function SplitView({
   const [showChat, setShowChat] = useState(true);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     const checkScreenSize = () => {
-      const desktop = window.innerWidth >= 768;
-      setIsDesktop(desktop);
+      try {
+        const desktop = window.innerWidth >= 768;
+        setIsDesktop(desktop);
 
-      // On initial load, show only chat on mobile
-      if (!desktop && showPDF && showChat) {
-        setShowPDF(false);
-      }
-    };
-
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
-
-   
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      const desktop = window.innerWidth >= 768;
-      setIsDesktop(desktop);
-
-      // On initial load, show only chat on mobile
-      if (!desktop && showPDF && showChat) {
-        setShowPDF(false);
+        // On initial load, show only chat on mobile
+        if (!desktop && showPDF && showChat) {
+          setShowPDF(false);
+        }
+      } catch (e) {
+        // Fallback to mobile view
+        setIsDesktop(false);
       }
     };
 

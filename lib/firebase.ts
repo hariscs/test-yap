@@ -22,30 +22,40 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase (works on both client and server for API routes)
-let app: FirebaseApp;
+let app: FirebaseApp | undefined;
 let auth: Auth | undefined;
 let db: Firestore | undefined;
 let googleProvider: GoogleAuthProvider | undefined;
 
-// Initialize app (both client and server)
-if (!getApps().length) {
-  app = initializeApp(firebaseConfig);
-} else {
-  app = getApps()[0];
-}
+try {
+  // Initialize app (both client and server)
+  if (!getApps().length) {
+    app = initializeApp(firebaseConfig);
+  } else {
+    app = getApps()[0];
+  }
 
-// Initialize Firestore (works on both client and server)
-db = getFirestore(app);
+  // Initialize Firestore (works on both client and server)
+  if (app) {
+    db = getFirestore(app);
+  }
 
-// Initialize Auth only on client-side
-if (typeof window !== 'undefined') {
-  auth = getAuth(app);
+  // Initialize Auth only on client-side
+  if (typeof window !== 'undefined' && app) {
+    try {
+      auth = getAuth(app);
 
-  // Configure Google Auth Provider
-  googleProvider = new GoogleAuthProvider();
-  googleProvider.setCustomParameters({
-    prompt: 'select_account', // Always show account selector
-  });
+      // Configure Google Auth Provider
+      googleProvider = new GoogleAuthProvider();
+      googleProvider.setCustomParameters({
+        prompt: 'select_account', // Always show account selector
+      });
+    } catch (e) {
+      console.warn('Firebase Auth initialization failed:', e);
+    }
+  }
+} catch (e) {
+  console.warn('Firebase initialization failed:', e);
 }
 
 export { auth, db, googleProvider };

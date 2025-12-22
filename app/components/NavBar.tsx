@@ -22,6 +22,8 @@ export default function NavBar() {
   const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
@@ -31,6 +33,8 @@ export default function NavBar() {
 
   // Close profile dropdown when clicking outside
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+
     const handleClickOutside = (event: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
         setIsProfileOpen(false);
@@ -64,7 +68,9 @@ export default function NavBar() {
       setShowSignOutModal(false);
 
       // Refresh the page to reset all state
-      window.location.reload();
+      if (typeof window !== 'undefined') {
+        window.location.reload();
+      }
     } catch (error) {
       console.error('Sign out error:', error);
       setShowSignOutModal(false);

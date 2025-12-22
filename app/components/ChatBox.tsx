@@ -70,6 +70,7 @@ export default function ChatBox({
   const [hasUserTyped, setHasUserTyped] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [recordingText, setRecordingText] = useState('');
+  const [speechRecognitionSupported, setSpeechRecognitionSupported] = useState(false);
   const [showMenuDropdown, setShowMenuDropdown] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -134,7 +135,9 @@ export default function ChatBox({
     e.preventDefault();
     if (input.trim() && !isLoading) {
       // Stop any ongoing speech when sending a new message
-      window.speechSynthesis.cancel();
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
       setReadingMessageIndex(null);
       setLoadingAudioIndex(null);
 
@@ -157,7 +160,9 @@ export default function ChatBox({
 
   const handleSuggestionClick = (question: string) => {
     // Stop any ongoing speech when clicking suggested question
-    window.speechSynthesis.cancel();
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
     setReadingMessageIndex(null);
     setLoadingAudioIndex(null);
 
@@ -194,15 +199,23 @@ export default function ChatBox({
 
   const handleCopyMessage = async (content: string, index: number) => {
     try {
-      await navigator.clipboard.writeText(content);
-      setCopiedMessageIndex(index);
-      setTimeout(() => setCopiedMessageIndex(null), 2000);
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(content);
+        setCopiedMessageIndex(index);
+        setTimeout(() => setCopiedMessageIndex(null), 2000);
+      }
     } catch (err) {
       console.error('Failed to copy:', err);
     }
   };
 
   const handleReadAloud = (content: string, index: number) => {
+    // Check if speech synthesis is available (not supported on all iOS Safari versions)
+    if (typeof window === 'undefined' || !window.speechSynthesis) {
+      console.warn('Speech synthesis not available');
+      return;
+    }
+
     // Stop current speech if reading the same message
     if (readingMessageIndex === index && speechSynthesisRef.current) {
       window.speechSynthesis.cancel();
@@ -215,55 +228,64 @@ export default function ChatBox({
     window.speechSynthesis.cancel();
     setLoadingAudioIndex(index);
 
-    // Create new speech utterance
-    const utterance = new SpeechSynthesisUtterance(content);
-    utterance.rate = 0.95; // Slightly slower for better clarity
-    utterance.pitch = 1.1; // Slightly higher pitch for female voice
-    utterance.volume = 1.0;
+    try {
+      // Create new speech utterance
+      const utterance = new SpeechSynthesisUtterance(content);
+      utterance.rate = 0.95; // Slightly slower for better clarity
+      utterance.pitch = 1.1; // Slightly higher pitch for female voice
+      utterance.volume = 1.0;
 
-    // Try to get a female voice
-    const voices = window.speechSynthesis.getVoices();
-    const femaleVoice = voices.find(voice =>
-      voice.name.includes('Female') ||
-      voice.name.includes('Samantha') ||
-      voice.name.includes('Victoria') ||
-      voice.name.includes('Karen') ||
-      voice.name.includes('Moira') ||
-      voice.name.includes('Fiona') ||
-      voice.name.includes('Google US English') && voice.name.includes('Female')
-    );
+      // Try to get a female voice
+      const voices = window.speechSynthesis.getVoices();
+      const femaleVoice = voices.find(voice =>
+        voice.name.includes('Female') ||
+        voice.name.includes('Samantha') ||
+        voice.name.includes('Victoria') ||
+        voice.name.includes('Karen') ||
+        voice.name.includes('Moira') ||
+        voice.name.includes('Fiona') ||
+        voice.name.includes('Google US English') && voice.name.includes('Female')
+      );
 
-    if (femaleVoice) {
-      utterance.voice = femaleVoice;
+      if (femaleVoice) {
+        utterance.voice = femaleVoice;
+      }
+
+      utterance.onstart = () => {
+        setLoadingAudioIndex(null);
+        setReadingMessageIndex(index);
+      };
+
+      utterance.onend = () => {
+        setReadingMessageIndex(null);
+        setLoadingAudioIndex(null);
+      };
+
+      utterance.onerror = () => {
+        setReadingMessageIndex(null);
+        setLoadingAudioIndex(null);
+      };
+
+      speechSynthesisRef.current = utterance;
+
+      // Speak with a small delay to ensure voices are loaded
+      setTimeout(() => {
+        if (window.speechSynthesis) {
+          window.speechSynthesis.speak(utterance);
+        }
+      }, 100);
+    } catch (e) {
+      console.error('Speech synthesis error:', e);
+      setLoadingAudioIndex(null);
     }
-
-    utterance.onstart = () => {
-      setLoadingAudioIndex(null);
-      setReadingMessageIndex(index);
-    };
-
-    utterance.onend = () => {
-      setReadingMessageIndex(null);
-      setLoadingAudioIndex(null);
-    };
-
-    utterance.onerror = () => {
-      setReadingMessageIndex(null);
-      setLoadingAudioIndex(null);
-    };
-
-    speechSynthesisRef.current = utterance;
-
-    // Speak with a small delay to ensure voices are loaded
-    setTimeout(() => {
-      window.speechSynthesis.speak(utterance);
-    }, 100);
   };
 
   // Cleanup speech synthesis on unmount
   useEffect(() => {
     return () => {
-      window.speechSynthesis.cancel();
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, []);
 
@@ -303,44 +325,60 @@ export default function ChatBox({
   }, [showMenuDropdown]);
 
   // Initialize speech recognition once
+  // Note: Speech Recognition is NOT supported on iOS Safari
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      if (SpeechRecognition && !recognitionRef.current) {
-        const recognition = new SpeechRecognition();
-        recognition.continuous = true;
-        recognition.interimResults = true;
-        recognition.lang = 'en-US';
 
-        recognition.onresult = (event: any) => {
-          let interimTranscript = '';
-          let finalTranscript = '';
+      // Check if Speech Recognition is supported
+      if (!SpeechRecognition) {
+        setSpeechRecognitionSupported(false);
+        return;
+      }
 
-          // Process ALL results from the beginning to capture complete transcript
-          for (let i = 0; i < event.results.length; i++) {
-            const transcript = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              finalTranscript += transcript + ' ';
-            } else {
-              interimTranscript += transcript;
+      // Try to create an instance to verify it actually works
+      try {
+        if (!recognitionRef.current) {
+          const recognition = new SpeechRecognition();
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.lang = 'en-US';
+
+          recognition.onresult = (event: any) => {
+            let interimTranscript = '';
+            let finalTranscript = '';
+
+            // Process ALL results from the beginning to capture complete transcript
+            for (let i = 0; i < event.results.length; i++) {
+              const transcript = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                finalTranscript += transcript + ' ';
+              } else {
+                interimTranscript += transcript;
+              }
             }
-          }
 
-          const fullText = (finalTranscript + interimTranscript).trim();
-          setRecordingText(fullText);
-          setInput(fullText);
-        };
+            const fullText = (finalTranscript + interimTranscript).trim();
+            setRecordingText(fullText);
+            setInput(fullText);
+          };
 
-        recognition.onerror = (event: any) => {
-          console.error('Speech recognition error:', event.error);
-          setIsRecording(false);
-        };
+          recognition.onerror = (event: any) => {
+            console.error('Speech recognition error:', event.error);
+            setIsRecording(false);
+          };
 
-        recognition.onend = () => {
-          // Don't auto-restart, let the user control it
-        };
+          recognition.onend = () => {
+            // Don't auto-restart, let the user control it
+          };
 
-        recognitionRef.current = recognition;
+          recognitionRef.current = recognition;
+          setSpeechRecognitionSupported(true);
+        }
+      } catch (e) {
+        // Speech Recognition constructor failed (can happen on some browsers)
+        console.warn('Speech Recognition not available:', e);
+        setSpeechRecognitionSupported(false);
       }
     }
 
@@ -1012,11 +1050,6 @@ export default function ChatBox({
       }
     };
   }, []);
- 
-  
-
- 
-
 
   return (
     <div className="flex flex-col h-full" style={{ backgroundColor: COLORS.white }}>
@@ -1135,46 +1168,40 @@ export default function ChatBox({
 
         {/* Search Bar - Appears when search is active */}
         {showSearch && (
-          <div className="mt-3 flex items-center gap-2 bg-white border rounded-lg p-2 shadow-sm" style={{ borderColor: COLORS.border }}>
-            <Search className="w-4 h-4 text-gray-500 flex-shrink-0 ml-1" strokeWidth={2} />
+          <div className="mt-3 flex items-center gap-1 bg-white border rounded-lg p-1.5 shadow-sm" style={{ borderColor: COLORS.border }}>
+            <Search className="w-4 h-4 text-gray-500 flex-shrink-0" strokeWidth={2} />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search in chat..."
-              className="flex-1 text-sm font-inter bg-transparent border-0 focus:outline-none focus:ring-0"
-              style={{ color: COLORS.textPrimary }}
+              placeholder="Search..."
+              className="flex-1 min-w-0 text-sm font-inter bg-transparent border-0 focus:outline-none focus:ring-0"
+              style={{ color: COLORS.textPrimary, minWidth: '60px' }}
             />
             {searchMatches.length > 0 && (
               <>
-                <div className="flex items-center gap-1 text-xs text-gray-600 font-inter px-2 border-l border-gray-200">
-                  <span className="font-medium">{currentMatchIndex + 1}</span>
-                  <span>of</span>
-                  <span className="font-medium">{searchMatches.length}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={handleSearchPrev}
-                    className="p-1.5 rounded hover:bg-gray-100 transition-colors"
-                    title="Previous match"
-                  >
-                    <ChevronUp className="w-4 h-4 text-gray-600" strokeWidth={2} />
-                  </button>
-                  <button
-                    onClick={handleSearchNext}
-                    className="p-1.5 rounded hover:bg-gray-100 transition-colors"
-                    title="Next match"
-                  >
-                    <ChevronDown className="w-4 h-4 text-gray-600" strokeWidth={2} />
-                  </button>
-                </div>
+                <span className="text-xs text-gray-500 font-inter flex-shrink-0">{currentMatchIndex + 1}/{searchMatches.length}</span>
+                <button
+                  onClick={handleSearchPrev}
+                  className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+                  title="Previous"
+                >
+                  <ChevronUp className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                </button>
+                <button
+                  onClick={handleSearchNext}
+                  className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+                  title="Next"
+                >
+                  <ChevronDown className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                </button>
               </>
             )}
             <button
               onClick={handleSearchClose}
-              className="p-1.5 rounded hover:bg-gray-100 transition-colors flex-shrink-0 mr-1"
-              title="Close search"
+              className="p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+              title="Close"
             >
               <X className="w-4 h-4 text-gray-600" strokeWidth={2} />
             </button>
@@ -1526,24 +1553,26 @@ export default function ChatBox({
               />
             )}
 
-            {/* Voice Input Button */}
-            <button
-              type="button"
-              onClick={isRecording ? stopRecording : startRecording}
-              disabled={isLoading || (streamingMessageIndex === 0)}
-              className={`w-9 h-9 rounded-full font-display font-bold transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0 ${
-                isRecording
-                  ? 'bg-red-500 hover:bg-red-600 animate-pulse'
-                  : 'bg-gray-100 hover:bg-gray-200'
-              }`}
-              title={isRecording ? "Stop recording" : "Start voice input"}
-            >
-              {isRecording ? (
-                <MicOff className="w-4 h-4 text-white" strokeWidth={2} />
-              ) : (
-                <Mic className="w-4 h-4 text-gray-600" strokeWidth={2} />
-              )}
-            </button>
+            {/* Voice Input Button - Only show if Speech Recognition is supported */}
+            {speechRecognitionSupported && (
+              <button
+                type="button"
+                onClick={isRecording ? stopRecording : startRecording}
+                disabled={isLoading || (streamingMessageIndex === 0)}
+                className={`w-9 h-9 rounded-full font-display font-bold transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center flex-shrink-0 ${
+                  isRecording
+                    ? 'bg-red-500 hover:bg-red-600 animate-pulse'
+                    : 'bg-gray-100 hover:bg-gray-200'
+                }`}
+                title={isRecording ? "Stop recording" : "Start voice input"}
+              >
+                {isRecording ? (
+                  <MicOff className="w-4 h-4 text-white" strokeWidth={2} />
+                ) : (
+                  <Mic className="w-4 h-4 text-gray-600" strokeWidth={2} />
+                )}
+              </button>
+            )}
 
             {/* Send Button */}
             {!isRecording && (

@@ -14,6 +14,7 @@ import { validatePDF } from '@/lib/pdfHelper';
 import { extractPDFText } from '@/lib/pdfExtractor';
 import { getToolConfigClient, getOtherTools, type ToolConfig } from '@/lib/toolConfigs';
 import { checkUserUsageLimit } from '@/lib/usageTracking';
+import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 
 // Feature flags
 const UPLOAD_ENABLED = process.env.NEXT_PUBLIC_UPLOAD_ENABLED === 'true';
@@ -228,13 +229,13 @@ export default function DynamicHomePage() {
     setToolConfig(config);
 
     // Store tool config in sessionStorage for chat page
-    sessionStorage.setItem('toolConfigId', config.id);
+    safeSetItem('toolConfigId', config.id);
   }, []);
 
   // Check for daily limit flag from chat page redirect
   useEffect(() => {
-    const dailyLimitReached = sessionStorage.getItem('dailyLimitReached');
-    const resetTime = sessionStorage.getItem('limitResetTime');
+    const dailyLimitReached = safeGetItem('dailyLimitReached');
+    const resetTime = safeGetItem('limitResetTime');
 
     if (dailyLimitReached === 'true') {
       setLimitType('daily');
@@ -244,8 +245,8 @@ export default function DynamicHomePage() {
       setShowLimitModal(true);
 
       // Clear the flags
-      sessionStorage.removeItem('dailyLimitReached');
-      sessionStorage.removeItem('limitResetTime');
+      safeRemoveItem('dailyLimitReached');
+      safeRemoveItem('limitResetTime');
     }
   }, []);
 
@@ -332,15 +333,15 @@ export default function DynamicHomePage() {
       setModalProgress(90);
 
       // Store file data in sessionStorage for chat page
-      sessionStorage.setItem('pdfFileName', uploadedFile.name);
-      sessionStorage.setItem('pdfFileSize', uploadedFile.size.toString());
-      sessionStorage.setItem('pdfFileData', fileData);
-      sessionStorage.setItem('pdfText', pdfText);
+      safeSetItem('pdfFileName', uploadedFile.name);
+      safeSetItem('pdfFileSize', uploadedFile.size.toString());
+      safeSetItem('pdfFileData', fileData);
+      safeSetItem('pdfText', pdfText);
 
       // Store user info only if auth is enabled and user exists
       if (ENABLE_AUTH && user) {
-        sessionStorage.setItem('userId', user.uid);
-        sessionStorage.setItem('userEmail', user.email || '');
+        safeSetItem('userId', user.uid);
+        safeSetItem('userEmail', user.email || '');
       }
 
       setModalProgress(100);
@@ -377,11 +378,11 @@ export default function DynamicHomePage() {
 
     // Store user info only if auth is enabled and user exists
     if (ENABLE_AUTH && user) {
-      if (!sessionStorage.getItem('userId')) {
-        sessionStorage.setItem('userId', user.uid);
+      if (!safeGetItem('userId')) {
+        safeSetItem('userId', user.uid);
       }
-      if (!sessionStorage.getItem('userEmail')) {
-        sessionStorage.setItem('userEmail', user.email || '');
+      if (!safeGetItem('userEmail')) {
+        safeSetItem('userEmail', user.email || '');
       }
     }
 

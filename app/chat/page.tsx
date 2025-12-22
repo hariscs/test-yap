@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import SplitView from '../components/SplitView';
 import { Message } from '../components/ChatBox';
@@ -8,6 +8,7 @@ import { QnAPair } from '@/lib/types/cache';
 import { extractPDFText, validatePDFFile } from '@/lib/pdfExtractor';
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
+import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 
 // Feature flag for daily limits (controls Firebase usage tracking)
 const ENABLE_DAILY_LIMITS = process.env.NEXT_PUBLIC_ENABLE_DAILY_LIMITS === 'true';
@@ -67,13 +68,13 @@ export default function ChatPage() {
     const handleUnload = () => {
       // Clear session storage when leaving
       if (messages.length > 0) {
-        sessionStorage.removeItem('pdfFileName');
-        sessionStorage.removeItem('pdfFileSize');
-        sessionStorage.removeItem('pdfFileData');
-        sessionStorage.removeItem('initialQuestion');
-        sessionStorage.removeItem('pdfText');
-        sessionStorage.removeItem('userId');
-        sessionStorage.removeItem('userEmail');
+        safeRemoveItem('pdfFileName');
+        safeRemoveItem('pdfFileSize');
+        safeRemoveItem('pdfFileData');
+        safeRemoveItem('initialQuestion');
+        safeRemoveItem('pdfText');
+        safeRemoveItem('userId');
+        safeRemoveItem('userEmail');
       }
     };
 
@@ -87,13 +88,19 @@ export default function ChatPage() {
   }, [messages]);
 
   // Handle browser back button - navigate to home after confirmation
+  // Use a ref to track if we've already set up the history state
+  const historyStateSet = useRef(false);
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
   useEffect(() => {
-    if (messages.length === 0) return;
+    if (typeof window === 'undefined') return;
 
     let isNavigatingAway = false;
 
-    const handlePopState = (e: PopStateEvent) => {
+    const handlePopState = () => {
       if (isNavigatingAway) return;
+      if (messagesRef.current.length === 0) return;
 
       // Show confirmation dialog
       setTimeout(() => {
@@ -105,75 +112,99 @@ export default function ChatPage() {
           isNavigatingAway = true;
 
           // Clear session storage
-          sessionStorage.removeItem('pdfFileName');
-          sessionStorage.removeItem('pdfFileSize');
-          sessionStorage.removeItem('pdfFileData');
-          sessionStorage.removeItem('initialQuestion');
-          sessionStorage.removeItem('pdfText');
-          sessionStorage.removeItem('userId');
-          sessionStorage.removeItem('userEmail');
+          safeRemoveItem('pdfFileName');
+          safeRemoveItem('pdfFileSize');
+          safeRemoveItem('pdfFileData');
+          safeRemoveItem('initialQuestion');
+          safeRemoveItem('pdfText');
+          safeRemoveItem('userId');
+          safeRemoveItem('userEmail');
 
           // Navigate to home
           window.location.href = '/';
         } else {
           // User cancelled - push state again to stay on page
-          window.history.pushState(null, '', window.location.href);
+          try {
+            window.history.pushState(null, '', window.location.href);
+          } catch (e) {
+            // Ignore pushState errors
+          }
         }
       }, 10);
     };
 
-    // Add initial history state
-    window.history.pushState(null, '', window.location.href);
+    // Only set up history state once
+    if (!historyStateSet.current) {
+      try {
+        window.history.pushState(null, '', window.location.href);
+        historyStateSet.current = true;
+      } catch (e) {
+        // Ignore pushState errors
+      }
+    }
+
     window.addEventListener('popstate', handlePopState);
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [messages]);
+  }, []); // Empty dependency - only run once on mount
 
   // Load file and start analysis on mount
   useEffect(() => {
     if (!toolConfig) return;
 
-    const storedFileName = sessionStorage.getItem('pdfFileName');
-    const storedFileSize = sessionStorage.getItem('pdfFileSize');
-    const storedFileData = sessionStorage.getItem('pdfFileData');
-    const storedPdfText = sessionStorage.getItem('pdfText');
-    const storedQuestion = sessionStorage.getItem('initialQuestion');
-    const storedUserId = sessionStorage.getItem('userId');
-    const storedUserEmail = sessionStorage.getItem('userEmail');
+    const storedFileName = safeGetItem('pdfFileName');
+    const storedFileSize = safeGetItem('pdfFileSize');
+    const storedFileData = safeGetItem('pdfFileData');
+    const storedPdfText = safeGetItem('pdfText');
+    const storedQuestion = safeGetItem('initialQuestion');
+    const storedUserId = safeGetItem('userId');
+    const storedUserEmail = safeGetItem('userEmail');
 
     if (storedFileName && storedFileSize && storedFileData) {
-      // Reconstruct the File object from stored data
-      const byteCharacters = atob(storedFileData);
-      const byteNumbers = new Array(byteCharacters.length);
-      for (let i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      try {
+        // Reconstruct the File object from stored data
+        // Note: atob() can throw on invalid base64 (e.g., corrupted data in iOS Safari)
+        const byteCharacters = atob(storedFileData);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+          byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const blob = new Blob([byteArray], { type: 'application/pdf' });
+        const reconstructedFile = new File([blob], storedFileName, { type: 'application/pdf' });
+
+        setFile(reconstructedFile);
+
+        // Generate session ID
+        const sessionId = generateSessionId();
+        setPdfSessionId(sessionId);
+
+        // Store initial question for later
+        if (storedQuestion) {
+          setInitialQuestion(storedQuestion);
+        }
+
+        // Start PDF analysis (pass stored pdfText and user info to avoid re-extraction)
+        analyzePDF(
+          reconstructedFile,
+          sessionId,
+          storedQuestion || '',
+          storedPdfText || null,
+          storedUserId || null,
+          storedUserEmail || null
+        );
+      } catch (e) {
+        // Failed to reconstruct file (corrupted data, iOS private mode issues, etc.)
+        console.error('Failed to reconstruct PDF file:', e);
+        // Clear corrupted data and redirect to home
+        safeRemoveItem('pdfFileName');
+        safeRemoveItem('pdfFileSize');
+        safeRemoveItem('pdfFileData');
+        safeRemoveItem('pdfText');
+        router.push('/');
       }
-      const byteArray = new Uint8Array(byteNumbers);
-      const blob = new Blob([byteArray], { type: 'application/pdf' });
-      const reconstructedFile = new File([blob], storedFileName, { type: 'application/pdf' });
-
-      setFile(reconstructedFile);
-
-      // Generate session ID
-      const sessionId = generateSessionId();
-      setPdfSessionId(sessionId);
-
-      // Store initial question for later
-      if (storedQuestion) {
-        setInitialQuestion(storedQuestion);
-      }
-
-      // Start PDF analysis (pass stored pdfText and user info to avoid re-extraction)
-      analyzePDF(
-        reconstructedFile,
-        sessionId,
-        storedQuestion || '',
-        storedPdfText || null,
-        storedUserId || null,
-        storedUserEmail || null
-      );
     } else {
       // No file found, redirect to home
       router.push('/');
@@ -229,9 +260,9 @@ export default function ChatPage() {
       // Check for daily limit exceeded
       if (!result.success && result.dailyLimitReached) {
         // Redirect back to home with daily limit info
-        sessionStorage.setItem('dailyLimitReached', 'true');
+        safeSetItem('dailyLimitReached', 'true');
         if (result.resetTime) {
-          sessionStorage.setItem('limitResetTime', result.resetTime);
+          safeSetItem('limitResetTime', result.resetTime);
         }
         router.push('/');
         return;
@@ -241,79 +272,97 @@ export default function ChatPage() {
         // INCREMENT USAGE COUNTER (client-side after successful analysis)
         // Only track usage if daily limits feature is enabled
         if (ENABLE_DAILY_LIMITS && userId && userEmail) {
-          const { incrementUserUsage } = await import('@/lib/usageTracking');
-          await incrementUserUsage(
-            userId,
-            userEmail,
-            toolConfig?.id || 'general',
-            pdfFile.name,
-            pdfFile.size
-          );
+          try {
+            const { incrementUserUsage } = await import('@/lib/usageTracking');
+            await incrementUserUsage(
+              userId,
+              userEmail,
+              toolConfig?.id || 'general',
+              pdfFile.name,
+              pdfFile.size
+            );
+          } catch (e) {
+            console.warn('Usage tracking failed:', e);
+          }
         }
 
+        // Safely extract data with fallbacks
+        const summaryText = result.data.summary || 'Summary not available';
+        const keyPointsArray = Array.isArray(result.data.keyPoints) ? result.data.keyPoints : [];
+        const detailedAnalysisText = result.data.detailedAnalysis || '';
+        const qnaSetArray = Array.isArray(result.data.qnaSet) ? result.data.qnaSet : [];
+        const referencesArray = Array.isArray(result.data.references) ? result.data.references : [];
+
         // Store summary and keyPoints
-        setSummary(result.data.summary);
-        setKeyPoints(result.data.keyPoints);
+        setSummary(summaryText);
+        setKeyPoints(keyPointsArray);
 
         // Store ALL questions for rotation and display
-        const shuffledQuestions = shuffleArray<QnAPair>(result.data.qnaSet);
+        const shuffledQuestions = shuffleArray<QnAPair>(qnaSetArray);
         setAllQuestions(shuffledQuestions);
 
         // Set ALL questions as suggested questions (for "/" trigger in ChatBox)
         setSuggestedQuestions(shuffledQuestions);
 
         // Show comprehensive analysis as first message with streaming effect
-        const keyPointsList = result.data.keyPoints.map((point: string) => `- ${point}`).join('\n');
-        const fullContent = `## Document Summary\n\n${result.data.summary}\n\n## Detailed Analysis\n\n${result.data.detailedAnalysis}\n\n## Key Points\n\n${keyPointsList}`;
+        const keyPointsList = keyPointsArray.map((point: string) => `- ${point}`).join('\n');
+        const fullContent = `## Document Summary\n\n${summaryText}\n\n## Detailed Analysis\n\n${detailedAnalysisText}\n\n## Key Points\n\n${keyPointsList}`;
 
         // Stream the message character by character
         const summaryMessage: Message = {
           role: 'assistant',
           content: '',
-          references: result.data.references || []
+          references: referencesArray
         };
         setMessages([summaryMessage]);
         setStreamingMessageIndex(0);
 
-        // Smooth streaming effect using requestAnimationFrame
-        let currentIndex = 0;
-        let lastUpdateTime = performance.now();
-        const charsPerSecond = 150; // Adjust speed here (higher = faster)
+        // Smooth streaming effect - use setInterval for iOS compatibility
+        try {
+          let currentIndex = 0;
+          const charsPerUpdate = 5; // Characters to add per update
+          const updateInterval = 16; // ~60fps
 
-        const streamText = (timestamp: number) => {
-          const elapsed = timestamp - lastUpdateTime;
+          const streamInterval = setInterval(() => {
+            try {
+              currentIndex = Math.min(currentIndex + charsPerUpdate, fullContent.length);
 
-          // Update every ~16ms (60fps) but add multiple characters based on speed
-          if (elapsed >= 16) {
-            const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
-            currentIndex = Math.min(currentIndex + charsToAdd, fullContent.length);
+              setMessages((prev) => {
+                const newMessages = [...prev];
+                const lastMsg = newMessages[0];
+                return [{
+                  ...lastMsg,
+                  content: fullContent.substring(0, currentIndex),
+                }];
+              });
 
-            setMessages((prev) => {
-              const newMessages = [...prev];
-              const lastMsg = newMessages[0];
-              return [{
-                ...lastMsg,
-                content: fullContent.substring(0, currentIndex),
-              }];
-            });
-
-            lastUpdateTime = timestamp;
-          }
-
-          if (currentIndex < fullContent.length) {
-            requestAnimationFrame(streamText);
-          } else {
-            setStreamingMessageIndex(null);
-          }
-        };
-
-        requestAnimationFrame(streamText);
+              if (currentIndex >= fullContent.length) {
+                clearInterval(streamInterval);
+                setStreamingMessageIndex(null);
+              }
+            } catch (e) {
+              clearInterval(streamInterval);
+              setMessages([{
+                ...summaryMessage,
+                content: fullContent,
+              }]);
+              setStreamingMessageIndex(null);
+            }
+          }, updateInterval);
+        } catch (e) {
+          // Fallback: show full content immediately if streaming fails
+          setMessages([{
+            ...summaryMessage,
+            content: fullContent,
+          }]);
+          setStreamingMessageIndex(null);
+        }
 
         setIsAnalysisComplete(true);
 
         // If there's an initial question, send it
         if (initialQ) {
-          sessionStorage.removeItem('initialQuestion');
+          safeRemoveItem('initialQuestion');
           // Wait a bit for user to see summary
           setTimeout(() => {
             handleSendMessage(initialQ);
@@ -373,11 +422,15 @@ export default function ChatPage() {
       const data = await response.json();
 
       if (data.success) {
+        // Safely extract response data
+        const fullResponse = data.response || 'Response not available';
+        const responseReferences = Array.isArray(data.references) ? data.references : [];
+
         // Add empty message first - references will come from API response if available
         const aiMessage: Message = {
           role: 'assistant',
           content: '',
-          references: data.references || []
+          references: responseReferences
         };
         setMessages((prev) => {
           const newMessages = [...prev, aiMessage];
@@ -385,40 +438,55 @@ export default function ChatPage() {
           return newMessages;
         });
 
-        // Smooth streaming effect using requestAnimationFrame
-        const fullResponse = data.response;
-        let currentIndex = 0;
-        let lastUpdateTime = performance.now();
-        const charsPerSecond = 150;
+        // Smooth streaming effect - use setInterval for iOS compatibility
+        try {
+          let currentIndex = 0;
+          const charsPerUpdate = 5;
+          const updateInterval = 16;
 
-        const streamText = (timestamp: number) => {
-          const elapsed = timestamp - lastUpdateTime;
+          const streamInterval = setInterval(() => {
+            try {
+              currentIndex = Math.min(currentIndex + charsPerUpdate, fullResponse.length);
 
-          if (elapsed >= 16) {
-            const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
-            currentIndex = Math.min(currentIndex + charsToAdd, fullResponse.length);
+              setMessages((prev) => {
+                const newMessages = [...prev];
+                const lastMsg = newMessages[newMessages.length - 1];
+                newMessages[newMessages.length - 1] = {
+                  ...lastMsg,
+                  content: fullResponse.substring(0, currentIndex),
+                };
+                return newMessages;
+              });
 
-            setMessages((prev) => {
-              const newMessages = [...prev];
-              const lastMsg = newMessages[newMessages.length - 1];
-              newMessages[newMessages.length - 1] = {
-                ...lastMsg,
-                content: fullResponse.substring(0, currentIndex),
-              };
-              return newMessages;
-            });
-
-            lastUpdateTime = timestamp;
-          }
-
-          if (currentIndex < fullResponse.length) {
-            requestAnimationFrame(streamText);
-          } else {
-            setStreamingMessageIndex(null);
-          }
-        };
-
-        requestAnimationFrame(streamText);
+              if (currentIndex >= fullResponse.length) {
+                clearInterval(streamInterval);
+                setStreamingMessageIndex(null);
+              }
+            } catch (e) {
+              clearInterval(streamInterval);
+              setMessages((prev) => {
+                const newMessages = [...prev];
+                newMessages[newMessages.length - 1] = {
+                  ...newMessages[newMessages.length - 1],
+                  content: fullResponse,
+                };
+                return newMessages;
+              });
+              setStreamingMessageIndex(null);
+            }
+          }, updateInterval);
+        } catch (e) {
+          // Fallback: show full response immediately
+          setMessages((prev) => {
+            const newMessages = [...prev];
+            newMessages[newMessages.length - 1] = {
+              ...newMessages[newMessages.length - 1],
+              content: fullResponse,
+            };
+            return newMessages;
+          });
+          setStreamingMessageIndex(null);
+        }
       } else {
         throw new Error(data.error || 'Failed to get response');
       }
@@ -457,6 +525,9 @@ export default function ChatPage() {
     const qnaPair = allQuestions.find(q => q.question === question);
 
     if (qnaPair) {
+      // Safely extract data
+      const fullAnswer = qnaPair.answer || 'Answer not available';
+      const qnaReferences = Array.isArray(qnaPair.references) ? qnaPair.references : [];
 
       // Add user message
       const userMessage: Message = {
@@ -468,7 +539,7 @@ export default function ChatPage() {
       const assistantMessage: Message = {
         role: 'assistant',
         content: '',
-        references: qnaPair.references || []
+        references: qnaReferences
       };
 
       setMessages(prev => {
@@ -477,40 +548,55 @@ export default function ChatPage() {
         return newMessages;
       });
 
-      // Smooth streaming effect using requestAnimationFrame
-      const fullAnswer = qnaPair.answer;
-      let currentIndex = 0;
-      let lastUpdateTime = performance.now();
-      const charsPerSecond = 150;
+      // Smooth streaming effect - use setInterval for iOS compatibility
+      try {
+        let currentIndex = 0;
+        const charsPerUpdate = 5;
+        const updateInterval = 16;
 
-      const streamText = (timestamp: number) => {
-        const elapsed = timestamp - lastUpdateTime;
+        const streamInterval = setInterval(() => {
+          try {
+            currentIndex = Math.min(currentIndex + charsPerUpdate, fullAnswer.length);
 
-        if (elapsed >= 16) {
-          const charsToAdd = Math.ceil((charsPerSecond * elapsed) / 1000);
-          currentIndex = Math.min(currentIndex + charsToAdd, fullAnswer.length);
+            setMessages((prev) => {
+              const newMessages = [...prev];
+              const lastMsg = newMessages[newMessages.length - 1];
+              newMessages[newMessages.length - 1] = {
+                ...lastMsg,
+                content: fullAnswer.substring(0, currentIndex),
+              };
+              return newMessages;
+            });
 
-          setMessages((prev) => {
-            const newMessages = [...prev];
-            const lastMsg = newMessages[newMessages.length - 1];
-            newMessages[newMessages.length - 1] = {
-              ...lastMsg,
-              content: fullAnswer.substring(0, currentIndex),
-            };
-            return newMessages;
-          });
-
-          lastUpdateTime = timestamp;
-        }
-
-        if (currentIndex < fullAnswer.length) {
-          requestAnimationFrame(streamText);
-        } else {
-          setStreamingMessageIndex(null);
-        }
-      };
-
-      requestAnimationFrame(streamText);
+            if (currentIndex >= fullAnswer.length) {
+              clearInterval(streamInterval);
+              setStreamingMessageIndex(null);
+            }
+          } catch (e) {
+            clearInterval(streamInterval);
+            setMessages((prev) => {
+              const newMessages = [...prev];
+              newMessages[newMessages.length - 1] = {
+                ...newMessages[newMessages.length - 1],
+                content: fullAnswer,
+              };
+              return newMessages;
+            });
+            setStreamingMessageIndex(null);
+          }
+        }, updateInterval);
+      } catch (e) {
+        // Fallback: show full answer immediately
+        setMessages((prev) => {
+          const newMessages = [...prev];
+          newMessages[newMessages.length - 1] = {
+            ...newMessages[newMessages.length - 1],
+            content: fullAnswer,
+          };
+          return newMessages;
+        });
+        setStreamingMessageIndex(null);
+      }
     } else {
       // Fallback: send through normal flow
       handleSendMessage(question);
@@ -524,10 +610,10 @@ export default function ChatPage() {
    */
   const handleBackHome = () => {
     // Clear session storage
-    sessionStorage.removeItem('pdfFileName');
-    sessionStorage.removeItem('pdfFileSize');
-    sessionStorage.removeItem('pdfFileData');
-    sessionStorage.removeItem('initialQuestion');
+    safeRemoveItem('pdfFileName');
+    safeRemoveItem('pdfFileSize');
+    safeRemoveItem('pdfFileData');
+    safeRemoveItem('initialQuestion');
 
     // Navigate to home
     router.push('/');

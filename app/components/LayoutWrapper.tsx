@@ -15,17 +15,28 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
   useEffect(() => {
     // Check for 404 flag set by not-found page
+    if (typeof document === 'undefined' || !document.body) return;
+
     const checkNotFound = () => {
-      setIs404(document.body.hasAttribute('data-not-found'));
+      try {
+        setIs404(document.body?.hasAttribute('data-not-found') || false);
+      } catch (e) {
+        setIs404(false);
+      }
     };
 
     checkNotFound();
 
     // Use MutationObserver to detect changes
-    const observer = new MutationObserver(checkNotFound);
-    observer.observe(document.body, { attributes: true, attributeFilter: ['data-not-found'] });
-
-    return () => observer.disconnect();
+    try {
+      if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(checkNotFound);
+        observer.observe(document.body, { attributes: true, attributeFilter: ['data-not-found'] });
+        return () => observer.disconnect();
+      }
+    } catch (e) {
+      // MutationObserver not supported or error
+    }
   }, []);
 
   if (isChatPage) {

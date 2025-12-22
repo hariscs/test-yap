@@ -26,7 +26,8 @@
       "Bash(sudo kill:*)",
       "Bash(killall:*)",
       "Bash(PORT=3001 npm run dev:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(grep:*)"
     ],
     "deny": [],
     "ask": []
