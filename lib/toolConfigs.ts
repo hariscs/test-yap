@@ -64,8 +64,8 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
     primaryColor: '#8B5CF6',
     accentColor: '#3B82F6',
 
-    heroTitle: 'Chat with Your PDFs Using AI',
-    heroSubtitle: 'Upload any PDF and start asking questions. Get instant answers powered by advanced AI.',
+    heroTitle: 'Chat with PDFs Using AI',
+    heroSubtitle: 'Chat with any PDF and get instant summaries and answers with our AI PDF summarizer',
     uploadButtonText: 'Choose PDF File',
     uploadPlaceholder: 'Drop your PDF here or click to browse',
     chatPlaceholder: 'Ask anything about your PDF...',
@@ -153,8 +153,8 @@ Answer in 2-3 sentences max. Be direct.`,
     primaryColor: '#0F172A',
     accentColor: '#1E40AF',
 
-    heroTitle: 'Analyze Legal Documents and Chat with Contracts',
-    heroSubtitle: 'Upload contracts, agreements, or legal documents. Get instant analysis, then chat to ask about specific clauses, terms, and obligations.',
+    heroTitle: 'Legal Documents Analysis and Chat with legal Contracts',
+    heroSubtitle: 'Upload legal documents for instant analysis and summaries chat with AI about key clauses and obligations.',
     uploadButtonText: 'Upload Legal Document',
     uploadPlaceholder: 'Drop your contract or legal PDF here',
     chatPlaceholder: 'Ask about clauses, terms, obligations...',
@@ -251,9 +251,9 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
       responseGuidelines: 'Provide precise, professional answers in 2-3 sentences. Focus on specific clauses and legal terms.',
     },
 
-    metaTitle: 'Legal Clause Finder - AI-Powered Contract Analysis | YapPDF',
-    metaDescription: 'Find specific clauses in legal documents instantly. AI analyzes contracts, identifies terms, and explains obligations in plain English. Free tool for legal professionals.',
-    metaKeywords: 'legal clause finder, contract analyzer, legal document AI, clause search, contract review, legal tech, AI contract analysis',
+    metaTitle: 'Summarize legal documents - AI-Powered Contract Analysis | YapPDF',
+    metaDescription: 'Find specific clauses in legal documents instantly. AI analyzes contracts,  Summarize legal documents,identifies terms, and explains obligations in plain English. Free tool for legal professionals.',
+    metaKeywords: 'legal clause finder,free legal advice,legal contract review, legal document AI, clause search, legal tech, AI contract analysis',
   },
 
   // Medical Document Analyzer (medical.yappdf.ai)
@@ -269,7 +269,7 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
     accentColor: '#059669',
 
     heroTitle: 'Understand Medical Documents and Chat with Your Health Reports',
-    heroSubtitle: 'Upload lab results, medical reports, or health documents. Get instant analysis in plain language, then chat to ask specific questions about your results.',
+    heroSubtitle: 'Upload lab results, AI medical report Summaries, Chat with medical documents and ask specific questions about your results.',
     uploadButtonText: 'Upload Medical Document',
     uploadPlaceholder: 'Drop your medical report or lab results here',
     chatPlaceholder: 'Ask about symptoms, diagnoses, test results...',
@@ -369,8 +369,8 @@ CRITICAL: This is educational information only, NOT medical advice. Users should
     },
 
     metaTitle: 'Medical Document Analyzer - Understand Lab Results & Medical Reports | YapPDF',
-    metaDescription: 'Use our AI-powered medical document analyzer to understand your medical reports instantly. Translate medical jargon, explain test results, and highlight key findings in plain language. Free tool for patients.',
-    metaKeywords: 'medical document analyzer, lab results interpreter, medical report AI, health document reader, medical jargon translator, patient education tool',
+    metaDescription: 'Use our AI-powered medical document analyzer to understand your medical reports instantly. Translate medical jargon, Summaries medical report, and highlight key findings in plain language. Free tool for patients.',
+    metaKeywords: 'medical document analyzer, ai medical records summary, medical report analyzer, health document reader, patient education tool',
   },
 
   // Finance Document Analyzer (finance.yappdf.ai)
@@ -386,7 +386,7 @@ CRITICAL: This is educational information only, NOT medical advice. Users should
     accentColor: '#10B981',
 
     heroTitle: 'Analyze Financial Documents with AI',
-    heroSubtitle: 'Upload bank statements, tax documents, or invoices. Get instant expense categorization, summaries, and anomaly detection.',
+    heroSubtitle: 'Chat with finance documents tax documents, or invoices. Get instant expense categorization, summaries, and chat with AI',
     uploadButtonText: 'Upload Financial Document',
     uploadPlaceholder: 'Drop your bank statement, invoice, or tax document here',
     chatPlaceholder: 'Ask about expenses, transactions, patterns...',
@@ -497,7 +497,7 @@ CRITICAL: This is document analysis only, NOT financial advice. Users should con
 
     metaTitle: 'Finance Document Analyzer - Bank Statements, Invoices & Tax Documents | YapPDF',
     metaDescription: 'Use our AI-powered finance document analyzer to upload bank statements, invoices, or tax documents for instant expense categorization, summaries, and anomaly detection. Free and secure.',
-    metaKeywords: 'bank statement analyzer, invoice reader, tax document AI, expense categorization, financial document analysis, receipt analyzer, spending tracker',
+    metaKeywords: 'bank statement analyzer, invoice reader, tax document AI, expense categorization, financial document analysis, finance ai tool,',
   },
 
   // Resume Optimizer (resume.yappdf.ai)
@@ -511,9 +511,9 @@ CRITICAL: This is document analysis only, NOT financial advice. Users should con
     agentName: 'Resume AI',
     primaryColor: '#7C3AED',
     accentColor: '#8B5CF6',
+heroTitle: 'Chat with AI to Optimize Your Resume for ATS',
+heroSubtitle: 'Upload your resume and chat with our resume AI to get keyword matching, ATS optimization tips, formatting suggestions, and job-fit scores.',
 
-    heroTitle: 'Optimize Your Resume with AI',
-    heroSubtitle: 'Upload your resume or CV to get keyword matching, formatting suggestions, and job-fit scores. Make your application stand out.',
     uploadButtonText: 'Upload Resume',
     uploadPlaceholder: 'Drop your resume or CV PDF here',
     chatPlaceholder: 'Ask about keywords, formatting, improvements...',
@@ -626,7 +626,7 @@ IMPORTANT: This is resume optimization guidance, not career counseling. Users sh
 
     metaTitle: 'Resume Optimizer - AI-Powered Resume Analysis & ATS Optimization | YapPDF',
     metaDescription: 'Use our AI-powered resume optimizer to improve your CV with keyword matching, formatting suggestions, and job-fit scores. Make your resume ATS-friendly and stand out to recruiters. Free tool.',
-    metaKeywords: 'resume optimizer, CV analyzer, ATS optimization, resume keywords, resume formatting, job-fit score, resume checker, career tool',
+    metaKeywords: 'resume optimizer, chat with resume, ATS optimization, resume keywords, optimize resume for ATS, job-fit score, resume checker, career tool',
   },
 
   // Property Document Analyzer (property.yappdf.ai)
@@ -642,7 +642,7 @@ IMPORTANT: This is resume optimization guidance, not career counseling. Users sh
     accentColor: '#06B6D4',
 
     heroTitle: 'Analyze Real Estate Documents with AI',
-    heroSubtitle: 'Upload property deeds, lease agreements, or real estate contracts. Get instant owner details, term summaries, and risk clause identification.',
+    heroSubtitle: 'Upload property deeds and real estate contracts to chat with PDF documents and get instant summaries, owner details, and risk clause insights.',
     uploadButtonText: 'Upload Property Document',
     uploadPlaceholder: 'Drop your deed, lease, or contract PDF here',
     chatPlaceholder: 'Ask about terms, clauses, obligations...',
@@ -756,7 +756,7 @@ CRITICAL: This is document analysis only, NOT legal advice or real estate counse
 
     metaTitle: 'Property Document Analyzer - Real Estate Deeds, Leases & Contracts | YapPDF',
     metaDescription: 'Use our AI-powered property document analyzer to upload deeds, lease agreements, or real estate contracts and instantly extract owner details, term summaries, and risk clauses. Free and secure.',
-    metaKeywords: 'property deed analyzer, lease agreement reader, real estate contract AI, property document analysis, deed reader, lease analyzer, real estate AI tool',
+    metaKeywords: 'property deed analyzer, lease agreement reader, real estate contract AI, property document analysis, ai tool for real estate,chat with pdf, real estate ai tool',
   },
 
   // Insurance Document Analyzer (insurance.yappdf.ai)
@@ -771,8 +771,8 @@ CRITICAL: This is document analysis only, NOT legal advice or real estate counse
     primaryColor: '#DC2626',
     accentColor: '#EF4444',
 
-    heroTitle: 'Analyze Insurance Policies with AI',
-    heroSubtitle: 'Upload insurance policies or claim forms. Get instant coverage highlights, exclusion identification, and claim eligibility analysis.',
+    heroTitle: 'Analyze and Chat with Insurance Policies Using AI',
+    heroSubtitle: 'Upload insurance policies or claim forms to chat with documents and PDFs using AI. Get instant coverage highlights, exclusion detection, and claim eligibility analysis.',
     uploadButtonText: 'Upload Insurance Document',
     uploadPlaceholder: 'Drop your insurance policy or claim form PDF here',
     chatPlaceholder: 'Ask about coverage, exclusions, claims...',
@@ -888,7 +888,7 @@ CRITICAL: This is document analysis only, NOT insurance advice or claim counseli
 
     metaTitle: 'Insurance Document Analyzer - Parse Policies & Claim Forms | YapPDF',
     metaDescription: 'Use our AI-powered insurance document analyzer to upload health, auto, home, or life insurance policies and instantly get coverage highlights, exclusion detection, and claim eligibility analysis. Free tool.',
-    metaKeywords: 'insurance policy analyzer, insurance document reader, claim form parser, coverage analyzer, insurance AI tool, policy decoder, insurance helper',
+    metaKeywords: 'insurance policy analyzer,AI insurance document reader, claim form parser, coverage analyzer, insurance AI tool, policy decoder, helper insurance',
   },
 
   // Education Document Analyzer (education.yappdf.ai)
@@ -903,8 +903,8 @@ CRITICAL: This is document analysis only, NOT insurance advice or claim counseli
     primaryColor: '#7C3AED',
     accentColor: '#A855F7',
 
-    heroTitle: 'Analyze Academic Documents with AI',
-    heroSubtitle: 'Upload transcripts, certificates, or research papers. Get instant summaries, plagiarism detection, and grade analysis.',
+    heroTitle: 'Chat with Any Academic PDF Using AI',
+    heroSubtitle: 'Upload transcripts, certificates, or research papers to chat with documents and PDFs locally. Get instant summaries, plagiarism checks, and academic insights with our PDF AI.',
     uploadButtonText: 'Upload Academic Document',
     uploadPlaceholder: 'Drop your transcript, certificate, or research PDF here',
     chatPlaceholder: 'Ask about grades, credits, research findings...',
@@ -1022,7 +1022,7 @@ CRITICAL: This is document analysis only, NOT academic counseling or plagiarism 
 
     metaTitle: 'Education Document Analyzer - Transcripts, Research & Certificates | YapPDF',
     metaDescription: 'Use our AI-powered education document analyzer to upload transcripts, certificates, or research papers and get instant summaries, plagiarism checks, and grade mapping. Free for students.',
-    metaKeywords: 'transcript analyzer, academic document AI, research paper summarizer, plagiarism checker, GPA calculator, grade converter, education AI tool',
+    metaKeywords: 'transcript analyzer, academic document AI, research paper summarizer, plagiarism checker, GPA calculator with AI, grade converter, education AI tool',
   },
 
   // Business Document Analyzer (business.yappdf.ai)
@@ -1037,8 +1037,8 @@ CRITICAL: This is document analysis only, NOT academic counseling or plagiarism 
     primaryColor: '#1E40AF',
     accentColor: '#3B82F6',
 
-    heroTitle: 'Analyze Business Documents with AI',
-    heroSubtitle: 'Upload business reports, proposals, or audit PDFs. Get instant KPI extraction, tone analysis, and action point identification.',
+    heroTitle: 'AI Business Document Analyzer, Chat with Business Documents',
+    heroSubtitle: 'Upload business reports, proposals, or audit PDFs. Get instant KPI extraction, tone analysis, and Chat with Business Documents.',
     uploadButtonText: 'Upload Business Document',
     uploadPlaceholder: 'Drop your business report, proposal, or audit PDF here',
     chatPlaceholder: 'Ask about KPIs, metrics, action items...',
@@ -1155,8 +1155,8 @@ CRITICAL: This is document analysis only, NOT business consulting or strategic a
     },
 
     metaTitle: 'Business Document Analyzer - Reports, Proposals & Audits | YapPDF',
-    metaDescription: 'Analyze business documents with AI. Upload reports, proposals, or audits for instant KPI extraction, tone analysis, and action point identification. Free tool.',
-    metaKeywords: 'business document analyzer, KPI extractor, business report AI, proposal analyzer, audit reader, business metrics, action items, business AI tool',
+    metaDescription: 'Analyze business documents with AI. Upload reports, proposals, or audits for instant KPI extraction, tone analysis, and action point identification. AI business documents analyzer tool.',
+    metaKeywords: 'business document analyzer, KPI extractor, business report AI, proposal analyzer, ai business chat, ai business documents analysis, business AI tool',
   },
 
   // Invoice Data Extractor (invoice.yappdf.ai)
@@ -1171,8 +1171,8 @@ CRITICAL: This is document analysis only, NOT business consulting or strategic a
     primaryColor: '#059669',
     accentColor: '#10B981',
 
-    heroTitle: 'Extract Invoice Data with AI',
-    heroSubtitle: 'Upload invoices or receipts. Get instant vendor, amount, date, and tax extraction with Excel-ready formatting.',
+    heroTitle: 'Extract Invoice Data and Chat with PDFs Using AI',
+    heroSubtitle: 'Upload invoices or receipts to extract key details and chat with invoice PDFs using AI. Get instant vendor, amount, date, and tax data with Excel-ready formatting.',
     uploadButtonText: 'Upload Invoice',
     uploadPlaceholder: 'Drop your invoice or receipt PDF here',
     chatPlaceholder: 'Ask about vendor, amounts, dates, taxes...',
@@ -1292,7 +1292,7 @@ CRITICAL: This is data extraction only, NOT accounting advice. Users should veri
 
     metaTitle: 'Invoice Data Extractor - Extract Invoice & Receipt Data | YapPDF',
     metaDescription: 'Use our AI-powered invoice data extractor to upload invoices or receipts and instantly extract vendor, amount, date, and tax details. Get Excel-ready formatted output. Free tool.',
-    metaKeywords: 'invoice data extractor, receipt parser, invoice OCR, invoice scanner, data extraction, Excel invoice, accounting automation, invoice AI',
+    metaKeywords: 'invoice data extractor, receipt parser, invoice OCR, pdf ai summarizer, data extraction, Excel invoice, accounting automation, ai invoice data capture',
   },
 
   // Compliance Document Analyzer (compliance.yappdf.ai)
@@ -1307,8 +1307,8 @@ CRITICAL: This is data extraction only, NOT accounting advice. Users should veri
     primaryColor: '#7C2D12',
     accentColor: '#EA580C',
 
-    heroTitle: 'Analyze Compliance Documents with AI',
-    heroSubtitle: 'Upload policy documents, audits, or regulatory PDFs. Get instant clause detection, compliance summaries, and review recommendations.',
+    heroTitle: 'Analyze and Chat with Compliance Documents Using AI',
+    heroSubtitle: 'Upload policy documents, audits, or regulatory PDFs to chat with documents and PDFs using AI. Get instant clause detection, compliance summaries, and review recommendations.',
     uploadButtonText: 'Upload Compliance Document',
     uploadPlaceholder: 'Drop your policy, audit, or regulatory PDF here',
     chatPlaceholder: 'Ask about GDPR, HIPAA, ISO, SOC2, clauses...',
@@ -1427,7 +1427,7 @@ CRITICAL: This is document analysis only, NOT legal advice or compliance certifi
 
     metaTitle: 'Compliance Document Analyzer - GDPR, HIPAA, ISO, SOC2 Analysis | YapPDF',
     metaDescription: 'Use our AI-powered compliance document analyzer to upload policies, audits, or regulatory PDFs and instantly detect clauses, get compliance summaries, and receive review recommendations. Free tool.',
-    metaKeywords: 'compliance analyzer, GDPR checker, HIPAA compliance, ISO 27001, SOC2 audit, policy review, regulatory analysis, compliance AI tool',
+    metaKeywords: 'compliance analyzer, GDPR checker, HIPAA compliance, ISO 27001, SOC2 audit, policy review, regulatory analysis, compliance AI tool, PDF ai summarizer',
   },
 };
 
