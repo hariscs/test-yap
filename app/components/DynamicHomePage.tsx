@@ -553,7 +553,7 @@ export default function DynamicHomePage() {
                   Why Choose {toolConfig.name}?
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  With advanced artificial intelligence, you can get the most useful information from your PDF files in the shortest amount of time.
+                  With advanced artificial intelligence, you can get the most data driven insights from your PDF files.
                 </p>
               </div>
 
@@ -588,11 +588,11 @@ export default function DynamicHomePage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                 <div>
                   <div className="text-3xl md:text-4xl font-bold mb-1">100%</div>
-                  <div className="text-purple-100 text-sm">Free to Use</div>
+                  <div className="text-purple-100 text-sm">Completely Free</div>
                 </div>
                 <div>
                   <div className="text-3xl md:text-4xl font-bold mb-1">10+</div>
-                  <div className="text-purple-100 text-sm">Specialized Tools</div>
+                  <div className="text-purple-100 text-sm">AI Tools</div>
                 </div>
                 <div>
                   <div className="text-3xl md:text-4xl font-bold mb-1">256-bit</div>
@@ -628,7 +628,7 @@ export default function DynamicHomePage() {
                   How YapPDF.ai Works
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  YapPDF.ai is a free tool that runs in your web browser and changes how you work with PDF files. Just upload your PDF and ask questions in plain English.
+                  YapPDF.ai is a free AI tool that runs in your web browser and changes how you work with PDF files. Just upload your PDF and ask questions in plain English.
                 </p>
               </div>
 
@@ -638,22 +638,22 @@ export default function DynamicHomePage() {
                   <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-lg flex items-center justify-center flex-shrink-0">1</div>
                     <div>
-                      <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>Upload Your PDF</h4>
-                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Drag and drop your file or click to browse. The system accepts PDFs up to 2MB with a maximum of 3 pages for the free tier.</p>
+                      <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>Upload PDF</h4>
+                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Drag and drop your pdf file or click to browse. Upload PDFs up to 2MB and 3 pages with our free tier.</p>
                     </div>
                   </div>
                   <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-lg flex items-center justify-center flex-shrink-0">2</div>
                     <div>
                       <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>AI Processing</h4>
-                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>The AI reads and analyzes your document, including text extraction, structure recognition, and context mapping.</p>
+                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>The AI analyzes your document, including text,  extraction and semantic mapping.</p>
                     </div>
                   </div>
                   <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-lg flex items-center justify-center flex-shrink-0">3</div>
                     <div>
                       <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>Ask Questions</h4>
-                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Enter the chat interface and ask any question. The AI responds with relevant information from your PDF with references.</p>
+                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Enter the chat interface and ask any question. The AI answers with relevant information from your PDF with references.</p>
                     </div>
                   </div>
                 </div>
@@ -717,10 +717,10 @@ export default function DynamicHomePage() {
                   10+ Specialized Tools
                 </span>
                 <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-6" style={{ color: COLORS.textPrimary }}>
-                  Tools for Every Document Type
+                 Free AI Tools for Every Document Type
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Each tool is optimized with domain-specific knowledge to provide more relevant and accurate assistance for that document category.
+                  Each tool is optimized with domain-specific knowledge to provide more relevant and AI assistance for that document category.
                 </p>
               </div>
 
@@ -781,7 +781,7 @@ export default function DynamicHomePage() {
                   Privacy and Security
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Your documents are processed securely and never stored permanently. We prioritize your privacy at every step.
+                  Your documents are processed securely and never stored permanently.
                 </p>
               </div>
 
@@ -790,9 +790,9 @@ export default function DynamicHomePage() {
                 <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {[
-                      'Files processed in your browser session only',
+                      'Documents processed in your browser session only',
                       'Not stored on servers after session ends',
-                      'Encrypted connections protect data transmission',
+                      'Encrypted connections secure data transmission',
                       'Content never shared, sold, or used for training',
                       'Each session isolated from other users',
                       'Data automatically cleared when session ends',
@@ -827,7 +827,7 @@ export default function DynamicHomePage() {
                   Practical Use Cases
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  See how people use YapPDF.ai to save time and get better insights from their documents every day.
+                  See how people use YapPDF.ai to save time and and extract insights from PDFs.
                 </p>
               </div>
 
@@ -835,7 +835,7 @@ export default function DynamicHomePage() {
               <div className="lg:w-7/12">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
-                    { title: 'Research Analysis', desc: 'A student uploads a 50-page research paper and asks "What is the main thesis?" to prepare for class.' },
+                    { title: 'Research Analysis', desc: 'A student uploads a research paper and asks "What is the main thesis?" to quickly understand key insights to prepare for class.' },
                     { title: 'Contract Review', desc: 'A business owner uploads a vendor contract and asks about payment terms and cancellation policy.' },
                     { title: 'Medical Understanding', desc: 'A patient uploads lab results and asks questions in plain language to understand the numbers.' },
                     { title: 'Resume Optimization', desc: 'A job seeker uploads their resume and receives actionable feedback on missing keywords.' },

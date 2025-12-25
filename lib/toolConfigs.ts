@@ -73,8 +73,8 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
     features: [
       {
         icon: 'lightning',
-        title: 'Instant Analysis',
-        description: 'Get a complete summary and key insights in seconds',
+        title: 'Summarize PDF',
+        description: 'Get a complete AI summary and key insights in seconds',
       },
       {
         icon: 'chat',
@@ -83,13 +83,13 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
       },
       {
         icon: 'brain',
-        title: 'Smart Context',
-        description: 'AI understands your document\'s full context',
+        title: 'AI Context',
+        description: 'AI understands your document\'s full context with document analysis',
       },
       {
         icon: 'shield',
         title: '100% Secure',
-        description: 'Your documents are processed securely and privately',
+        description: 'Your documents are processed securely',
       },
     ],
 
