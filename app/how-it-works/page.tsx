@@ -20,7 +20,7 @@ export default function HowItWorks() {
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-gray-200 shadow-sm mb-6">
                         <Sparkles className="w-4 h-4" style={{ color: COLORS.accent }} />
                         <span className="text-sm font-bold uppercase tracking-wider" style={{ color: COLORS.accent }}>
-                            How It Works
+                            How IT Works
                         </span>
                     </div>
 
@@ -132,7 +132,7 @@ export default function HowItWorks() {
                     <div className="inline-block p-8 sm:p-10 rounded-2xl shadow-2xl bg-gradient-to-r from-purple-600 to-blue-600">
                         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-display">Ready to Get Started?</h2>
                         <p className="text-lg text-white/90 mb-6">
-                            Try {toolConfig.name} now and experience AI-powered document analysis
+                            Try {toolConfig.name} now and start chatting with your document for free.
                         </p>
                         <Link
                             href="/"

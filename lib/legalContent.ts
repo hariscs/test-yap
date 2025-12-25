@@ -140,7 +140,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     howItWorks: {
-      introduction: "YapPDF.ai uses advanced AI to analyze your PDFs and answer questions. Here's how it works:",
+      introduction: "YapPDF.ai lets you upload a PDF and chat with it to get summaries, answers, and key insights in seconds.",
       steps: [
         {
           number: 1,
@@ -156,19 +156,19 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
         {
           number: 3,
-          title: "AI Analysis",
+          title: "AI Analyzes Your PDF",
           description: "Our AI (Claude 3.5 Haiku) reads your document, generates a summary, extracts key points, and creates suggested questions.",
           icon: "",
         },
         {
           number: 4,
-          title: "Ask Questions",
-          description: "Chat with your PDF! Ask anything about the content. Get instant, intelligent answers in plain English.",
+          title: "Chat With Your PDF",
+          description: "Ask anything about the content. Get instant, accurate answers in plain English.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Anthropic's Claude 3.5 Haiku model for AI processing. PDFs are extracted using PDF.js in your browser. Text is sent securely to Claude's API for analysis. Results are cached for 60 minutes for faster responses.",
-      security: "Your PDFs are processed securely and never permanently stored. We use Google Firebase for authentication. All data transmission is encrypted using HTTPS. We follow industry best practices for data security.",
+      technicalDetails: "We use Anthropic's Claude 3.5 Haiku model for AI processing. PDFs are extracted using PDF.js in your browser. Text is sent securely to Claude's API for analysis. Results are cached for 60 minutes for quickly responses.",
+      security: "Your PDFs are securely handled and never permanently stored. We use Google Firebase for authentication. All data transmission is encrypted using HTTPS. We follow industry best practices for data security.",
       limitations: "Free tier: 1 PDF per day (resets at midnight UTC), 2MB max file size, 3 pages max, text-based PDFs only (no scanned images). AI may make mistakes - always verify important information.",
     },
 
@@ -196,24 +196,26 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "Chat with Your PDFs Like Never Before",
-      mission: "Making every PDF document instantly understandable through AI.",
-      whatWeDo: "We use cutting-edge AI to analyze your PDFs and provide instant answers. Upload any document, ask questions in plain English, and get accurate insights in seconds.",
-      whyWeExist: "Reading through long PDFs is time-consuming and tedious. We built this tool so you can quickly find the information you need, understand complex documents, and save hours of reading time.",
+      introduction: "Chat With AI Tool, Summarize, and Analyze PDF Documents",
+      mission: "Helping users turn complex PDF files into clear answers using AI.",
+      whatWeDo: "YapPDF.ai lets you upload any PDF and interact with it using AI. Ask questions in plain English, generate instant summaries, and extract key information from documents like reports, contracts, and research papers  all in seconds and without signups.",
+      whyWeExist: "Reading through long PDFs is time-consuming and tedious. We built YapPDF.ai to remove the need for manual searching by letting you chat directly with your documents and get precise answers instantly.",
       whoItsFor: [
-        "Students analyzing research papers and textbooks",
-        "Professionals reviewing contracts and reports",
-        "Researchers exploring academic literature",
-        "Anyone who needs to quickly understand PDF documents",
+        "Students summarizing textbooks and research PDFs",
+        "Professionals reviewing reports, proposals, and contracts faster",
+        "Researchers extracting insights from academic papers",
+        "Educators preparing notes from PDF documents",
+        "Anyone who wants quick answers from PDF files",
       ],
       features: [
-        "Instant AI-powered document summaries",
+        "Instant AI-generated document summaries",
         "Interactive Q&A with your PDFs",
-        "Key insights extraction",
+        "Extract key points  and important data from PDFs",
         "100% free with daily usage limits",
+        "No signup required to get started",
         "Secure and private document processing",
       ],
-      commitment: "We are committed to providing a free, accessible, and privacy-focused PDF analysis tool. Your documents are processed securely and never permanently stored. We believe in making AI technology available to everyone, regardless of their budget.",
+      commitment: "We are committed to providing a free, simple, and privacy-focused AI PDF chat tool. Your documents are processed securely and never permanently stored.  Our goal is to make AI-powered PDF analysis accessible to everyone, without barriers or hidden costs.",
     },
   },
 
@@ -333,8 +335,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
 
     about: {
       introduction: "Understand Legal Documents in Seconds",
-      mission: "Making legal documents accessible to everyone through AI-powered analysis.",
-      whatWeDo: "We use advanced AI to analyze legal PDFs, extract key clauses, and explain complex legal language in plain English. Upload any contract or agreement and get instant insights.",
+      mission: "Making complex legal documents easy to understand for everyone.",
+      whatWeDo: "Upload a legal PDF to extract clauses and get plain-English explanations of contracts and agreements.",
       whyWeExist: "Legal documents are complex and time-consuming to review. We built this tool so you can quickly understand obligations, identify red flags, and make informed decisions without spending hours on dense legal text.",
       whoItsFor: [
         "Legal professionals reviewing contracts quickly",
@@ -345,13 +347,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       ],
       features: [
         "AI-powered legal document analysis",
-        "Clause identification and extraction",
+        "Automatic clause identification and extraction",
         "Plain English explanations of legal terms",
-        "Key obligations and deadlines highlighting",
-        "100% free with daily usage limits",
-        "Secure processing - documents never stored permanently",
+        "Highlights key obligations, risks, and deadlines",
+        "100% free to use with daily limits",
+        "Secure handling - documents are never permanently stored",
       ],
-      commitment: "We are committed to making legal document analysis accessible and affordable. However, this tool is NOT a substitute for professional legal advice. Always consult with a licensed attorney for important legal matters. We prioritize your privacy - legal documents are processed in real-time and immediately discarded.",
+      commitment: "We are committed to making legal document analysis accessible and affordable for everyone. However, Legal Clause Finder is not a substitute for professional legal advice. Always consult with a licensed attorney for important legal matters. Your privacy is our priority - legal documents are processed securely in real-time.",
     },
   },
 

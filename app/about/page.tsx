@@ -76,7 +76,7 @@ export default function About() {
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl sm:text-4xl font-bold mb-4 font-display" style={{ color: COLORS.textPrimary }}>
-                            Why We Built This
+                            Why We Built YapPDF.ai
                         </h2>
                         <div className="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full"></div>
                     </div>
@@ -150,10 +150,10 @@ export default function About() {
             <section className="py-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto text-center">
                     <h2 className="text-3xl sm:text-4xl font-bold mb-6 font-display" style={{ color: COLORS.textPrimary }}>
-                        Ready to get started?
+                        Ready to chat with your PDFs and extract answers in seconds?
                     </h2>
                     <p className="text-lg mb-8" style={{ color: COLORS.textSecondary }}>
-                        Upload your first document and experience the power of AI analysis.
+                        Upload your PDF now and try YapPDF.ai for free.
                     </p>
                     <Link
                         href="/"
