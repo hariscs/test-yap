@@ -49,7 +49,8 @@ export const metadata: Metadata = {
   creator: SITE_CONFIG.name,
   publisher: SITE_CONFIG.name,
   icons: {
-   icon: '/favicon.ico',
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico', 
     apple: '/apple-icon.png',
   },
   robots: {
@@ -128,6 +129,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
+         <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
