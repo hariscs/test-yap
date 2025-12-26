@@ -150,18 +150,12 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
         {
           number: 2,
-          title: "AI Analysis",
-          description: "Our AI reads your document, generates a summary, extracts key points, and creates suggested questions.",
-          icon: "",
-        },
-        {
-          number: 3,
           title: "AI Analyzes Your PDF",
           description: "Our AI (Claude 3.5 Haiku) reads your document, generates a summary, extracts key points, and creates suggested questions.",
           icon: "",
         },
         {
-          number: 4,
+          number: 3,
           title: "Chat With Your PDF",
           description: "Ask anything about the content. Get instant, accurate answers in plain English.",
           icon: "",
@@ -237,7 +231,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate service updates relevant to legal professionals",
         "To improve our legal document analysis capabilities",
       ],
-      dataStorage: "Your legal documents are processed in real-time and NEVER stored on our servers. We understand attorney-client privilege and confidentiality. Document content is immediately discarded after analysis. Only file names and timestamps are logged for usage tracking.",
+      dataStorage: "Your legal documents are processed in real-time and never stored on our servers. We understand attorney-client privilege and confidentiality. Document content is immediately discarded after analysis. Only file names and timestamps are logged for usage tracking.",
       dataSharing: "We DO NOT share your legal documents with anyone. Documents are processed using Anthropic's Claude API under strict confidentiality terms. We do not use your documents to train AI models. Your client confidentiality is paramount.",
       userRights: [
         "Access your data: Request a copy of usage logs (no document content stored)",
@@ -300,7 +294,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "Uses Groq's LLaMA model with legal-specific prompts. Documents processed in-memory only. No disk storage. All communication encrypted (HTTPS).",
-      security: "Legal documents are NEVER stored permanently. Processed in real-time and immediately discarded. Your confidential documents remain confidential. Zero-storage policy for document content.",
+      security: "Legal documents are never stored permanently. Processed in real-time and immediately discarded. Your confidential documents remain confidential. Zero-storage policy for document content.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. AI is NOT a lawyer. Always verify analysis with legal counsel. Not a substitute for professional legal review.",
     },
 
@@ -370,7 +364,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To analyze aggregate usage patterns (anonymized)",
       ],
       dataStorage: "CRITICAL: We do NOT store your medical documents. They are processed in real-time and immediately discarded. Only metadata (file name, size, analysis timestamp) is logged. Your actual medical information never touches our servers permanently.",
-      dataSharing: "We NEVER share your medical documents with third parties. Your health information is processed solely for providing the analysis service and is immediately deleted. We do not sell, rent, or share your medical data with anyone.",
+      dataSharing: "We never share your medical documents with third parties. Your health information is processed solely for providing the analysis service and is immediately deleted. We do not sell, rent, or share your medical data with anyone.",
       userRights: [
         "Access your profile data and usage history",
         "Delete your account and all associated metadata",
@@ -405,7 +399,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       ],
       intellectualProperty: "The AI analysis and insights generated are provided for your personal, non-commercial use. You retain rights to your uploaded documents. We claim no ownership of your medical information.",
       limitationOfLiability: "CRITICAL MEDICAL DISCLAIMER: This service is NOT a substitute for professional medical advice, diagnosis, or treatment. We are NOT liable for any medical decisions made based on our analysis. ALWAYS consult qualified healthcare professionals. Our liability is limited to the amount you paid for the service (which is $0 for free users).",
-      disclaimer: "This service is provided 'as is' without warranties. We do not guarantee medical accuracy. AI analysis may contain errors or misinterpretations. NEVER rely solely on this tool for health decisions. For serious medical concerns, consult licensed healthcare providers immediately.",
+      disclaimer: "This service is provided 'as is' without warranties. We do not guarantee medical accuracy. AI analysis may contain errors or misinterpretations. never rely solely on this tool for health decisions. For serious medical concerns, consult licensed healthcare providers immediately.",
       termination: "We reserve the right to terminate access for users who: (1) violate terms, (2) exceed usage limits, (3) attempt to misuse the service, or (4) use the service for prohibited purposes. You may delete your account at any time.",
       governingLaw: "These terms are governed by United States law. HIPAA Notice: While we handle health information securely, we are NOT a covered entity under HIPAA. This service does not create a patient-provider relationship.",
       changes: "We may update these terms with 30 days notice. Continued use after changes constitutes acceptance. For medical documents, we will notify users of any changes affecting health data handling.",
@@ -442,7 +436,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       introduction: "MEDICAL DISCLAIMER: Medical Document Analyzer is an educational tool for understanding medical documents. It is NOT medical advice, diagnosis, or treatment.",
       noWarranty: "This service is provided WITHOUT ANY WARRANTY regarding medical accuracy. We do not guarantee that AI interpretations are medically correct or complete. Healthcare is complex - AI analysis may miss critical details.",
       accuracyLimitation: "While we strive for accuracy, AI analysis of medical documents may contain errors, misinterpretations, or incomplete information. Medical terminology is complex and context-dependent. Always verify with qualified healthcare professionals.",
-      professionalAdviceWarning: "CRITICAL: This tool does NOT replace consultation with licensed healthcare providers. NEVER make medical decisions based solely on this analysis. For diagnoses, treatment, or medical advice, consult doctors, nurses, or other qualified healthcare professionals. In emergencies, call 911 immediately.",
+      professionalAdviceWarning: "CRITICAL: This tool does NOT replace consultation with licensed healthcare providers. never make medical decisions based solely on this analysis. For diagnoses, treatment, or medical advice, consult doctors, nurses, or other qualified healthcare professionals. In emergencies, call 911 immediately.",
       liabilityLimitation: "We are NOT liable for medical decisions, diagnoses, or outcomes based on our analysis. You assume all risks associated with using this educational tool. Our total liability is limited to $0 (the cost of the free service).",
       externalLinks: "We may provide educational links about medical conditions. These are for information only and do not constitute medical recommendations. Consult healthcare providers before acting on any medical information.",
     },
@@ -462,10 +456,10 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "Understand Your Medical Documents",
-      mission: "Making medical information accessible to patients through AI-powered analysis and plain language translation.",
-      whatWeDo: "We use advanced AI to analyze medical PDFs, translate medical jargon into everyday language, and help patients understand their lab results, imaging reports, and health documents.",
-      whyWeExist: "Medical reports are filled with complex terminology that patients struggle to understand. We built this tool so you can quickly grasp your health information, prepare informed questions for your doctor, and feel more empowered in your healthcare journey.",
+      introduction: "AI Tool to Analyze and Explain Medical PDF Documents",
+      mission: "To help patients understand medical PDF reports by using AI to analyze data and translate complex medical language into plain English.",
+      whatWeDo: "We use  AI to read medical PDFs files, extract key information, and translate complex medical terms into everyday language, so patients can better understand their lab results, imaging reports, and health documents.",
+      whyWeExist: "Medical reports are filled with complex terminology that patients struggle to understand. This platform helps you quickly grasp your health information, prepare informed questions for your doctor, and feel more empowered in your healthcare journey.",
       whoItsFor: [
         "Patients trying to understand their lab results and medical reports",
         "Family members helping loved ones navigate health documents",
@@ -474,14 +468,14 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Anyone who wants to better understand their health information",
       ],
       features: [
-        "AI-powered medical document analysis",
+        "AI-analysis medical document analysis",
         "Medical terminology translation to plain language",
-        "Key findings and abnormal values highlighting",
-        "Reference ranges and context for test results",
-        "100% free with daily usage limits",
-        "HIPAA-conscious processing - documents immediately deleted",
+        "Highlighting key findings and abnormal values",
+        "Reference ranges and explanations for test results",
+        "Free daily usage with clear limits",
+        "Privacy-first processing with immediate file deletion",
       ],
-      commitment: "We are committed to patient education and health literacy. However, this tool is NOT a substitute for professional medical advice. ALWAYS consult qualified healthcare providers for medical decisions. In emergencies, call 911 immediately. We prioritize your privacy - medical documents are processed in real-time and immediately discarded to protect your health information.",
+      commitment: "We are committed to improving patient education and health literacy. However, this tool is not a substitute for professional medical advice. Always consult qualified healthcare providers for medical decisions. We prioritize your privacy - medical documents are processed in real-time and immediately discarded to protect your health information.",
     },
   },
 
@@ -503,7 +497,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "<strong>IMPORTANT:</strong> Your financial document content is <strong>NEVER stored</strong>. Documents are processed in real-time and immediately discarded after analysis. We only store metadata (file name, size, upload date) for usage tracking. All processing happens in encrypted memory.",
+      dataStorage: "<strong>IMPORTANT:</strong> Your financial document content is <strong>never stored</strong>. Documents are processed in real-time and immediately discarded after analysis. We only store metadata (file name, size, upload date) for usage tracking. All processing happens in encrypted memory.",
       dataSharing: "We <strong>never share, sell, or disclose</strong> your financial information to third parties. Your documents are processed by Anthropic's Claude API under strict data protection agreements. Anthropic does not train AI models on your data. We use Firebase for authentication only - no financial data touches Firebase.",
       userRights: [
         "Access your account data and usage history",
@@ -569,7 +563,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for financial document analysis. Documents are processed in encrypted memory and immediately deleted after analysis.",
-      security: "Your financial documents are transmitted via HTTPS encryption. Processing happens in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      security: "Your financial documents are transmitted via HTTPS encryption. Processing happens in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot access bank accounts, make financial recommendations, file taxes, or provide legal/accounting services. AI may make mistakes - always verify critical information with professionals.",
     },
 
@@ -598,8 +592,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "AI-powered analysis for bank statements, invoices, and tax documents.",
-      mission: "Our mission is to make financial document analysis accessible to everyone. Whether you're tracking personal expenses, managing business finances, or preparing for tax season, we provide free AI tools to help you understand your financial data.",
+      introduction: "AI Tool for analyzing bank statements, invoices, and tax documents.",
+      mission: "Our mission is to make financial document analysis accessible to everyone. From tracking personal expenses, managing business finances, or preparing for tax season, we provide free AI tools to help you understand your financial data.",
       whatWeDo: "We analyze financial documents using advanced AI (Claude 3.5 Haiku) to categorize expenses, summarize transactions, detect patterns, and identify anomalies. Our tools help you organize financial information, spot unusual activity, and prepare questions for your accountant or financial advisor.",
       whyWeExist: "Financial literacy starts with understanding your documents. Many people struggle to make sense of bank statements, invoices, and tax forms. We built this tool to bridge that gap - providing instant, clear analysis that empowers you to take control of your finances.",
       whoItsFor: [
@@ -611,15 +605,15 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Users looking to detect unauthorized transactions or fraud",
       ],
       features: [
-        "AI-powered financial document analysis",
+        "AI analysis of financial PDF documents",
         "Automatic expense categorization",
         "Transaction summaries and totals",
-        "Anomaly and unusual pattern detection",
+        "Unusual activity and anomaly detection",
         "Largest transaction highlighting",
         "100% free with daily usage limits",
-        "Bank-level security - documents immediately deleted after processing",
+        "Secure processing with immediate document deletion",
       ],
-      commitment: "We are committed to financial privacy and security. However, this tool is NOT a substitute for professional financial advice. ALWAYS consult certified financial advisors, CPAs, or tax professionals for financial decisions. We prioritize your security - financial documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
+      commitment: "We are committed to financial privacy and security. However, this tool is NOT a substitute for professional financial advice. Always consult certified financial advisors, CPAs, or tax professionals for financial decisions. We prioritize your security - financial documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
     },
   },
 
@@ -642,7 +636,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your resume content is NEVER permanently stored. Resumes are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
+      dataStorage: "Your resume content is never permanently stored. Resumes are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
       dataSharing: "We do NOT sell, rent, or share your resume data with third parties. Resume content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your resume content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no resume content).",
       userRights: [
         "Access your account data anytime",
@@ -711,7 +705,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for resume analysis and ATS optimization. The AI evaluates structure, keywords, formatting consistency, and professional presentation. Documents are immediately deleted after analysis.",
-      security: "Your resume is transmitted via HTTPS encryption and processed in secure, isolated memory. Resumes are NEVER stored on disk. After analysis, all resume content is immediately and permanently deleted.",
+      security: "Your resume is transmitted via HTTPS encryption and processed in secure, isolated memory. Resumes are never stored on disk. After analysis, all resume content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot guarantee job interviews, replace career counselors, or ensure ATS compatibility for all systems. AI may make mistakes - always verify suggestions.",
     },
 
@@ -740,7 +734,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "AI-powered resume analysis with keyword matching, formatting suggestions, and ATS optimization.",
+      introduction: "AI-powered resume analysis with keyword matching, formatting suggestions, and ATS compatibility checks.",
       mission: "Our mission is to help job seekers create better resumes that get past ATS systems and catch recruiters' attention. We believe everyone deserves access to professional resume feedback, regardless of budget.",
       whatWeDo: "We analyze resumes using advanced AI (Claude 3.5 Haiku) to identify keyword gaps, suggest formatting improvements, assess ATS compatibility, and provide actionable feedback. Our tools help you optimize your resume structure, quantify achievements, and tailor content for specific roles.",
       whyWeExist: "Many qualified candidates are filtered out by ATS systems before human recruiters ever see their resumes. Professional resume reviews are expensive and not accessible to everyone. We built this tool to democratize access to resume optimization - helping job seekers improve their applications and increase their chances of landing interviews.",
@@ -759,7 +753,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Achievement quantification recommendations",
         "Job-fit scoring and relevance assessment",
         "100% free with daily usage limits",
-        "Complete privacy - resumes immediately deleted after processing",
+        "Full privacy - resumes immediately deleted after processing",
       ],
       commitment: "We are committed to your privacy and career success. However, this tool is NOT a substitute for professional career counseling or recruiting services. Always research specific job requirements and tailor your resume accordingly. We prioritize your privacy - resumes are processed in real-time in encrypted memory and immediately discarded to protect your personal information.",
     },
@@ -784,7 +778,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your property document content is NEVER permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
+      dataStorage: "Your property document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
       dataSharing: "We do NOT sell, rent, or share your property documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your property document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
         "Access your account data anytime",
@@ -853,7 +847,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for real estate document analysis. The AI identifies parties, extracts property details, summarizes lease terms, and flags risk clauses. Documents are immediately deleted after analysis.",
-      security: "Your property documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      security: "Your property documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide legal advice, replace real estate attorneys, or assess property values. AI may make mistakes - always consult licensed professionals.",
     },
 
@@ -882,8 +876,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "AI-powered analysis for property deeds, lease agreements, and real estate contracts.",
-      mission: "Our mission is to make real estate document analysis accessible to everyone. Whether you're a tenant reviewing a lease, a buyer examining a deed, or a property owner analyzing contracts, we provide free AI tools to help you understand critical property documents.",
+      introduction: "AI Tool for analyzing property deeds, lease agreements, and real estate documents.",
+      mission: "Our mission is to make real estate document analysis simple, accurate, and accessible. Whether you're a tenant reviewing a lease, a buyer examining a deed, or a property owner analyzing contracts, we provide free AI tools to help you understand critical property documents.",
       whatWeDo: "We analyze property documents using advanced AI (Claude 3.5 Haiku) to extract owner details, summarize lease terms, identify financial obligations, and flag potential risk clauses. Our tools help you understand complex real estate language and prepare informed questions for your attorney or agent.",
       whyWeExist: "Real estate documents are often dense, confusing, and filled with legal jargon. Many people sign leases or purchase agreements without fully understanding the terms. We built this tool to empower property buyers, renters, and owners to understand their documents before making critical decisions.",
       whoItsFor: [
@@ -895,7 +889,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "People who want to understand property obligations and rights",
       ],
       features: [
-        "AI-powered property document analysis",
+        "AI analysis of property PDF documents",
         "Automatic owner and party extraction",
         "Lease term and duration summaries",
         "Financial obligation identification",
@@ -927,7 +921,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your insurance document content is NEVER permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
+      dataStorage: "Your insurance document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
       dataSharing: "We do NOT sell, rent, or share your insurance documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your insurance document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
         "Access your account data anytime",
@@ -974,29 +968,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     howItWorks: {
-      introduction: "Insurance Document Analyzer uses advanced AI to analyze insurance policies and claim forms. Here's how it works:",
+      introduction: "Insurance Document Analyzer is an AI-powered tool that helps you understand insurance policies and claim forms by extracting coverage details, exclusions, deductibles, and claim requirements in seconds.",
       steps: [
         {
           number: 1,
-          title: "Upload Your Document",
-          description: "Upload an insurance policy or claim form in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
+          title: "Upload Your Insurance Document",
+          description: "Upload insurance policy PDF or claim form in PDF format (max 2MB, 3 pages). Your insurance document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
-          title: "AI Analysis",
-          description: "Our AI identifies coverage details, exclusions, claim requirements, deductibles, and important policy terms.",
+          title: "AI Insurance Policy Analysis",
+          description: "Our AI insurance document analyzer extracts details, exclusions, claim requirements, deductibles, and important policy terms.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about coverage, exclusions, claim processes, or any aspect of your insurance document.",
+          description: "Chat with the AI to ask specific questions about your insurance coverage, exclusions, claim processes, or policy terms and get instant answers.",
           icon: "",
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for insurance document analysis. The AI identifies coverage, detects exclusions, summarizes claim requirements, and explains policy terms. Documents are immediately deleted after analysis.",
-      security: "Your insurance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      security: "Your insurance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide insurance advice, predict claim outcomes, or replace insurance agents. AI may make mistakes - always consult licensed insurance professionals.",
     },
 
@@ -1025,8 +1019,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "AI-powered analysis for insurance policies and claim forms.",
-      mission: "Our mission is to make insurance documents understandable for everyone. Whether you're reviewing a health insurance policy, auto coverage, homeowners insurance, or filing a claim, we provide free AI tools to help you understand your coverage, exclusions, and rights.",
+      introduction: "AI insurance document analyzer for insurance policies and claim forms.",
+      mission: "Our mission is to make complex insurance documents easy to understand. Whether you're reviewing a health insurance policy, auto coverage, homeowners insurance, or filing a claim, we provide free AI tools to analyze your insurance PDFs and explain your coverage, exclusions, and rights.",
       whatWeDo: "We analyze insurance documents using advanced AI (Claude 3.5 Haiku) to highlight coverage details, identify exclusions, explain claim eligibility requirements, and summarize important policy terms. Our tools help you understand complex insurance language and prepare informed questions for your agent or broker.",
       whyWeExist: "Insurance policies are notoriously difficult to understand, filled with complex terms and fine print. Many people don't fully understand their coverage until they need to file a claim. We built this tool to empower policyholders to understand what they're covered for, what's excluded, and how to navigate the claims process.",
       whoItsFor: [
@@ -1038,12 +1032,12 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Individuals dealing with claim denials who need clarity",
       ],
       features: [
-        "AI-powered insurance policy analysis",
+        "AI insurance policy PDF analysis",
         "Coverage highlights and identification",
         "Exclusion and limitation detection",
         "Claim eligibility requirement extraction",
         "Deductible and premium summaries",
-        "Important deadline identification",
+        "Important insurance deadline identification",
         "100% free with daily usage limits",
         "Complete confidentiality - documents immediately deleted after processing",
       ],
@@ -1070,7 +1064,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your academic document content is NEVER permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits. We comply with FERPA (Family Educational Rights and Privacy Act) principles for student privacy.",
+      dataStorage: "Your academic document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits. We comply with FERPA (Family Educational Rights and Privacy Act) principles for student privacy.",
       dataSharing: "We do NOT sell, rent, or share your academic documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your academic document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
         "Access your account data anytime",
@@ -1123,25 +1117,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload an academic transcript, certificate, or research paper in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Upload your academic transcript, certificate, or research paper in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI extracts grades, credits, GPA, summarizes research findings, and identifies potential plagiarism indicators.",
+          description: "Our AI academic document analyzer extracts grades, credits, GPA, summarizes research findings, and identifies potential plagiarism indicators.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about grades, credits, research findings, or any aspect of your academic document.",
+          description: "Chat with the AI to ask specific questions about grades, credits, research findings, or any part of your academic PDF document.",
           icon: "",
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for academic document analysis. The AI extracts grades, summarizes research, identifies plagiarism patterns, and converts grade systems. Documents are immediately deleted after analysis.",
-      security: "Your academic documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide academic counseling, serve as authoritative plagiarism detection, or replace professors. AI may make mistakes - always consult academic advisors.",
+      security: "Your academic documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      limitations: "Maximum file size is 2MB and up to 3 pages. Only text-based PDFs are supported. This tool cannot provide academic counseling, serve as authoritative plagiarism detection, or replace professors. Always verify results with academic advisors.",
     },
 
     disclaimer: {
@@ -1169,8 +1163,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     },
 
     about: {
-      introduction: "AI-powered analysis for academic transcripts, certificates, and research papers.",
-      mission: "Our mission is to help students and researchers understand their academic documents better. Whether you're analyzing a transcript for transfer credits, reviewing a research paper for quality, or checking a certificate for accuracy, we provide free AI tools to assist with academic document analysis.",
+      introduction: "AI Tool for analyzing academic transcripts, certificates, and research papers.",
+      mission: "Our mission is to help students and researchers understand their academic documents better. From analyzing transcripts for transfer credits to reviewing a research paper and verifying certificates for accuracy, we provide free AI tools to assist with academic document analysis.",
       whatWeDo: "We analyze academic documents using advanced AI (Claude 3.5 Haiku) to extract grades, calculate GPAs, summarize research findings, identify potential plagiarism, and convert grade systems. Our tools help students understand their academic performance and researchers review document quality.",
       whyWeExist: "Academic documents can be complex and confusing. Students often need help understanding transcripts, calculating GPAs across different systems, or getting quick summaries of research papers. We built this tool to democratize access to academic document analysis and help students make informed educational decisions.",
       whoItsFor: [
@@ -1182,16 +1176,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Educators reviewing student work for quality and originality",
       ],
       features: [
-        "AI-powered academic document analysis",
+        "AI analysis of academic PDF documents",
         "GPA and credit hour extraction",
         "Grade conversion across systems",
         "Research paper summarization",
         "Plagiarism pattern identification",
         "Course breakdown and performance analysis",
-        "100% free with daily usage limits",
-        "FERPA-compliant privacy - documents immediately deleted after processing",
+        "Free daily usage with clear limits",
+        "FERPA-compliant privacy with immediate document deletion",
       ],
-      commitment: "We are committed to student privacy and academic integrity. However, this tool is NOT a substitute for professional academic counseling or authoritative plagiarism detection. ALWAYS consult professors, academic advisors, and your institution's official services for academic decisions. We prioritize your privacy - academic documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive educational records.",
+      commitment: "We are committed to student privacy and academic integrity. However, this tool is not a substitute for professional academic counseling or authoritative plagiarism detection. Always consult professors, academic advisors, and your institution's official services for academic decisions. We prioritize your privacy - academic documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive educational records.",
     },
   },
 
@@ -1214,7 +1208,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your business document content is NEVER permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
+      dataStorage: "Your business document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
       dataSharing: "We do NOT sell, rent, or share your business documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your business document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
         "Access your account data anytime",
@@ -1283,7 +1277,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for business document analysis. The AI extracts KPIs, identifies action items, analyzes tone, and summarizes findings. Documents are immediately deleted after analysis.",
-      security: "Your business documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      security: "Your business documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide business consulting, replace advisors, or make decisions for you. AI may make mistakes - always consult business professionals.",
     },
 
@@ -1357,7 +1351,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your invoice and receipt content is NEVER permanently stored. Documents are processed in real-time, data is extracted, and documents are immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
+      dataStorage: "Your invoice and receipt content is never permanently stored. Documents are processed in real-time, data is extracted, and documents are immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
       dataSharing: "We do NOT sell, rent, or share your invoice data with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your invoice content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
         "Access your account data anytime",
@@ -1426,7 +1420,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for invoice and receipt data extraction. The AI identifies structured data, preserves decimal precision, and formats output for easy use. Documents are immediately deleted after extraction.",
-      security: "Your invoices are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After extraction, all document content is immediately and permanently deleted.",
+      security: "Your invoices are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After extraction, all document content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only (no handwritten invoices). This tool cannot provide accounting advice, replace bookkeeping, or ensure tax compliance. AI may make mistakes - always verify extracted data against originals.",
     },
 
@@ -1500,7 +1494,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your compliance document content is NEVER permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
+      dataStorage: "Your compliance document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
       dataSharing: "We do NOT sell, rent, or share your compliance documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your compliance document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
         "Access your account data anytime",
@@ -1569,7 +1563,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for compliance and regulatory document analysis. The AI identifies policy gaps, compares against standard frameworks, and prioritizes findings by severity. Documents are immediately deleted after analysis.",
-      security: "Your compliance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are NEVER stored on disk. After analysis, all document content is immediately and permanently deleted.",
+      security: "Your compliance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
       limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide legal advice, guarantee regulatory approval, or replace professional compliance audits. AI may make mistakes - always consult compliance professionals.",
     },
 
