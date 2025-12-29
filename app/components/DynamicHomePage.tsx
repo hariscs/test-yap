@@ -881,15 +881,15 @@ export default function DynamicHomePage() {
                   {[
                     {
                       question: 'Is YapPDF.ai completely free to use?',
-                      answer: 'Yes, YapPDF.ai is completely free to use. There is no credit card required, no hidden fees, and no premium tier necessary for basic functionality. You can upload PDF files and chat with them without creating an account. The free tier supports files up to 2MB and 3 pages. We believe everyone should have access to AI-powered document analysis tools regardless of their budget.'
+                      answer: 'Yes, YapPDF.ai is completely free AI PDF tool and no mandatory premium plan for basic usage. You can upload a PDF files and chat with it instantly without signing up. The free tier supports PDF files up to 2MB and 3 pages. We believe everyone should have access to AI-powered document analysis tools regardless of their budget.'
                     },
                     {
                       question: 'How does YapPDF.ai protect my document privacy?',
-                      answer: 'Your privacy is protected through multiple measures. Documents are processed within your browser session and are not permanently stored on our servers. All data transmission uses encrypted HTTPS connections. Your uploaded files are automatically deleted when your session ends or when you close your browser. We do not share your documents with third parties, use them for advertising, or include them in AI training datasets.'
+                      answer: 'Your privacy is protected through multiple measures. Documents are processed in a secure, browser-based session and are not permanently stored on our servers. All data transmission use encrypted HTTPS connections. Your uploaded files are automatically deleted when your session ends or when you close your browser. We never share documents with third parties or use them for advertising or AI training.'
                     },
                     {
                       question: 'What file formats and sizes does YapPDF.ai support?',
-                      answer: 'YapPDF.ai currently supports PDF files exclusively. The free tier accepts files up to 2MB in size with a maximum of 3 pages. The tool works best with text-based PDFs that contain selectable text rather than scanned images. If your PDF is larger or has more pages, consider splitting it into smaller sections.'
+                      answer: 'YapPDF.ai currently supports PDF files only. The free tier accepts files up to 2MB in size with a maximum of 3 pages. The tool works best with text-based PDFs that contain selectable text rather than scanned images. If your PDF is larger or has more pages, consider splitting it into smaller sections.'
                     },
                     {
                       question: 'How accurate are the AI responses about my document?',
@@ -897,27 +897,27 @@ export default function DynamicHomePage() {
                     },
                     {
                       question: 'Does YapPDF.ai work on mobile devices and tablets?',
-                      answer: 'Yes, YapPDF.ai is fully responsive and works on smartphones, tablets, laptops, and desktop computers. The interface automatically adjusts to your screen size for optimal usability. You can upload PDFs directly from your device storage, cloud storage apps, or email attachments. No app installation is required since YapPDF.ai runs entirely in your web browser.'
+                      answer: 'Yes, YapPDF.ai is fully responsive  and mobile-friendly. It works seamlessly on smartphones, tablets, laptops, and desktop computers. The interface automatically adjusts to your screen size for optimal usability. You can upload PDFs directly from your device storage, cloud storage apps, or email attachments. No app installation is required since YapPDF.ai runs entirely in your web browser.'
                     },
-                    {
+                    { 
                       question: 'Can I use YapPDF.ai for confidential business or legal documents?',
-                      answer: 'YapPDF.ai implements security measures suitable for general business use. Documents are processed in isolated sessions, transmitted over encrypted connections, and not stored permanently. However, for highly sensitive documents involving classified information or documents subject to specific regulatory requirements, you should consult your organization\'s data handling policies before uploading.'
+                      answer: 'YapPDF.ai is a secure, privacy-first AI PDF tool suitable for general business and legal document analysis. Documents are processed in isolated sessions, transmitted over encrypted connections, and not stored permanently. However, for highly sensitive documents involving classified information or documents subject to specific regulatory requirements, you should consult your organization\'s data handling policies before uploading.'
                     },
                     {
                       question: 'What types of questions can I ask about my PDF?',
-                      answer: 'You can ask virtually any question about the content of your PDF document. Common questions include asking for summaries of specific sections, locating particular information like dates or names, explaining technical terms or jargon, comparing different parts of the document, and identifying key points. Simply type your question as you would ask a colleague who has read the document.'
+                      answer: 'You can ask virtually any question about your PDF content using YapPDF.ai AI-powered document assistant. Common questions include generating summaries of specific sections, locating particular information like dates or names, explaining technical terms or jargon, comparing different parts of the document, and identifying key points. Simply type your question as you would ask a colleague who has read the document.'
                     },
                     {
                       question: 'Do I need to create an account to use YapPDF.ai?',
-                      answer: 'Basic usage of YapPDF.ai does not require account creation. You can upload a PDF and start chatting immediately without providing any personal information. However, creating a free account unlocks additional features such as higher daily usage limits, session history, and access to premium features as they become available.'
+                      answer: 'No account is required for basic usage. You can upload a PDF and start chatting instantly without providing any personal information. However, creating a free account unlocks additional benefits such as higher daily usage limits, session history, and access to premium features as they become available.'
                     },
                     {
                       question: 'What makes YapPDF.ai different from other PDF tools?',
-                      answer: 'Unlike traditional PDF readers that only display content, YapPDF.ai understands your document and can answer questions about it. Unlike basic search functions that find keywords, our AI comprehends context and provides meaningful answers. We also offer specialized tools tailored for specific document types including legal contracts, medical reports, financial statements, and more.'
+                      answer: 'Unlike traditional PDF readers that only display content, YapPDF.ai understands your document and can answer questions about it. Unlike basic search functions that find keywords, our AI comprehends context and provides meaningful answers. We also offer specialized tools tailored for specific document types including legal contracts, medical reports, financial statements, and other professional document types.'
                     },
                     {
                       question: 'How long does it take to process a PDF document?',
-                      answer: 'Processing time depends on the size and complexity of your PDF, but most documents are ready for chat within 5 to 15 seconds. Smaller files with simple text typically process faster. You will see a progress indicator during upload and processing so you know exactly when your document is ready.'
+                      answer: 'Processing time depends on the file size and complexity of your PDF, but most documents are ready for chat within 5 to 15 seconds. Smaller files with simple text typically process faster. You will see a progress indicator during upload and processing so you know exactly when your document is ready.'
                     },
                   ].map((faq, idx) => (
                     <div

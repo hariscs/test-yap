@@ -129,8 +129,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
-         <link rel="icon" href="/yap-logo.png" sizes="48x48" />
-  <link rel="apple-touch-icon" href="/apple-icon.png" />
+         <link rel="icon" type="image/png" sizes="any" href="/yap-logo.png" />
+         <link rel="shortcut icon" href="/favicon.ico" />
+         <link rel="apple-touch-icon" href="/apple-icon.png" />
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

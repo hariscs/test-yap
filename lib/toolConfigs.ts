@@ -57,8 +57,8 @@ export const TOOL_CONFIGS: Record<string, ToolConfig> = {
     id: 'general',
     subdomain: 'www',
     name: 'YapPDF.ai',
-    tagline: 'Because even PDFs love to chat',
-    description: 'Chat with your PDFs using AI. Upload any PDF and ask questions instantly.',
+    tagline: 'Free, secure AI tool to chat with PDFs and analyze documents instantly',
+    description: 'Chat with your PDFs using AI. Upload PDF and ask questions instantly.',
 
     agentName: 'Yap AI',
     primaryColor: '#8B5CF6',
@@ -146,7 +146,7 @@ Answer in 2-3 sentences max. Be direct.`,
     id: 'legal',
     subdomain: 'legal',
     name: 'Legal Clause Finder',
-    tagline: 'Find specific clauses in legal documents instantly',
+    tagline: 'Instantly locate clauses in legal documents using AI',
     description: 'Leverage AI to quickly analyze legal documents. Detect important clauses, grasp terms, and review contracts in seconds.',
 
     agentName: 'Legal AI',
@@ -261,7 +261,7 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
     id: 'medical',
     subdomain: 'medical',
     name: 'Medical Document Analyzer',
-    tagline: 'Understand medical reports and documents instantly',
+    tagline: 'Understand medical reports and healthcare documents with AI',
     description: 'AI-powered medical document analysis. Understand lab results, medical reports, and health documents in plain language.',
 
     agentName: 'Medical AI',
@@ -378,7 +378,7 @@ CRITICAL: This is educational information only, NOT medical advice. Users should
     id: 'finance',
     subdomain: 'finance',
     name: 'Finance Document Analyzer',
-    tagline: 'Turn financial documents into actionable insights',
+    tagline: 'Turn financial PDFs into actionable insights',
     description: 'AI-powered analysis of bank statements, tax documents, and invoices. Get expense categorization, summaries, and anomaly detection.',
 
     agentName: 'Finance AI',
@@ -505,7 +505,7 @@ CRITICAL: This is document analysis only, NOT financial advice. Users should con
     id: 'resume',
     subdomain: 'resume',
     name: 'Resume Optimizer',
-    tagline: 'Optimize your resume with AI-powered analysis',
+    tagline: 'Improve resumes using AI-powered document analysis',
     description: 'Upload your resume or CV for instant keyword matching, formatting suggestions, and job-fit scoring.',
 
     agentName: 'Resume AI',
@@ -764,7 +764,7 @@ CRITICAL: This is document analysis only, NOT legal advice or real estate counse
     id: 'insurance',
     subdomain: 'insurance',
     name: 'Insurance Document Analyzer',
-    tagline: 'Understand your insurance coverage with AI',
+    tagline: 'Understand insurance coverage and policies with AI',
     description: 'Upload insurance policies and claim forms for instant analysis. Highlight coverage details, exclusions, and claim eligibility.',
 
     agentName: 'Insurance AI',
@@ -1300,7 +1300,7 @@ CRITICAL: This is data extraction only, NOT accounting advice. Users should veri
     id: 'compliance',
     subdomain: 'compliance',
     name: 'Compliance Document Analyzer',
-    tagline: 'Analyze compliance and regulatory documents with AI',
+    tagline: 'Analyze compliance and regulatory documents securely',
     description: 'Upload compliance, audit, and regulatory PDFs for instant analysis. Detect missing clauses, summarize requirements, and highlight review areas.',
 
     agentName: 'Compliance AI',
