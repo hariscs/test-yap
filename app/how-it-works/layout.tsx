@@ -3,11 +3,19 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: `How it Works - ${SITE_CONFIG.name}`,
-  description: `Learn how to use ${SITE_CONFIG.name} to securely redact sensitive information from your PDF documents.`,
-  keywords: ['how it works', 'pdf redaction guide', 'redact pdf tutorial', 'pdf redaction steps'],
+  description: `Learn how ${SITE_CONFIG.name} lets you chat with PDFs, analyze documents, summarize content, and extract insights using AI in seconds.`,
+  keywords: [ 'how YapPDF works',
+    'chat with PDF',
+    'AI PDF reader',
+    'PDF document analysis',
+    'PDF summarizer',
+    'AI document assistant',
+    'analyze PDF with AI',
+    'PDF insights',
+    'intelligent PDF reader',],
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
-    title: `How it Works - ${SITE_CONFIG.name}`,
+    title: `How It Works – AI-Powered PDF Chat |  ${SITE_CONFIG.name}`,
     description: `Learn how to securely redact PDFs with ${SITE_CONFIG.name}.`,
     url: `${SITE_CONFIG.url}/how-it-works`,
     siteName: SITE_CONFIG.name,
@@ -24,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: `How it Works - ${SITE_CONFIG.name}`,
+    title: `How It Works – AI-Powered PDF Chat | ${SITE_CONFIG.name}`,
     description: `Learn how to securely redact PDFs with ${SITE_CONFIG.name}.`,
     images: [SITE_CONFIG.logo],
   },

@@ -3,12 +3,18 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: `Privacy Policy - ${SITE_CONFIG.name}`,
-  description: `${SITE_CONFIG.name}'s privacy policy. Your files are processed locally in your browser - we never upload or store your PDFs.`,
-  keywords: ['privacy policy', 'pdf redaction privacy', 'data protection', 'secure pdf redaction'],
+  description: `Read ${SITE_CONFIG.name}'s Privacy Policy to understand how we handle your data, documents, and personal information when using our AI-powered PDF chat and analysis tools.`,
+  keywords: ['YapPDF privacy policy',
+    'AI PDF privacy',
+    'chat with PDF privacy',
+    'document analysis privacy',
+    'AI document security',
+    'data protection',
+    'PDF privacy',],
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
     title: `Privacy Policy - ${SITE_CONFIG.name}`,
-    description: `${SITE_CONFIG.name}'s privacy policy - client-side PDF processing, no data collection.`,
+     description: `Understand how ${SITE_CONFIG.name} handles data, documents, and privacy when using AI-powered PDF chat.`,
     url: `${SITE_CONFIG.url}/privacy`,
     siteName: SITE_CONFIG.name,
     images: [
@@ -25,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: `Privacy Policy - ${SITE_CONFIG.name}`,
-    description: `${SITE_CONFIG.name} privacy policy - no data collection, client-side processing.`,
+     description: `Understand how ${SITE_CONFIG.name} handles data, documents, and privacy when using AI-powered PDF chat.`,
     images: [SITE_CONFIG.logo],
   },
   alternates: {

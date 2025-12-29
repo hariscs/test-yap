@@ -3,12 +3,17 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: `Disclaimer - ${SITE_CONFIG.name}`,
-  description: `${SITE_CONFIG.name} disclaimer - Our tool provides PDF redaction for informational purposes. Use at your own discretion.`,
-  keywords: ['disclaimer', 'pdf redaction disclaimer', 'legal disclaimer'],
+  description: `${SITE_CONFIG.name} disclaimer. YapPDF.ai provides AI-powered PDF chat and document analysis for informational purposes only.`,
+  keywords: ['YapPDF disclaimer',
+    'AI PDF disclaimer',
+    'chat with PDF disclaimer',
+    'document analysis disclaimer',
+    'AI document assistant disclaimer',
+    'legal disclaimer',],
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
     title: `Disclaimer - ${SITE_CONFIG.name}`,
-    description: `${SITE_CONFIG.name} disclaimer - tool provided for informational purposes only.`,
+    description: `${SITE_CONFIG.name}  AI-powered PDF chat and document analysis are provided for informational use only.`,
     url: `${SITE_CONFIG.url}/disclaimer`,
     siteName: SITE_CONFIG.name,
     images: [

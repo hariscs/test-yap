@@ -3,12 +3,19 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: `Terms of Service - ${SITE_CONFIG.name}`,
-  description: `Read ${SITE_CONFIG.name}'s terms of service for using our free PDF redaction tool.`,
-  keywords: ['terms of service', 'pdf redaction terms', 'terms of use', 'legal terms'],
+   description: `Review the Terms of Service for ${SITE_CONFIG.name} to understand the rules, limitations, and conditions for using our AI-powered PDF chat and document analysis platform.`,
+   keywords: [
+    'YapPDF terms of service',
+    'AI PDF terms',
+    'chat with PDF terms',
+    'document analysis terms',
+    'terms of use',
+    'legal terms',
+  ],
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
     title: `Terms of Service - ${SITE_CONFIG.name}`,
-    description: `${SITE_CONFIG.name} terms of service for using our free PDF redaction tool.`,
+     description: `Terms and conditions for using ${SITE_CONFIG.name}, an AI-powered PDF chat and document analysis platform.`,
     url: `${SITE_CONFIG.url}/terms`,
     siteName: SITE_CONFIG.name,
     images: [

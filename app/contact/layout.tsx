@@ -4,11 +4,17 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: `Contact Us - ${SITE_CONFIG.name}`,
   description: `Contact ${SITE_CONFIG.name} for questions, suggestions, bug reports, or partnership opportunities.`,
-  keywords: ['contact freepdfredact', 'pdf redaction support', 'get in touch', 'contact'],
+  keywords: [ 'contact YapPDF',
+    'YapPDF support',
+    'AI PDF support',
+    'chat with PDF support',
+    'document analysis support',
+    'contact YapPDF.ai',
+    'PDF AI help',],
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
     title: `Contact Us - ${SITE_CONFIG.name}`,
-    description: `Get in touch with ${SITE_CONFIG.name} for questions, suggestions, or partnership opportunities.`,
+    description: `Get in touch with ${SITE_CONFIG.name} for support, feedback, or partnership opportunities.`,
     url: `${SITE_CONFIG.url}/contact`,
     siteName: SITE_CONFIG.name,
     images: [
