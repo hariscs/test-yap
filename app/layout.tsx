@@ -49,9 +49,12 @@ export const metadata: Metadata = {
   creator: SITE_CONFIG.name,
   publisher: SITE_CONFIG.name,
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico', 
-    apple: '/apple-icon.png',
+    icon: [
+      { url: '/icon.png', sizes: '500x500', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-icon.png', sizes: '500x500', type: 'image/png' },
+    ],
   },
   robots: {
     index: true,
@@ -129,10 +132,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
-         <link rel="icon" type="image/png" sizes="any" href="/yap-logo.png" />
-         <link rel="shortcut icon" href="/favicon.ico" />
-         <link rel="apple-touch-icon" href="/apple-icon.png" />
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
