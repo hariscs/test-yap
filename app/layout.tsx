@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   publisher: SITE_CONFIG.name,
   icons: {
     icon: [
-      { url: '/icon.png', sizes: '500x500', type: 'image/png' },
+      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [
       { url: '/apple-icon.png', sizes: '500x500', type: 'image/png' },
