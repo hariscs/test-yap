@@ -27,7 +27,8 @@
       "Bash(killall:*)",
       "Bash(PORT=3001 npm run dev:*)",
       "Bash(curl:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(npx tsc:*)"
     ],
     "deny": [],
     "ask": []

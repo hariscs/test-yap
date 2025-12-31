@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Zap, Sparkles } from "lucide-react";
+import { Lock, Zap, Sparkles, Upload, Brain, MessageSquare, ArrowRight } from "lucide-react";
 import { getToolConfigClient } from "@/lib/toolConfigs";
 import { getLegalContent } from "@/lib/legalContent";
 import Link from "next/link";
@@ -38,52 +38,96 @@ export default function HowItWorks() {
                 </div>
             </section>
 
-            {/* Steps Section */}
-            <section className="py-16 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-5xl mx-auto">
-                    <div className="grid grid-cols-1 gap-8">
-                        {legalContent.howItWorks.steps.map((step, index) => (
-                            <div key={index} className="group relative">
-                                <div className="absolute -left-4 top-0 bottom-0 w-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-b from-purple-500 to-blue-500"></div>
+            {/* Workflow Steps Section */}
+            <section className="py-20 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto">
+                    {/* Workflow Container */}
+                    <div className="relative">
+                        {/* Connection Line - Desktop */}
+                        <div className="hidden lg:block absolute top-24 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-200 via-blue-200 to-indigo-200" style={{ top: '80px' }}></div>
 
-                                <div className="p-8 rounded-2xl bg-white/80 backdrop-blur-sm border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                                    <div className="flex items-start gap-6">
-                                        <div className="flex-shrink-0">
-                                            <div className="relative">
-                                                <div className="absolute inset-0 rounded-2xl blur-xl opacity-50 bg-gradient-to-br from-purple-500 to-blue-500"></div>
-                                                <div className="relative w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg bg-gradient-to-br from-purple-600 to-blue-600">
-                                                    <span className="text-2xl font-bold text-white">{step.number}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex-1">
-                                            <h3 className="text-2xl font-bold mb-3 font-display" style={{ color: COLORS.textPrimary }}>
-                                                {step.title}
-                                            </h3>
-                                            <p className="text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                                                {step.description}
-                                            </p>
-                                        </div>
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8">
+                            {/* Step 1: Upload */}
+                            <div className="relative flex flex-col items-center text-center">
+                                {/* Icon Circle */}
+                                <div className="relative mb-6">
+                                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-xl">
+                                        <Upload className="w-14 h-14 text-white" strokeWidth={1.5} />
+                                    </div>
+                                    {/* Step Number */}
+                                    <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-white border-4 border-purple-500 flex items-center justify-center">
+                                        <span className="text-purple-600 font-bold text-lg">1</span>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
 
-            {/* Technical Details Section */}
-            <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50/30 to-blue-50/30">
-                <div className="max-w-5xl mx-auto">
-                    <div className="p-8 sm:p-10 rounded-2xl shadow-2xl bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-600">
-                        <div className="text-center mb-8">
-                            <h2 className="text-3xl font-bold text-white mb-4 font-display">Technical Details</h2>
-                        </div>
-                        <div className="bg-white/20 backdrop-blur-md rounded-xl p-6 sm:p-8">
-                            <p className="text-lg leading-relaxed text-white/95">
-                                {legalContent.howItWorks.technicalDetails}
-                            </p>
+                                {/* Arrow - Mobile/Tablet */}
+                                <div className="lg:hidden my-4">
+                                    <ArrowRight className="w-8 h-8 text-gray-300 rotate-90" strokeWidth={2} />
+                                </div>
+
+                                {/* Content Card */}
+                                <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                    <h3 className="text-xl font-bold mb-2" style={{ color: COLORS.textPrimary }}>
+                                        Upload Your PDF
+                                    </h3>
+                                    <p className="text-sm leading-relaxed" style={{ color: COLORS.textSecondary }}>
+                                        {legalContent.howItWorks.steps[0].description}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Step 2: AI Analysis */}
+                            <div className="relative flex flex-col items-center text-center">
+                                {/* Icon Circle */}
+                                <div className="relative mb-6">
+                                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-xl">
+                                        <Brain className="w-14 h-14 text-white" strokeWidth={1.5} />
+                                    </div>
+                                    {/* Step Number */}
+                                    <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-white border-4 border-blue-500 flex items-center justify-center">
+                                        <span className="text-blue-600 font-bold text-lg">2</span>
+                                    </div>
+                                </div>
+
+                                {/* Arrow - Mobile/Tablet */}
+                                <div className="lg:hidden my-4">
+                                    <ArrowRight className="w-8 h-8 text-gray-300 rotate-90" strokeWidth={2} />
+                                </div>
+
+                                {/* Content Card */}
+                                <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                    <h3 className="text-xl font-bold mb-2" style={{ color: COLORS.textPrimary }}>
+                                        AI Analyzes Your PDF
+                                    </h3>
+                                    <p className="text-sm leading-relaxed" style={{ color: COLORS.textSecondary }}>
+                                        {legalContent.howItWorks.steps[1].description}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Step 3: Chat */}
+                            <div className="relative flex flex-col items-center text-center">
+                                {/* Icon Circle */}
+                                <div className="relative mb-6">
+                                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-xl">
+                                        <MessageSquare className="w-14 h-14 text-white" strokeWidth={1.5} />
+                                    </div>
+                                    {/* Step Number */}
+                                    <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-white border-4 border-indigo-500 flex items-center justify-center">
+                                        <span className="text-indigo-600 font-bold text-lg">3</span>
+                                    </div>
+                                </div>
+
+                                {/* Content Card */}
+                                <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                    <h3 className="text-xl font-bold mb-2" style={{ color: COLORS.textPrimary }}>
+                                        Chat With Your PDF
+                                    </h3>
+                                    <p className="text-sm leading-relaxed" style={{ color: COLORS.textSecondary }}>
+                                        {legalContent.howItWorks.steps[2].description}
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

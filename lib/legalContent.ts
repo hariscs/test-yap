@@ -44,7 +44,6 @@ export interface LegalContent {
       description: string;
       icon: string;
     }[];
-    technicalDetails: string;
     security: string[];
     limitations: string[];
   };
@@ -142,23 +141,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your PDF",
-          description: "Upload any PDF document (max 2MB, 3 pages). We support contracts, reports, articles, resumes, and more.",
+          description: "Drop your PDF into the upload area. We support text-based documents up to 2MB and process them instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analyzes Your PDF",
-          description: "Our AI (Claude 3.5 Haiku) reads your document, generates a summary, extracts key points, and creates suggested questions.",
+          description: "Our AI reads and analyzes your document, extracting key information, generating summaries, and creating suggested questions.",
           icon: "",
         },
         {
           number: 3,
           title: "Chat With Your PDF",
-          description: "Ask anything about the content. Get instant, accurate answers in plain English.",
+          description: "Ask any question about your document and receive instant, accurate answers. No more manual searching through pages.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Anthropic's Claude 3.5 Haiku model for AI processing. PDFs are extracted using PDF.js in your browser. Text is sent securely to Claude's API for analysis. Results are cached for 60 minutes for quickly responses.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -169,7 +167,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Page limit: Up to 3 pages per PDF",
         "Supported files: Text-based PDFs only (no scanned images)",
       ]
-      
+
     },
 
     disclaimer: {
@@ -280,23 +278,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Legal Document",
-          description: "Upload contracts, agreements, or legal documents (max 2MB, 3 pages). Processing happens in real-time with no storage.",
+          description: "Drop your contract or legal agreement into the upload area. We support NDAs, leases, and service contracts instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "Get Instant Analysis",
-          description: "Our AI specializes in legal documents. It identifies clauses (termination, liability, indemnification), explains terms, and flags unusual provisions.",
+          description: "Our AI identifies key clauses, explains complex legal terms, flags unusual provisions, and highlights critical obligations.",
           icon: "",
         },
         {
           number: 3,
           title: "Chat with Your Contract",
-          description: "Use the interactive chat to ask questions about specific clauses, obligations, deadlines, or terms. Get instant answers in plain English while maintaining legal precision.",
+          description: "Ask any question about clauses, obligations, or deadlines and receive clear answers. Navigate your contract effortlessly.",
           icon: "",
         },
       ],
-      technicalDetails: "Uses Groq's LLaMA model with legal-specific prompts. Documents processed in-memory only. No disk storage. All communication encrypted (HTTPS).",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -416,23 +413,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Medical Document",
-          description: "Upload lab results, imaging reports, discharge summaries, or any medical PDF (max 2MB, 3 pages). Your document is processed securely and immediately deleted after analysis.",
+          description: "Drop your lab results, medical report, or prescription into the upload area. We process health documents instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analyzes Medical Content",
-          description: "Our AI reads the document, identifies key findings, abnormal values, diagnoses, and medical terminology. It understands medical context and reference ranges.",
+          description: "Our AI identifies key findings, abnormal values, and diagnoses while translating complex medical jargon into plain language.",
           icon: "",
         },
         {
           number: 3,
           title: "Chat with Your Health Report",
-          description: "Use the interactive chat to ask questions about your test results, diagnoses, abnormal values, or medical terms. Get clear answers in plain language. REMEMBER: Always consult healthcare professionals.",
+          description: "Ask any question about your results and get clear, understandable answers. No medical degree required to understand.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for medical document interpretation. The AI recognizes medical terminology, lab values, diagnostic codes, and clinical language. Documents are processed securely and immediately deleted.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -554,23 +550,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a bank statement, invoice, tax document, or receipt (PDF format, max 2MB, 3 pages). Your document is encrypted during upload.",
+          description: "Drop your bank statement, expense report, or financial summary into the upload area. We process transactions instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI analyzes the document to categorize expenses, identify patterns, detect anomalies, and create a summary.",
+          description: "Our AI categorizes all expenses, identifies spending patterns, detects unusual transactions, and generates financial summaries.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with your document to ask specific questions about transactions, categories, dates, or patterns. Get instant answers based on your financial data.",
+          description: "Ask any question about transactions, spending categories, or patterns and receive instant insights. Track finances effortlessly.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for financial document analysis. Documents are processed in encrypted memory and immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -610,7 +605,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI Tool for analyzing bank statements, invoices, and tax documents.",
       mission: "Our mission is to make financial document analysis accessible to everyone. From tracking personal expenses, managing business finances, or preparing for tax season, we provide free AI tools to help you understand your financial data.",
-      whatWeDo: "We analyze financial documents using advanced AI (Claude 3.5 Haiku) to categorize expenses, summarize transactions, detect patterns, and identify anomalies. Our tools help you organize financial information, spot unusual activity, and prepare questions for your accountant or financial advisor.",
+      whatWeDo: "We analyze financial documents using advanced AI to categorize expenses, summarize transactions, detect patterns, and identify anomalies. Our tools help you organize financial information, spot unusual activity, and prepare questions for your accountant or financial advisor.",
       whyWeExist: "Financial literacy starts with understanding your documents. Many people struggle to make sense of bank statements, invoices, and tax forms. We built this tool to bridge that gap - providing instant, clear analysis that empowers you to take control of your finances.",
       whoItsFor: [
         "Individuals tracking personal expenses and budgets",
@@ -668,7 +663,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Resume Optimizer (resume.yappdf.ai), a free AI-powered resume analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Resume Optimizer analyzes your resume or CV PDF to provide keyword matching, formatting suggestions, job-fit scoring, and ATS (Applicant Tracking System) optimization recommendations.   Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Resume Optimizer analyzes your resume or CV PDF to provide keyword matching, formatting suggestions, job-fit scoring, and ATS (Applicant Tracking System) optimization recommendations.",
       userResponsibilities: [
         
         
@@ -703,23 +698,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Resume",
-          description: "Upload your resume or CV in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Drop your resume or CV into the upload area. We support all standard formats and analyze them instantly for improvements.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI analyzes structure, formatting, keywords, ATS compatibility, and content quality.",
+          description: "Our AI evaluates structure, formatting, keyword optimization, ATS compatibility, and content quality to boost your chances.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about improving keywords, formatting sections, quantifying achievements, or tailoring for specific roles.",
+          description: "Ask any question about improving keywords, formatting, or achievements and get actionable tips. Land more interviews.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for resume analysis and ATS optimization. The AI evaluates structure, keywords, formatting consistency, and professional presentation. Documents are immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -759,7 +753,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI-powered resume analysis with keyword matching, formatting suggestions, and ATS compatibility checks.",
       mission: "Our mission is to help job seekers create better resumes that get past ATS systems and catch recruiters' attention. We believe everyone deserves access to professional resume feedback, regardless of budget.",
-      whatWeDo: "We analyze resumes using advanced AI (Claude 3.5 Haiku) to identify keyword gaps, suggest formatting improvements, assess ATS compatibility, and provide actionable feedback. Our tools help you optimize your resume structure, quantify achievements, and tailor content for specific roles.",
+      whatWeDo: "We analyze resumes using advanced AI to identify keyword gaps, suggest formatting improvements, assess ATS compatibility, and provide actionable feedback. Our tools help you optimize your resume structure, quantify achievements, and tailor content for specific roles.",
       whyWeExist: "Many qualified candidates are filtered out by ATS systems before human recruiters ever see their resumes. Professional resume reviews are expensive and  not accessible to everyone. We built this tool to democratize access to resume optimization - helping job seekers improve their applications and increase their chances of landing interviews.",
       whoItsFor: [
         "Job seekers preparing applications for ATS-based hiring systems",
@@ -818,7 +812,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Property Document Analyzer (property.yappdf.ai), a free AI-powered real estate document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Property Document Analyzer analyzes property deeds, lease agreements, and real estate contracts to extract owner details, summarize terms, and identify risk clauses.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Property Document Analyzer analyzes property deeds, lease agreements, and real estate contracts to extract owner details, summarize terms, and identify risk clauses.",
       userResponsibilities: [
         
         
@@ -853,23 +847,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a property deed, lease agreement, or real estate contract in PDF format (max 2MB, 3 pages). Your document is encrypted during upload.",
+          description: "Drop your lease agreement, deed, or property contract into the upload area. We process real estate documents instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI extracts owner details, property descriptions, lease terms, financial obligations, and identifies risk clauses.",
+          description: "Our AI extracts owner details, lease terms, financial obligations, and identifies risk clauses hidden in complex language.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about clauses, terms, obligations, dates, or any aspect of your property document.",
+          description: "Ask any question about property terms, obligations, or clauses and receive clear answers. Make informed real estate decisions.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for real estate document analysis. The AI identifies parties, extracts property details, summarizes lease terms, and flags risk clauses. Documents are immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -909,7 +902,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI Tool for analyzing property deeds, lease agreements, and real estate documents.",
       mission: "Our mission is to make real estate document analysis simple, accurate, and accessible. Whether you're a tenant reviewing a lease, a buyer examining a deed, or a property owner analyzing contracts, we provide free AI tools to help you understand critical property documents.",
-      whatWeDo: "We analyze property documents using advanced AI (Claude 3.5 Haiku) to extract owner details, summarize lease terms, identify financial obligations, and flag potential risk clauses. Our tools help you understand complex real estate language and prepare informed questions for your attorney or agent.",
+      whatWeDo: "We analyze property documents using advanced AI to extract owner details, summarize lease terms, identify financial obligations, and flag potential risk clauses. Our tools help you understand complex real estate language and prepare informed questions for your attorney or agent.",
       whyWeExist: "Real estate documents are often dense, confusing, and filled with legal jargon. Many people sign leases or purchase agreements without fully understanding the terms. We built this tool to empower property buyers, renters, and owners to understand their documents before making critical decisions.",
       whoItsFor: [
         "Home buyers examining property deeds and purchase contracts",
@@ -968,7 +961,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Insurance Document Analyzer (insurance.yappdf.ai), a free AI-powered insurance document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Insurance Document Analyzer analyzes insurance policies and claim forms to highlight coverage, identify exclusions, and explain claim eligibility.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Insurance Document Analyzer analyzes insurance policies and claim forms to highlight coverage, identify exclusions, and explain claim eligibility.",
       userResponsibilities: [
         
         
@@ -1003,23 +996,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Insurance Document",
-          description: "Upload insurance policy PDF or claim form in PDF format (max 2MB, 3 pages). Your insurance document is encrypted during upload and processed securely.",
+          description: "Drop your insurance policy or claim form into the upload area. We support health, auto, and property policies instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Insurance Policy Analysis",
-          description: "Our AI insurance document analyzer extracts details, exclusions, claim requirements, deductibles, and important policy terms.",
+          description: "Our AI extracts coverage limits, exclusions, claim requirements, deductibles, and translates confusing insurance jargon.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about your insurance coverage, exclusions, claim processes, or policy terms and get instant answers.",
+          description: "Ask any question about your coverage, exclusions, or claims process and get clear answers. Know exactly what's covered.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for insurance document analysis. The AI identifies coverage, detects exclusions, summarizes claim requirements, and explains policy terms. Documents are immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -1059,7 +1051,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI insurance document analyzer for insurance policies and claim forms.",
       mission: "Our mission is to make complex insurance documents easy to understand. Whether you're reviewing a health insurance policy, auto coverage, homeowners insurance, or filing a claim, we provide free AI tools to analyze your insurance PDFs and explain your coverage, exclusions, and rights.",
-      whatWeDo: "We analyze insurance documents using advanced AI (Claude 3.5 Haiku) to highlight coverage details, identify exclusions, explain claim eligibility requirements, and summarize important policy terms. Our tools help you understand complex insurance language and prepare informed questions for your agent or broker.",
+      whatWeDo: "We analyze insurance documents using advanced AI to highlight coverage details, identify exclusions, explain claim eligibility requirements, and summarize important policy terms. Our tools help you understand complex insurance language and prepare informed questions for your agent or broker.",
       whyWeExist: "Insurance policies are notoriously difficult to understand, filled with complex terms and fine print. Many people don't fully understand their coverage until they need to file a claim. We built this tool to empower policyholders to understand what they're covered for, what's excluded, and how to navigate the claims process.",
       whoItsFor: [
         "Policyholders reviewing health, auto, home, or life insurance policies",
@@ -1119,7 +1111,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Education Document Analyzer (education.yappdf.ai), a free AI-powered academic document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Education Document Analyzer analyzes academic transcripts, certificates, and research papers to provide summaries, plagiarism detection, and grade mapping.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Education Document Analyzer analyzes academic transcripts, certificates, and research papers to provide summaries, plagiarism detection, and grade mapping.",
       userResponsibilities: [
         
         
@@ -1155,23 +1147,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload your academic transcript, certificate, or research paper in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Drop your transcript, syllabus, or research paper into the upload area. We support all academic document types instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI academic document analyzer extracts grades, credits, GPA, summarizes research findings, and identifies potential plagiarism indicators.",
+          description: "Our AI extracts grades, credits, GPA calculations, course requirements, and summarizes key research findings and citations.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about grades, credits, research findings, or any part of your academic PDF document.",
+          description: "Ask any question about grades, credits, or research findings and receive instant answers. Navigate academics with confidence.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for academic document analysis. The AI extracts grades, summarizes research, identifies plagiarism patterns, and converts grade systems. Documents are immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -1211,7 +1202,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI Tool for analyzing academic transcripts, certificates, and research papers.",
       mission: "Our mission is to help students and researchers understand their academic documents better. From analyzing transcripts for transfer credits to reviewing a research paper and verifying certificates for accuracy, we provide free AI tools to assist with academic document analysis.",
-      whatWeDo: "We analyze academic documents using advanced AI (Claude 3.5 Haiku) to extract grades, calculate GPAs, summarize research findings, identify potential plagiarism, and convert grade systems. Our tools help students understand their academic performance and researchers review document quality.",
+      whatWeDo: "We analyze academic documents using advanced AI to extract grades, calculate GPAs, summarize research findings, identify potential plagiarism, and convert grade systems. Our tools help students understand their academic performance and researchers review document quality.",
       whyWeExist: "Academic documents can be complex and confusing. Students often need help understanding transcripts, calculating GPAs across different systems, or getting quick summaries of research papers. We built this tool to democratize access to academic document analysis and help students make informed educational decisions.",
       whoItsFor: [
         "Students reviewing transcripts for transfer credits or applications",
@@ -1271,7 +1262,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Business Document Analyzer (business.yappdf.ai), a free AI-powered business document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Business Document Analyzer analyzes business reports, proposals, and audit PDFs to extract KPIs, analyze tone, and identify action points.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Business Document Analyzer analyzes business reports, proposals, and audit PDFs to extract KPIs, analyze tone, and identify action points.",
       userResponsibilities: [
         
         
@@ -1306,23 +1297,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a business report, proposal, or audit in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Drop your business report, proposal, or meeting notes into the upload area. We process all business documents instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Analysis",
-          description: "Our AI extracts KPIs, identifies action items, analyzes tone and sentiment, and summarizes key findings.",
+          description: "Our AI extracts KPIs, identifies action items, analyzes tone and sentiment, and creates executive summaries of key findings.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about metrics, action items, findings, or any aspect of your business document.",
+          description: "Ask any question about metrics, action items, or key findings and get instant answers. Make faster business decisions.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for business document analysis. The AI extracts KPIs, identifies action items, analyzes tone, and summarizes findings. Documents are immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -1362,7 +1352,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI-powered analysis for business reports, proposals, and audit documents.",
       mission: "Our mission is to help businesses and professionals understand their business documents better. Whether you're reviewing a quarterly report, analyzing a proposal, or examining an audit, we provide free AI tools to extract insights and identify action items.",
-      whatWeDo: "We analyze business documents using advanced AI (Claude 3.5 Haiku) to extract KPIs, identify action items, analyze tone and sentiment, and summarize key findings. Our tools help business professionals quickly understand document content and make informed decisions.",
+      whatWeDo: "We analyze business documents using advanced AI to extract KPIs, identify action items, analyze tone and sentiment, and summarize key findings. Our tools help business professionals quickly understand document content and make informed decisions.",
       whyWeExist: "Business documents are often lengthy, complex, and filled with data. Executives and managers need quick insights from reports, proposals, and audits. We built this tool to help business professionals extract key information quickly and identify actionable insights without spending hours reading through dense documents.",
       whoItsFor: [
         "Business executives reviewing quarterly and annual reports",
@@ -1422,7 +1412,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Invoice Data Extractor (invoice.yappdf.ai), a free AI-powered invoice and receipt data extraction tool. By using this service, you agree to these terms.",
-      serviceDescription: "Invoice Data Extractor analyzes invoices and receipts to extract vendor information, amounts, dates, taxes, and line items in Excel-ready format.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Invoice Data Extractor analyzes invoices and receipts to extract vendor information, amounts, dates, taxes, and line items in Excel-ready format.",
       userResponsibilities: [
         
         
@@ -1457,23 +1447,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Invoice",
-          description: "Upload an invoice or receipt in PDF format (max 2MB, 3 pages). Your document is encrypted during upload and processed securely.",
+          description: "Drop your invoice or receipt into the upload area. We support all invoice formats and extract data from them instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Data Extraction",
-          description: "Our AI extracts vendor info, line items, amounts, taxes, dates, and formats everything in a structured format.",
+          description: "Our AI extracts vendor information, line items, amounts, tax details, dates, and formats everything into structured data.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about vendor details, amounts, dates, or any aspect of your invoice.",
+          description: "Ask any question about vendor details, amounts, or payment dates and get instant answers. Streamline your bookkeeping.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for invoice and receipt data extraction. The AI identifies structured data, preserves decimal precision, and formats output for easy use. Documents are immediately deleted after extraction.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -1513,7 +1502,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI-powered data extraction for invoices and receipts.",
       mission: "Our mission is to simplify invoice data extraction for businesses and individuals. Whether you're managing expenses, processing vendor invoices, or organizing receipts, we provide free AI tools to extract structured data quickly and accurately.",
-      whatWeDo: "We analyze invoices and receipts using advanced AI (Claude 3.5 Haiku) to extract vendor information, line items, amounts, taxes, dates, and payment terms. Our tools convert unstructured invoice PDFs into Excel-ready structured data for easy accounting and bookkeeping.",
+      whatWeDo: "We analyze invoices and receipts using advanced AI to extract vendor information, line items, amounts, taxes, dates, and payment terms. Our tools convert unstructured invoice PDFs into Excel-ready structured data for easy accounting and bookkeeping.",
       whyWeExist: "Manual invoice data entry is time-consuming and error-prone. Small businesses and individuals waste hours extracting data from invoices for accounting. We built this tool to automate invoice data extraction and help users save time while maintaining accurate financial records.",
       whoItsFor: [
         "Small business owners processing vendor invoices",
@@ -1573,7 +1562,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Compliance Document Analyzer (compliance.yappdf.ai), a free AI-powered compliance and regulatory document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Compliance Document Analyzer analyzes compliance policies, audits, and regulatory documents to detect missing clauses, summarize requirements, and identify review areas.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Compliance Document Analyzer analyzes compliance policies, audits, and regulatory documents to detect missing clauses, summarize requirements, and identify review areas.",
       userResponsibilities: [
         
         
@@ -1608,23 +1597,22 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         {
           number: 1,
           title: "Upload Your Document",
-          description: "Upload a compliance policy, audit report, or regulatory framework document in PDF format (max 2MB, 3 pages). Your document is encrypted during upload.",
+          description: "Drop your compliance policy or audit report into the upload area. We support GDPR, HIPAA, and SOC2 documents instantly.",
           icon: "",
         },
         {
           number: 2,
           title: "AI Compliance Analysis",
-          description: "Our AI analyzes the document against compliance frameworks, identifies missing clauses, detects red flags, and highlights review areas.",
+          description: "Our AI analyzes against regulatory frameworks, identifies missing requirements, detects red flags, and highlights compliance gaps.",
           icon: "",
         },
         {
           number: 3,
           title: "Ask Questions",
-          description: "Chat with the AI to ask specific questions about GDPR, HIPAA, ISO, SOC2, missing clauses, or any aspect of your compliance document.",
+          description: "Ask any question about GDPR, HIPAA, ISO, SOC2, or compliance gaps and get instant answers. Stay audit-ready always.",
           icon: "",
         },
       ],
-      technicalDetails: "We use Groq's LLaMA model for compliance and regulatory document analysis. The AI identifies policy gaps, compares against standard frameworks, and prioritizes findings by severity. Documents are immediately deleted after analysis.",
       security: [
         "Your PDFs are securely handled and never permanently stored.",
          "All data transmission is encrypted using HTTPS.",
@@ -1664,7 +1652,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     about: {
       introduction: "AI-powered analysis for compliance policies, audits, and regulatory documents.",
       mission: "Our mission is to help organizations identify compliance gaps and strengthen their regulatory posture. Whether you're reviewing GDPR policies, HIPAA documentation, ISO 27001 controls, or SOC2 frameworks, we provide free AI tools to detect missing clauses and highlight areas needing attention.",
-      whatWeDo: "We analyze compliance documents using advanced AI (Claude 3.5 Haiku) to identify missing clauses, detect policy gaps, summarize compliance requirements, flag potential risks, and recommend remediation priorities. Our tools help compliance teams quickly assess policy completeness and identify improvement areas.",
+      whatWeDo: "We analyze compliance documents using advanced AI to identify missing clauses, detect policy gaps, summarize compliance requirements, flag potential risks, and recommend remediation priorities. Our tools help compliance teams quickly assess policy completeness and identify improvement areas.",
       whyWeExist: "Compliance documentation is complex and constantly evolving. Organizations struggle to identify gaps in their policies and ensure alignment with regulatory frameworks. We built this tool to help compliance teams conduct preliminary policy reviews and prioritize remediation efforts efficiently.",
       whoItsFor: [
         "Compliance officers reviewing policy documents",
