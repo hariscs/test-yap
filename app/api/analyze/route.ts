@@ -6,8 +6,6 @@
  * Called ONCE per PDF upload to generate analysis and cache results.
  *
  * ABUSE PREVENTION:
- * - Requires Firebase authentication
- * - Enforces daily limits (1 per day per user)
  * - Validates file constraints server-side
  * - Tracks usage in Firestore
  *

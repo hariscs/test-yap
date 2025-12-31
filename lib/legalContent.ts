@@ -45,8 +45,8 @@ export interface LegalContent {
       icon: string;
     }[];
     technicalDetails: string;
-    security: string;
-    limitations: string;
+    security: string[];
+    limitations: string[];
   };
 
   // Disclaimer
@@ -85,21 +85,18 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 25, 2025",
       introduction: "At YapPDF.ai, we respect your privacy. This policy explains how we collect, use, and protect your information when you use our free PDF chat service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
         "PDF file names and sizes (not the content)",
         "Usage statistics (number of PDFs analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide and improve our AI-powered PDF analysis service",
-        "To enforce daily usage limits (1 PDF per day per user)",
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your PDF content is processed in real-time and NOT permanently stored on our servers. We only cache analysis results temporarily (60 minutes) to improve performance. Your files are automatically deleted after processing.",
-      dataSharing: "We DO NOT sell, rent, or share your personal information with third parties. Your PDF content is processed using Anthropic's Claude API under their data processing terms. We use Google Firebase for authentication and usage tracking.",
+      dataStorage: "Your PDF content is processed in real-time and  not permanently stored on our servers. We only cache analysis results temporarily (60 minutes) to improve performance. Your files are automatically deleted after processing.",
+      dataSharing: "We do  not sell, rent, or share your personal information with third parties. Your PDF content is processed using Anthropic's Claude API under their data processing terms.",
       userRights: [
         "Access your data: Contact us to request a copy of your data",
         "Delete your data: Request account and data deletion at any time",
@@ -107,7 +104,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Opt-out: Stop using the service at any time",
         "Right to be forgotten (GDPR): EU users can request complete data deletion",
       ],
-      cookies: "We use essential cookies for authentication and session management. We also use Google Analytics cookies to understand how users interact with our site. You can disable non-essential cookies via our cookie consent banner.",
+      cookies: "We use essential cookies for   session management. We also use Google Analytics cookies to understand how users interact with our site. You can disable non-essential cookies via our cookie consent banner.",
       gdprCompliance: "For EU users: We comply with GDPR requirements. Your data is processed lawfully with your consent. You have the right to access, rectify, erase, restrict processing, data portability, and object to processing. To exercise these rights, contact us at privacy@yappdf.ai.",
       contactInfo: "For privacy concerns, email: privacy@yappdf.ai",
     },
@@ -120,8 +117,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "You must be at least 13 years old to use this service",
         "You must have rights to the PDFs you upload",
         "You are responsible for the content you upload",
-        "You must not upload illegal, harmful, or offensive content",
-        "You must not attempt to abuse or circumvent usage limits",
+        "You must  not upload illegal, harmful, or offensive content",
+        "You must  not attempt to abuse or circumvent usage limits",
       ],
       prohibitedUses: [
         "Uploading malware, viruses, or malicious files",
@@ -132,8 +129,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Creating multiple accounts to bypass daily limits",
       ],
       intellectualProperty: "YapPDF.ai and all related trademarks, logos, and content are owned by us. The AI-generated analysis results are provided to you for personal use. You retain ownership of your uploaded PDFs.",
-      limitationOfLiability: "YapPDF.ai is provided \"as-is\" without warranties. We are not liable for any damages arising from use of the service, including but not limited to data loss, inaccurate AI responses, or service interruptions. Maximum liability is limited to $100.",
-      disclaimer: "Our AI service may make mistakes. Do not rely solely on AI-generated responses for critical decisions. Always verify important information. We are not responsible for decisions made based on AI analysis.",
+      limitationOfLiability: "YapPDF.ai is provided \"as-is\" without warranties. We are  not liable for any damages arising from use of the service, including but  not limited to data loss, inaccurate AI responses, or service interruptions. Maximum liability is limited to $100.",
+      disclaimer: "Our AI service may make mistakes. Do  not rely solely on AI-generated responses for critical decisions. Always verify important information. We are  not responsible for decisions made based on AI analysis.",
       termination: "We reserve the right to terminate or suspend access to users who violate these terms, abuse the service, or engage in harmful activities. You can terminate your account at any time by contacting us.",
       governingLaw: "These terms are governed by the laws of the United States. Any disputes will be resolved in US courts.",
       changes: "We may update these terms at any time. Continued use of the service after changes constitutes acceptance of new terms. We will notify users of significant changes via email.",
@@ -162,17 +159,26 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Anthropic's Claude 3.5 Haiku model for AI processing. PDFs are extracted using PDF.js in your browser. Text is sent securely to Claude's API for analysis. Results are cached for 60 minutes for quickly responses.",
-      security: "Your PDFs are securely handled and never permanently stored. We use Google Firebase for authentication. All data transmission is encrypted using HTTPS. We follow industry best practices for data security.",
-      limitations: "Free tier: 1 PDF per day (resets at midnight UTC), 2MB max file size, 3 pages max, text-based PDFs only (no scanned images). AI may make mistakes - always verify important information.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
+      
     },
 
     disclaimer: {
       introduction: "Important disclaimers about using YapPDF.ai: Please read this disclaimer carefully before using our service. By accessing or using YapPDF.ai, you acknowledge that you have read, understood, and agree to be bound by the following terms.",
-      noWarranty: "YapPDF.ai is provided \"as-is\" without any warranties, express or implied. We do not guarantee accuracy, reliability, or availability of the service.",
-      accuracyLimitation: "AI-generated analysis may contain errors, inaccuracies, or misinterpretations. Our AI reads PDFs and provides responses based on its training, but it is not perfect. Always verify critical information independently.",
-      professionalAdviceWarning: "YapPDF.ai is a general-purpose tool and NOT a substitute for professional advice. Do not use it for legal, medical, financial, or other professional decisions. Consult qualified professionals for expert guidance.",
-      liabilityLimitation: "We are not liable for any decisions made based on AI analysis. You use the service at your own risk. We are not responsible for data loss, inaccurate responses, or any damages arising from service use.",
-      externalLinks: "Our website may contain links to external sites. We are not responsible for the content or privacy practices of third-party websites.",
+      noWarranty: "YapPDF.ai is provided without any warranties, express or implied. We do  not guarantee accuracy, reliability, or availability of the service.",
+      accuracyLimitation: "AI-generated analysis may contain errors, inaccuracies, or misinterpretations. Our AI reads PDFs and provides responses based on its training, but it is  not perfect. Always verify critical information independently.",
+      professionalAdviceWarning: "YapPDF.ai is a general-purpose tool and  not a substitute for professional advice. Do  not use it for legal, medical, financial, or other professional decisions. Consult qualified professionals for expert guidance.",
+      liabilityLimitation: "We are  not liable for any decisions made based on AI analysis. You use the service at your own risk. We are  not responsible for data loss, inaccurate responses, or any damages arising from service use.",
+      externalLinks: "Our website may contain links to external sites. We are  not responsible for the content or privacy practices of third-party websites.",
     },
 
     contact: {
@@ -218,21 +224,18 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 25, 2025",
       introduction: "At Legal Clause Finder (YapPDF.ai), we understand the sensitive nature of legal documents. This policy explains how we protect your confidential information.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
         "Legal document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered legal document analysis",
-        "To enforce daily usage limits (1 legal document per day per user)",
         "To prevent abuse and unauthorized access",
         "To communicate service updates relevant to legal professionals",
         "To improve our legal document analysis capabilities",
       ],
       dataStorage: "Your legal documents are processed in real-time and never stored on our servers. We understand attorney-client privilege and confidentiality. Document content is immediately discarded after analysis. Only file names and timestamps are logged for usage tracking.",
-      dataSharing: "We DO NOT share your legal documents with anyone. Documents are processed using Anthropic's Claude API under strict confidentiality terms. We do not use your documents to train AI models. Your client confidentiality is paramount.",
+      dataSharing: "We DO  not share your legal documents with anyone. Documents are processed using Anthropic's Claude API under strict confidentiality terms. We do  not use your documents to train AI models. Your client confidentiality is paramount.",
       userRights: [
         "Access your data: Request a copy of usage logs (no document content stored)",
         "Delete your data: Request complete account deletion",
@@ -241,18 +244,18 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Right to be forgotten (GDPR): EU users can request complete data deletion",
       ],
       cookies: "We use essential cookies for authentication only. No third-party advertising cookies. No tracking cookies. Only Google Analytics for aggregate usage (anonymized).",
-      gdprCompliance: "For EU legal professionals: Full GDPR compliance. Your data is processed with explicit consent. Legal basis: Performance of contract. Data retention: Minimal (usage logs only, no document content). Exercise your rights by contacting privacy@yappdf.ai.",
+      gdprCompliance: "For EU legal professionals Full GDPR compliance. Your data is processed with explicit consent. Legal basis Performance of contract. Data retention Minimal (usage logs only, no document content). Exercise your rights by contacting privacy@yappdf.ai.",
       contactInfo: "For privacy concerns related to legal documents: privacy@yappdf.ai",
     },
 
     terms: {
       lastUpdated: "October 25, 2025",
       introduction: "Welcome to Legal Clause Finder by YapPDF.ai. These terms govern your use of our legal document analysis and chat tool.",
-      serviceDescription: "Legal Clause Finder is an AI-powered tool designed to help legal professionals analyze documents and chat with contracts. Upload documents for instant analysis, then use interactive chat to ask about specific clauses, terms, and obligations. It is NOT a substitute for legal advice from licensed attorneys. Free tier: 1 legal document per day with unlimited chat questions.",
+      serviceDescription: "Legal Clause Finder is an AI-powered tool designed to help legal professionals analyze documents and chat with contracts. Upload documents for instant analysis, then use interactive chat to ask about specific clauses, terms, and obligations. It is  not a substitute for legal advice from licensed attorneys.",
       userResponsibilities: [
         "You must have authorization to upload legal documents",
         "You are responsible for maintaining client confidentiality",
-        "You must not upload privileged documents without proper safeguards",
+        "You must  not upload privileged documents without proper safeguards",
         "You must verify all AI-generated analysis independently",
         "You must comply with bar association rules regarding technology use",
       ],
@@ -264,8 +267,8 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Using for illegal activities or unethical legal practices",
       ],
       intellectualProperty: "Legal Clause Finder and all trademarks are our property. AI-generated analysis is provided for your professional use. You retain all rights to your uploaded documents.",
-      limitationOfLiability: "LEGAL CLAUSE FINDER IS NOT A LAW FIRM. WE DO NOT PROVIDE LEGAL ADVICE. AI analysis may contain errors. We are not liable for any damages arising from reliance on AI-generated analysis. Maximum liability: $100. Always consult licensed attorneys for legal decisions.",
-      disclaimer: "This tool is for informational purposes only. AI may misinterpret legal language, miss critical clauses, or provide incorrect analysis. Do not rely on AI for legal advice. Always have documents reviewed by qualified legal counsel.",
+      limitationOfLiability: "Legal Clause Finder is  not a law firm. We do  not provide legal advice. AI analysis may contain errors. We are  not liable for any damages arising from reliance on AI-generated analysis.",
+      disclaimer: "This tool is for informational purposes only. AI may misinterpret legal language, miss critical clauses, or provide incorrect analysis. Do  not rely on AI for legal advice. Always have documents reviewed by qualified legal counsel.",
       termination: "We reserve the right to terminate access for violations of these terms or misuse of legal analysis features. You may cancel at any time.",
       governingLaw: "Governed by US law. Disputes resolved in US courts.",
       changes: "We may update these terms. Continued use constitutes acceptance. Major changes will be communicated via email.",
@@ -294,17 +297,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "Uses Groq's LLaMA model with legal-specific prompts. Documents processed in-memory only. No disk storage. All communication encrypted (HTTPS).",
-      security: "Legal documents are never stored permanently. Processed in real-time and immediately discarded. Your confidential documents remain confidential. Zero-storage policy for document content.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. AI is NOT a lawyer. Always verify analysis with legal counsel. Not a substitute for professional legal review.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "CRITICAL LEGAL DISCLAIMERS - READ CAREFULLY:",
-      noWarranty: "Legal Clause Finder is provided \"as-is\" with NO WARRANTIES. We do not guarantee accuracy of legal analysis. AI may make mistakes in interpreting legal language.",
-      accuracyLimitation: "AI-GENERATED LEGAL ANALYSIS MAY BE INCORRECT. Do not rely solely on AI for legal decisions. AI may misinterpret clauses, miss critical terms, or provide inaccurate analysis. Always verify with licensed attorneys.",
-      professionalAdviceWarning: "THIS IS NOT LEGAL ADVICE. Legal Clause Finder is a document analysis tool, not a law firm. We do not provide legal advice. Do not make legal decisions based on AI analysis. Consult licensed attorneys for legal advice. We are not liable for legal consequences of relying on this tool.",
-      liabilityLimitation: "WE ARE NOT LIABLE FOR ANY LEGAL DAMAGES. This includes but not limited to missed deadlines, incorrect contract interpretation, overlooked clauses, or adverse legal outcomes. Use at your own risk. Maximum liability: $100.",
-      externalLinks: "Links to external legal resources are for convenience only. We do not endorse or guarantee accuracy of external content.",
+      introduction: "The following information outlines important limitations and responsibilities associated with using this service. By continuing, you acknowledge that results may vary and that all outputs should be independently reviewed before relying on them for decisions or actions.",
+      noWarranty: "Legal Clause Finder is provided \"as-is\" with NO WARRANTIES. We do  not guarantee accuracy of legal analysis. AI may make mistakes in interpreting legal language.",
+      accuracyLimitation: "Do  not rely solely on AI for legal decisions. AI may misinterpret clauses, miss critical terms, or provide inaccurate analysis. Always verify with licensed attorneys.",
+      professionalAdviceWarning: "THIS IS  not legal advice. Legal Clause Finder is a document analysis tool,  not a law firm. We do  not provide legal advice. Do  not make legal decisions based on AI analysis. Consult licensed attorneys for legal advice. We are  not liable for legal consequences of relying on this tool.",
+      liabilityLimitation: " This includes but  not limited to missed deadlines, incorrect contract interpretation, overlooked clauses, or adverse legal outcomes. Use at your own risk.",
+      externalLinks: "Links to external legal resources are for convenience only. We do  not endorse or guarantee accuracy of external content.",
     },
 
     contact: {
@@ -341,7 +352,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free to use with daily limits",
         "Secure handling - documents are never permanently stored",
       ],
-      commitment: "We are committed to making legal document analysis accessible and affordable for everyone. However, Legal Clause Finder is not a substitute for professional legal advice. Always consult with a licensed attorney for important legal matters. Your privacy is our priority - legal documents are processed securely in real-time.",
+      commitment: "We are committed to making legal document analysis accessible and affordable for everyone. However, Legal Clause Finder is  not a substitute for professional legal advice. Always consult with a licensed attorney for important legal matters. Your privacy is our priority - legal documents are processed securely in real-time.",
     },
   },
 
@@ -350,29 +361,24 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 25, 2025",
       introduction: "At Medical Document Analyzer (YapPDF.ai), we take your health information privacy seriously. This policy explains how we handle medical documents and protect your sensitive health data.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
         "Medical document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered medical document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
         "To prevent abuse and ensure system availability",
         "To communicate service updates or security issues",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "CRITICAL: We do NOT store your medical documents. They are processed in real-time and immediately discarded. Only metadata (file name, size, analysis timestamp) is logged. Your actual medical information never touches our servers permanently.",
-      dataSharing: "We never share your medical documents with third parties. Your health information is processed solely for providing the analysis service and is immediately deleted. We do not sell, rent, or share your medical data with anyone.",
+      dataStorage: "We do  not store your medical documents. They are processed in real-time and immediately discarded. Only metadata (file name, size, analysis timestamp) is logged. Your actual medical information never touches our servers permanently.",
+      dataSharing: "We never share your medical documents with third parties. Your health information is processed solely for providing the analysis service and is immediately deleted. We do  not sell, rent, or share your medical data with anyone.",
       userRights: [
-        "Access your profile data and usage history",
-        "Delete your account and all associated metadata",
         "Request a copy of your data",
         "Opt-out of email communications",
         "Report privacy concerns to support@yappdf.ai",
       ],
-      cookies: "We use essential cookies for authentication and session management. No tracking cookies are used. We do not use cookies to track your medical information.",
+      cookies: "We use essential cookies for   session management. No tracking cookies are used. We do  not use cookies to track your medical information.",
       gdprCompliance: "For EU users: You have the right to data portability, the right to be forgotten, and the right to restrict processing under GDPR. Contact us to exercise these rights.",
       contactInfo: "For privacy questions or health data concerns, contact: medical-privacy@yappdf.ai",
     },
@@ -380,28 +386,27 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 25, 2025",
       introduction: "These Terms of Service govern your use of Medical Document Analyzer, a specialized tool by YapPDF.ai for analyzing medical reports and chatting with health documents.",
-      serviceDescription: "Medical Document Analyzer is a free AI-powered tool that helps you understand medical documents through instant analysis and interactive chat. Upload documents for plain language summaries, then use chat to ask specific questions about your results, test values, diagnoses, and medical terms. This service is educational only and NOT medical advice. Free tier: 1 medical document per day with unlimited chat questions.",
+      serviceDescription: "Medical Document Analyzer is a free AI-powered tool that helps you understand medical documents through instant analysis and interactive chat. Upload documents for plain language summaries, then use chat to ask specific questions about your results, test values, diagnoses, and medical terms. This service is educational only and  not medical advice.  ",
       userResponsibilities: [
         "You are responsible for the accuracy of uploaded medical documents",
         "You must have legal right to upload and analyze the medical documents you submit",
-        "You understand this is an educational tool, NOT medical advice or diagnosis",
+        "You understand this is an educational tool,  not medical advice or diagnosis",
         "You will consult qualified healthcare professionals for all medical decisions",
-        "You will not use this service for emergency medical situations (call 911 instead)",
-        "You will respect daily usage limits (1 document per day)",
+        "You will  not use this service for emergency medical situations",
       ],
       prohibitedUses: [
-        "Do NOT use for medical emergencies - call 911 or seek immediate medical attention",
-        "Do NOT rely on this analysis for medical diagnoses or treatment decisions",
-        "Do NOT upload documents you don't have permission to analyze",
-        "Do NOT use to circumvent professional medical consultations",
-        "Do NOT attempt to exceed daily limits through multiple accounts",
-        "Do NOT upload documents containing others' health information without consent",
+        "Do  not use for medical emergencies, seek immediate medical attention",
+        "Do  not rely on this analysis for medical diagnoses or treatment decisions",
+        "Do  not upload documents you don't have permission to analyze",
+        "Do  not use to circumvent professional medical consultations",
+        "Do  not attempt to exceed daily limits through multiple accounts",
+        "Do  not upload documents containing others' health information without consent",
       ],
       intellectualProperty: "The AI analysis and insights generated are provided for your personal, non-commercial use. You retain rights to your uploaded documents. We claim no ownership of your medical information.",
-      limitationOfLiability: "CRITICAL MEDICAL DISCLAIMER: This service is NOT a substitute for professional medical advice, diagnosis, or treatment. We are NOT liable for any medical decisions made based on our analysis. ALWAYS consult qualified healthcare professionals. Our liability is limited to the amount you paid for the service (which is $0 for free users).",
-      disclaimer: "This service is provided 'as is' without warranties. We do not guarantee medical accuracy. AI analysis may contain errors or misinterpretations. never rely solely on this tool for health decisions. For serious medical concerns, consult licensed healthcare providers immediately.",
-      termination: "We reserve the right to terminate access for users who: (1) violate terms, (2) exceed usage limits, (3) attempt to misuse the service, or (4) use the service for prohibited purposes. You may delete your account at any time.",
-      governingLaw: "These terms are governed by United States law. HIPAA Notice: While we handle health information securely, we are NOT a covered entity under HIPAA. This service does not create a patient-provider relationship.",
+      limitationOfLiability: " This service is  not a substitute for professional medical advice, diagnosis, or treatment. We are  not liable for any medical decisions made based on our analysis.  always consult qualified healthcare professionals.",
+      disclaimer: "This service is provided without warranties. We do  not guarantee medical accuracy. AI analysis may contain errors or misinterpretations. never rely solely on this tool for health decisions. For serious medical concerns, consult licensed healthcare providers immediately.",
+      termination: "We reserve the right to terminate access for users who violate terms, attempt to misuse the service, or use the service for prohibited purposes. You may delete your account at any time.",
+      governingLaw: "These terms are governed by United States law. HIPAA Notice: While we handle health information securely, we are  not a covered entity under HIPAA. This service does  not create a patient-provider relationship.",
       changes: "We may update these terms with 30 days notice. Continued use after changes constitutes acceptance. For medical documents, we will notify users of any changes affecting health data handling.",
     },
 
@@ -428,23 +433,31 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for medical document interpretation. The AI recognizes medical terminology, lab values, diagnostic codes, and clinical language. Documents are processed securely and immediately deleted.",
-      security: "Your medical documents are encrypted in transit (HTTPS), processed securely, and IMMEDIATELY deleted after analysis. We never store medical document content.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. IMPORTANT: AI may misinterpret complex medical language, cannot replace professional medical judgment, and is not suitable for emergencies. ALWAYS verify with healthcare professionals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "MEDICAL DISCLAIMER: Medical Document Analyzer is an educational tool for understanding medical documents. It is NOT medical advice, diagnosis, or treatment.",
-      noWarranty: "This service is provided WITHOUT ANY WARRANTY regarding medical accuracy. We do not guarantee that AI interpretations are medically correct or complete. Healthcare is complex - AI analysis may miss critical details.",
+      introduction: " Medical Document Analyzer is an educational tool for understanding medical documents. It is  not medical advice, diagnosis, or treatment.",
+      noWarranty: "This service is providedwithout any warranty regarding medical accuracy. We do  not guarantee that AI interpretations are medically correct or complete. Healthcare is complex  AI analysis may miss critical details.",
       accuracyLimitation: "While we strive for accuracy, AI analysis of medical documents may contain errors, misinterpretations, or incomplete information. Medical terminology is complex and context-dependent. Always verify with qualified healthcare professionals.",
-      professionalAdviceWarning: "CRITICAL: This tool does NOT replace consultation with licensed healthcare providers. never make medical decisions based solely on this analysis. For diagnoses, treatment, or medical advice, consult doctors, nurses, or other qualified healthcare professionals. In emergencies, call 911 immediately.",
-      liabilityLimitation: "We are NOT liable for medical decisions, diagnoses, or outcomes based on our analysis. You assume all risks associated with using this educational tool. Our total liability is limited to $0 (the cost of the free service).",
-      externalLinks: "We may provide educational links about medical conditions. These are for information only and do not constitute medical recommendations. Consult healthcare providers before acting on any medical information.",
+      professionalAdviceWarning: "This tool does  not replace consultation with licensed healthcare providers. never make medical decisions based solely on this analysis. For diagnoses, treatment, or medical advice, consult doctors, nurses, or other qualified healthcare professionals. In emergencies, call 911 immediately.",
+      liabilityLimitation: "We are  not liable for medical decisions, diagnoses, or outcomes based on our analysis. You assume all risks associated with using this educational tool. Our total liability is limited to $0 (the cost of the free service).",
+      externalLinks: "We may provide educational links about medical conditions. These are for information only and do  not constitute medical recommendations. Consult healthcare providers before acting on any medical information.",
     },
 
     contact: {
-      introduction: "Questions about medical document analysis? We're here to help (but remember, we're not doctors!):",
+      introduction: "Questions about medical document analysis? We're here to help (but remember, we're  not doctors!):",
       email: "medical-support@yappdf.ai",
-      responseTime: "We respond within 24-48 hours for technical issues. For MEDICAL EMERGENCIES, do NOT contact us - call 911 or seek immediate medical attention.",
+      responseTime: "We respond within 24-48 hours for technical issues. For medical emergencies, do  not contact us.",
       supportedIssues: [
         "Technical issues with document upload or analysis",
         "Questions about how the medical AI works",
@@ -475,7 +488,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Free daily usage with clear limits",
         "Privacy-first processing with immediate file deletion",
       ],
-      commitment: "We are committed to improving patient education and health literacy. However, this tool is not a substitute for professional medical advice. Always consult qualified healthcare providers for medical decisions. We prioritize your privacy - medical documents are processed in real-time and immediately discarded to protect your health information.",
+      commitment: "We are committed to improving patient education and health literacy. However, this tool is  not a substitute for professional medical advice. Always consult qualified healthcare providers for medical decisions. We prioritize your privacy - medical documents are processed in real-time and immediately discarded to protect your health information.",
     },
   },
 
@@ -484,21 +497,18 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Finance Document Analyzer, protecting your financial information is our top priority. This policy explains how we handle your data when you use our financial document analysis service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
         "PDF file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered financial document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
       dataStorage: "<strong>IMPORTANT:</strong> Your financial document content is <strong>never stored</strong>. Documents are processed in real-time and immediately discarded after analysis. We only store metadata (file name, size, upload date) for usage tracking. All processing happens in encrypted memory.",
-      dataSharing: "We <strong>never share, sell, or disclose</strong> your financial information to third parties. Your documents are processed by Anthropic's Claude API under strict data protection agreements. Anthropic does not train AI models on your data. We use Firebase for authentication only - no financial data touches Firebase.",
+      dataSharing: "We <strong>never share, sell, or disclose</strong> your financial information to third parties. Your documents are processed by Anthropic's Claude API under strict data protection agreements. Anthropic does  not train AI models on your data. ",
       userRights: [
         "Access your account data and usage history",
         "Delete your account and all associated data",
@@ -506,7 +516,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Opt out of non-essential communications",
         "Request details about how your data is processed",
       ],
-      cookies: "We use essential cookies for authentication (via Firebase Auth) and usage limits. We use Google AdSense cookies to display ads. You can block ads with an ad blocker, but this will prevent access to the free tier. No financial data is stored in cookies.",
+      cookies: "We use Google AdSense cookies to display ads. You can block ads with an ad blocker, but this will prevent access to the free tier. No financial data is stored in cookies.",
       gdprCompliance: "For EU users: We comply with GDPR. You have the right to access, rectify, erase, restrict processing, and port your data. Financial documents are processed and immediately deleted - we retain no copies. Contact us to exercise your GDPR rights.",
       contactInfo: "support@yappdf.ai",
     },
@@ -514,14 +524,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Finance Document Analyzer (finance.yappdf.ai). By using our service, you agree to these terms.",
-      serviceDescription: "Finance Document Analyzer is an AI-powered tool that analyzes financial documents (bank statements, invoices, tax documents, receipts) to provide expense categorization, summaries, and anomaly detection. The service is provided 'as-is' for informational purposes only.",
+      serviceDescription: "Finance Document Analyzer is an AI-powered tool that analyzes financial documents (bank statements, invoices, tax documents, receipts) to provide expense categorization, summaries, and anomaly detection. The service is provided   for informational purposes only.",
       userResponsibilities: [
         "You must be 18+ years old to use this service",
         "You are responsible for the accuracy of documents you upload",
         "You may only upload documents you own or have permission to analyze",
-        "You will not use the service for illegal activities or fraud",
-        "You will not attempt to circumvent usage limits or security measures",
-        "You understand this is NOT financial advice - consult professionals",
+        "You will  not use the service for illegal activities or fraud",
+        "You understand this is  not financial advice - consult professionals",
       ],
       prohibitedUses: [
         "Uploading documents containing others' financial information without consent",
@@ -529,12 +538,11 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
         "Relying on output as professional financial, tax, or investment advice",
       ],
       intellectualProperty: "All AI analysis and summaries generated by our service are provided for your personal use. You retain ownership of your uploaded documents. We claim no rights to your financial data. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "<strong>CRITICAL DISCLAIMER:</strong> This service provides document analysis only, NOT financial advice. We are not responsible for financial decisions made based on our analysis. Always consult certified financial advisors, accountants, or tax professionals. We are not liable for: (1) errors in AI analysis, (2) financial losses, (3) tax penalties, (4) missed transactions or anomalies, (5) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "<strong>NO FINANCIAL ADVICE:</strong> This service is for informational purposes only. It does NOT constitute financial, tax, legal, or investment advice. Always consult qualified professionals. We make no guarantees about accuracy, completeness, or suitability of analysis. Use at your own risk.",
+      limitationOfLiability: "<strong>CRITICAL DISCLAIMER:</strong> This service provides document analysis only,  not financial advice. We are  not responsible for financial decisions made based on our analysis. Always consult certified financial advisors, accountants, or tax professionals. We are  not liable for:  errors in AI analysis,   financial losses, tax penalties,  missed transactions or anomalies, data breaches beyond our control.",
+      disclaimer: "<strong>NO FINANCIAL ADVICE:</strong> This service is for informational purposes only. It does  not constitute financial, tax, legal, or investment advice. Always consult qualified professionals. We make no guarantees about accuracy, completeness, or suitability of analysis. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -563,17 +571,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for financial document analysis. Documents are processed in encrypted memory and immediately deleted after analysis.",
-      security: "Your financial documents are transmitted via HTTPS encryption. Processing happens in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot access bank accounts, make financial recommendations, file taxes, or provide legal/accounting services. AI may make mistakes - always verify critical information with professionals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "<strong>IMPORTANT:</strong> Finance Document Analyzer is a document analysis tool, NOT a financial advisor, accountant, or tax professional. This disclaimer explains limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy, completeness, or fitness for any particular purpose. AI analysis may contain errors, omissions, or misinterpretations.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) miscategorize transactions, (2) miss small transactions, (3) misinterpret document formats, (4) fail to detect all anomalies, (5) provide incomplete summaries. Always verify AI output against original documents.",
-      professionalAdviceWarning: "<strong>NOT PROFESSIONAL ADVICE:</strong> This tool does NOT provide financial advice, tax advice, investment advice, or accounting services. Do NOT make financial decisions based solely on our analysis. Always consult: (1) Certified Financial Planners for investment decisions, (2) CPAs or tax professionals for tax matters, (3) accountants for bookkeeping, (4) attorneys for legal questions. In case of suspected fraud, contact your bank and authorities immediately.",
-      liabilityLimitation: "We are not responsible for: (1) financial losses from decisions based on our analysis, (2) tax penalties or audits, (3) missed deductions or errors, (4) investment losses, (5) fraud detection failures, (6) data breaches beyond our control. Use this tool to assist with document organization and initial review only - not as a replacement for professional services.",
-      externalLinks: "Our service may link to third-party financial institutions or resources. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "<strong>IMPORTANT:</strong> Finance Document Analyzer is a document analysis tool,  not a financial advisor, accountant, or tax professional. This disclaimer explains limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy, completeness, or fitness for any particular purpose. AI analysis may contain errors, omissions, or misinterpretations.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:   miscategorize transactions,   miss small transactions,   misinterpret document formats,   fail to detect all anomalies,   provide incomplete summaries. Always verify AI output against original documents.",
+      professionalAdviceWarning: "<strong>NOT PROFESSIONAL ADVICE:</strong> This tool does  not provide financial advice, tax advice, investment advice, or accounting services. Do  not make financial decisions based solely on our analysis. Always consult:  Certified Financial Planners for investment decisions,   CPAs or tax professionals for tax matters,   accountants for bookkeeping,   attorneys for legal questions. In case of suspected fraud, contact your bank and authorities immediately.",
+      liabilityLimitation: "We are  not responsible for:  financial losses from decisions based on our analysis,   tax penalties or audits,   missed deductions or errors,   investment losses,   fraud detection failures,   data breaches beyond our control. Use this tool to assist with document organization and initial review only -  not as a replacement for professional services.",
+      externalLinks: "Our service may link to third-party financial institutions or resources. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -613,7 +629,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Secure processing with immediate document deletion",
       ],
-      commitment: "We are committed to financial privacy and security. However, this tool is NOT a substitute for professional financial advice. Always consult certified financial advisors, CPAs, or tax professionals for financial decisions. We prioritize your security - financial documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
+      commitment: "We are committed to financial privacy and security. However, this tool is  not a substitute for professional financial advice. Always consult certified financial advisors, CPAs, or tax professionals for financial decisions. We prioritize your security - financial documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
     },
   },
 
@@ -623,11 +639,10 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Resume Optimizer, we respect your privacy and understand the sensitive nature of resume data. This policy explains how we handle your information when you use our free resume optimization service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+         
         "Resume file names and sizes (not the content)",
         "Usage statistics (number of resumes analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered resume optimization and analysis",
@@ -636,16 +651,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your resume content is never permanently stored. Resumes are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
-      dataSharing: "We do NOT sell, rent, or share your resume data with third parties. Resume content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your resume content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no resume content).",
+      dataStorage: "Your resume content is never permanently stored. Resumes are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking.",
+      dataSharing: "We do  not sell, rent, or share your resume data with third parties. Resume content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your resume content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no resume content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no resume content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store resume content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -653,16 +668,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Resume Optimizer (resume.yappdf.ai), a free AI-powered resume analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Resume Optimizer analyzes your resume or CV PDF to provide keyword matching, formatting suggestions, job-fit scoring, and ATS (Applicant Tracking System) optimization recommendations. The service is 100% free with daily usage limits (1 resume per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Resume Optimizer analyzes your resume or CV PDF to provide keyword matching, formatting suggestions, job-fit scoring, and ATS (Applicant Tracking System) optimization recommendations.   Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate resume optimization purposes",
-        "Respect the daily upload limit (1 resume per day)",
+         
         "Ensure uploaded resumes don't contain illegal, fraudulent, or stolen content",
-        "Understand this service provides guidance, NOT professional career counseling",
+        "Understand this service provides guidance,  not professional career counseling",
         "Verify all AI suggestions before implementing them",
-        "Do not share your account or attempt to bypass usage limits",
+         
       ],
       prohibitedUses: [
         "Uploading resumes containing false or fabricated information",
@@ -670,13 +685,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on output as professional career counseling or legal advice",
         "Uploading resumes belonging to others without permission",
       ],
       intellectualProperty: "All AI analysis, suggestions, and feedback generated by our service are provided for your personal use. You retain full ownership of your uploaded resume. We claim no rights to your resume content. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides resume optimization guidance only, NOT professional career counseling. We are not responsible for job application outcomes, interview failures, or career decisions made based on our suggestions. We are not liable for: (1) errors in AI analysis, (2) rejection by ATS systems, (3) missed job opportunities, (4) incorrect keyword suggestions, (5) formatting issues, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO CAREER ADVICE: This service is for educational purposes only. It does NOT constitute professional career counseling, recruiting services, or legal advice. Always research specific job requirements and tailor your resume accordingly. We make no guarantees about job application success, ATS compatibility, or hiring outcomes. Use at your own risk.",
+      limitationOfLiability: "This service provides resume optimization guidance only,  not professional career counseling. We are  not responsible for job application outcomes, interview failures, or career decisions made based on our suggestions. We are  not liable for:  errors in AI analysis,   rejection by ATS systems,   missed job opportunities,   incorrect keyword suggestions,   formatting issues,   data breaches beyond our control.  ",
+      disclaimer: "  This service is for educational purposes only. It does  not constitute professional career counseling, recruiting services, or legal advice. Always research specific job requirements and tailor your resume accordingly. We make no guarantees about job application success, ATS compatibility, or hiring outcomes. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -705,17 +720,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for resume analysis and ATS optimization. The AI evaluates structure, keywords, formatting consistency, and professional presentation. Documents are immediately deleted after analysis.",
-      security: "Your resume is transmitted via HTTPS encryption and processed in secure, isolated memory. Resumes are never stored on disk. After analysis, all resume content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot guarantee job interviews, replace career counselors, or ensure ATS compatibility for all systems. AI may make mistakes - always verify suggestions.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Resume Optimizer is a resume analysis tool, NOT a career counselor, recruiter, or hiring expert. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee job application success, interview invitations, or hiring outcomes. AI analysis may contain errors, omissions, or suggestions that don't fit your specific situation.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) suggest irrelevant keywords for your industry, (2) miss important qualifications, (3) provide generic formatting advice, (4) misinterpret resume context, (5) fail to account for industry-specific standards. Always use professional judgment when implementing suggestions.",
-      professionalAdviceWarning: "NOT PROFESSIONAL CAREER COUNSELING: This tool does NOT provide professional career advice, recruiting services, or job placement assistance. Do NOT make career decisions based solely on our analysis. Always: (1) research specific job descriptions and requirements, (2) consult career counselors for strategic advice, (3) tailor your resume to each application, (4) verify ATS compatibility with target companies. Different industries, roles, and companies have unique resume standards - our general guidance may not apply to all situations.",
-      liabilityLimitation: "We are not responsible for: (1) job application rejections, (2) missed opportunities due to resume issues, (3) ATS system failures, (4) incorrect keyword suggestions, (5) formatting problems in different systems, (6) career setbacks from following our advice. Use this tool as one input among many in your job search - not as the sole guide for resume creation.",
-      externalLinks: "Our service may link to third-party career resources, job boards, or resume services. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Resume Optimizer is a resume analysis tool,  not a career counselor, recruiter, or hiring expert. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee job application success, interview invitations, or hiring outcomes. AI analysis may contain errors, omissions, or suggestions that don't fit your specific situation.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:  suggest irrelevant keywords for your industry,   miss important qualifications,   provide generic formatting advice,   misinterpret resume context,   fail to account for industry-specific standards. Always use professional judgment when implementing suggestions.",
+      professionalAdviceWarning: "This tool does  not provide professional career advice, recruiting services, or job placement assistance. Do  not make career decisions based solely on our analysis. Always:  research specific job descriptions and requirements,   consult career counselors for strategic advice,   tailor your resume to each application,   verify ATS compatibility with target companies. Different industries, roles, and companies have unique resume standards - our general guidance may  not apply to all situations.",
+      liabilityLimitation: "We are  not responsible for job application rejections,   missed opportunities due to resume issues,   ATS system failures,   incorrect keyword suggestions,   formatting problems in different systems,   career setbacks from following our advice. Use this tool as one input among many in your job search -  not as the sole guide for resume creation.",
+      externalLinks: "Our service may link to third-party career resources, job boards, or resume services. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -737,7 +760,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       introduction: "AI-powered resume analysis with keyword matching, formatting suggestions, and ATS compatibility checks.",
       mission: "Our mission is to help job seekers create better resumes that get past ATS systems and catch recruiters' attention. We believe everyone deserves access to professional resume feedback, regardless of budget.",
       whatWeDo: "We analyze resumes using advanced AI (Claude 3.5 Haiku) to identify keyword gaps, suggest formatting improvements, assess ATS compatibility, and provide actionable feedback. Our tools help you optimize your resume structure, quantify achievements, and tailor content for specific roles.",
-      whyWeExist: "Many qualified candidates are filtered out by ATS systems before human recruiters ever see their resumes. Professional resume reviews are expensive and not accessible to everyone. We built this tool to democratize access to resume optimization - helping job seekers improve their applications and increase their chances of landing interviews.",
+      whyWeExist: "Many qualified candidates are filtered out by ATS systems before human recruiters ever see their resumes. Professional resume reviews are expensive and  not accessible to everyone. We built this tool to democratize access to resume optimization - helping job seekers improve their applications and increase their chances of landing interviews.",
       whoItsFor: [
         "Job seekers preparing applications for ATS-based hiring systems",
         "Recent graduates creating their first professional resumes",
@@ -755,7 +778,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Full privacy - resumes immediately deleted after processing",
       ],
-      commitment: "We are committed to your privacy and career success. However, this tool is NOT a substitute for professional career counseling or recruiting services. Always research specific job requirements and tailor your resume accordingly. We prioritize your privacy - resumes are processed in real-time in encrypted memory and immediately discarded to protect your personal information.",
+      commitment: "We are committed to your privacy and career success. However, this tool is  not a substitute for professional career counseling or recruiting services. Always research specific job requirements and tailor your resume accordingly. We prioritize your privacy - resumes are processed in real-time in encrypted memory and immediately discarded to protect your personal information.",
     },
   },
 
@@ -765,29 +788,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Property Document Analyzer, we respect your privacy and understand the sensitive nature of real estate documents. This policy explains how we handle your information when you use our free property document analysis service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+        
+         
         "Document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered property document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
+        
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your property document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
-      dataSharing: "We do NOT sell, rent, or share your property documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your property document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
+      dataStorage: "Your property document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking.",
+      dataSharing: "We do  not sell, rent, or share your property documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your property document content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no document content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for  session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store document content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -795,16 +818,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Property Document Analyzer (property.yappdf.ai), a free AI-powered real estate document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Property Document Analyzer analyzes property deeds, lease agreements, and real estate contracts to extract owner details, summarize terms, and identify risk clauses. The service is 100% free with daily usage limits (1 document per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Property Document Analyzer analyzes property deeds, lease agreements, and real estate contracts to extract owner details, summarize terms, and identify risk clauses.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate property document analysis purposes",
-        "Respect the daily upload limit (1 document per day)",
+        
         "Ensure you have legal right to upload and analyze the documents",
-        "Understand this service provides analysis, NOT legal advice or real estate counseling",
+        "Understand this service provides analysis,  not legal advice or real estate counseling",
         "Verify all AI analysis with licensed real estate professionals",
-        "Do not share your account or attempt to bypass usage limits",
+         
       ],
       prohibitedUses: [
         "Uploading fraudulent or forged property documents",
@@ -812,13 +835,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on output as legal advice or professional real estate counseling",
         "Uploading documents you don't have permission to analyze",
       ],
       intellectualProperty: "All AI analysis and summaries generated by our service are provided for your personal use. You retain ownership of your uploaded documents. We claim no rights to your property documents. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides document analysis only, NOT legal advice or real estate counseling. We are not responsible for property transactions, legal disputes, or financial losses based on our analysis. We are not liable for: (1) errors in AI analysis, (2) missed clauses or risk factors, (3) property transaction failures, (4) legal disputes, (5) financial losses, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO LEGAL ADVICE: This service is for informational purposes only. It does NOT constitute legal advice, real estate counseling, or professional services. Always consult licensed real estate attorneys, agents, and professionals. We make no guarantees about analysis accuracy, completeness, or suitability for property decisions. Use at your own risk.",
+      limitationOfLiability: "This service provides document analysis only,  not legal advice or real estate counseling. We are  not responsible for property transactions, legal disputes, or financial losses based on our analysis. We are  not liable for:  errors in AI analysis,   missed clauses or risk factors,   property transaction failures,   legal disputes,   financial losses,   data breaches beyond our control.  ",
+      disclaimer: "This service is for informational purposes only. It does  not constitute legal advice, real estate counseling, or professional services. Always consult licensed real estate attorneys, agents, and professionals. We make no guarantees about analysis accuracy, completeness, or suitability for property decisions. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -847,17 +870,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for real estate document analysis. The AI identifies parties, extracts property details, summarizes lease terms, and flags risk clauses. Documents are immediately deleted after analysis.",
-      security: "Your property documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide legal advice, replace real estate attorneys, or assess property values. AI may make mistakes - always consult licensed professionals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Property Document Analyzer is a document analysis tool, NOT a real estate attorney, agent, or legal advisor. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy of owner details, term summaries, or risk identification. AI analysis may contain errors, omissions, or misinterpretations of complex real estate language.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) miss important clauses or terms, (2) misinterpret complex legal language, (3) fail to identify all risk factors, (4) extract incomplete party information, (5) misunderstand property descriptions. Always verify AI output against original documents and consult professionals.",
-      professionalAdviceWarning: "NOT LEGAL ADVICE: This tool does NOT provide legal advice, real estate counseling, or professional services. Do NOT make property decisions based solely on our analysis. Always consult: (1) licensed real estate attorneys for legal matters, (2) real estate agents for property transactions, (3) title companies for ownership verification, (4) inspectors for property condition. Property transactions involve significant financial and legal risks - professional guidance is essential.",
-      liabilityLimitation: "We are not responsible for: (1) property transaction failures, (2) legal disputes arising from documents, (3) financial losses from missed clauses, (4) title issues or ownership disputes, (5) lease violations or breaches, (6) undiscovered risk factors. Use this tool for preliminary review only - not as a replacement for professional legal and real estate services.",
-      externalLinks: "Our service may link to third-party real estate resources, legal services, or property databases. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Property Document Analyzer is a document analysis tool,  not a real estate attorney, agent, or legal advisor. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy of owner details, term summaries, or risk identification. AI analysis may contain errors, omissions, or misinterpretations of complex real estate language.",
+      accuracyLimitation: "While we strive for accuracy, our AI may miss important clauses or terms,   misinterpret complex legal language,   fail to identify all risk factors,   extract incomplete party information,   misunderstand property descriptions. Always verify AI output against original documents and consult professionals.",
+      professionalAdviceWarning: " This tool does  not provide legal advice, real estate counseling, or professional services. Do  not make property decisions based solely on our analysis. Always consult:  licensed real estate attorneys for legal matters,   real estate agents for property transactions,   title companies for ownership verification,   inspectors for property condition. Property transactions involve significant financial and legal risks - professional guidance is essential.",
+      liabilityLimitation: "We are  not responsible for:  property transaction failures,   legal disputes arising from documents,   financial losses from missed clauses,   title issues or ownership disputes,   lease violations or breaches,   undiscovered risk factors. Use this tool for preliminary review only -  not as a replacement for professional legal and real estate services.",
+      externalLinks: "Our service may link to third-party real estate resources, legal services, or property databases. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -881,7 +912,6 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       whatWeDo: "We analyze property documents using advanced AI (Claude 3.5 Haiku) to extract owner details, summarize lease terms, identify financial obligations, and flag potential risk clauses. Our tools help you understand complex real estate language and prepare informed questions for your attorney or agent.",
       whyWeExist: "Real estate documents are often dense, confusing, and filled with legal jargon. Many people sign leases or purchase agreements without fully understanding the terms. We built this tool to empower property buyers, renters, and owners to understand their documents before making critical decisions.",
       whoItsFor: [
-        "Tenants reviewing lease agreements before signing",
         "Home buyers examining property deeds and purchase contracts",
         "Landlords analyzing rental agreements and terms",
         "Property investors reviewing real estate contracts",
@@ -898,7 +928,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Complete confidentiality - documents immediately deleted after processing",
       ],
-      commitment: "We are committed to your privacy and informed property decisions. However, this tool is NOT a substitute for professional legal advice or real estate services. ALWAYS consult licensed real estate attorneys, agents, and professionals for property transactions and legal matters. We prioritize your security - property documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
+      commitment: "We are committed to your privacy and informed property decisions. However, this tool is  not a substitute for professional legal advice or real estate services.  always consult licensed real estate attorneys, agents, and professionals for property transactions and legal matters. We prioritize your security - property documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
     },
   },
 
@@ -908,29 +938,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Insurance Document Analyzer, we respect your privacy and understand the sensitive nature of insurance documents. This policy explains how we handle your information when you use our free insurance document analysis service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+        
+         
         "Document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered insurance document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
+        
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your insurance document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
-      dataSharing: "We do NOT sell, rent, or share your insurance documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your insurance document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
+      dataStorage: "Your insurance document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. ",
+      dataSharing: "We do  not sell, rent, or share your insurance documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your insurance document content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no document content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store document content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -938,16 +968,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Insurance Document Analyzer (insurance.yappdf.ai), a free AI-powered insurance document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Insurance Document Analyzer analyzes insurance policies and claim forms to highlight coverage, identify exclusions, and explain claim eligibility. The service is 100% free with daily usage limits (1 document per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Insurance Document Analyzer analyzes insurance policies and claim forms to highlight coverage, identify exclusions, and explain claim eligibility.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate insurance document analysis purposes",
-        "Respect the daily upload limit (1 document per day)",
+        
         "Ensure you have legal right to upload and analyze the documents",
-        "Understand this service provides analysis, NOT insurance advice or claim counseling",
+        "Understand this service provides analysis,  not insurance advice or claim counseling",
         "Verify all AI analysis with licensed insurance professionals",
-        "Do not share your account or attempt to bypass usage limits",
+         
       ],
       prohibitedUses: [
         "Uploading fraudulent or forged insurance documents",
@@ -955,13 +985,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on output as insurance advice or claim approval predictions",
         "Uploading documents you don't have permission to analyze",
       ],
       intellectualProperty: "All AI analysis and summaries generated by our service are provided for your personal use. You retain ownership of your uploaded documents. We claim no rights to your insurance documents. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides document analysis only, NOT insurance advice or claim counseling. We are not responsible for claim denials, coverage disputes, or insurance decisions based on our analysis. We are not liable for: (1) errors in AI analysis, (2) missed exclusions or coverage gaps, (3) claim denials or disputes, (4) insurance coverage failures, (5) financial losses, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO INSURANCE ADVICE: This service is for informational purposes only. It does NOT constitute insurance advice, claim counseling, or professional services. Always consult licensed insurance agents, brokers, and professionals. We make no guarantees about coverage, claim eligibility, or analysis accuracy. Use at your own risk.",
+      limitationOfLiability: "This service provides document analysis only,  not insurance advice or claim counseling. We are  not responsible for claim denials, coverage disputes, or insurance decisions based on our analysis. We are  not liable for:  errors in AI analysis,   missed exclusions or coverage gaps,   claim denials or disputes,   insurance coverage failures,   financial losses,   data breaches beyond our control.  ",
+      disclaimer: " This service is for informational purposes only. It does  not constitute insurance advice, claim counseling, or professional services. Always consult licensed insurance agents, brokers, and professionals. We make no guarantees about coverage, claim eligibility, or analysis accuracy. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -990,17 +1020,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for insurance document analysis. The AI identifies coverage, detects exclusions, summarizes claim requirements, and explains policy terms. Documents are immediately deleted after analysis.",
-      security: "Your insurance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide insurance advice, predict claim outcomes, or replace insurance agents. AI may make mistakes - always consult licensed insurance professionals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Insurance Document Analyzer is a document analysis tool, NOT an insurance agent, broker, or claims adjuster. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy of coverage identification, exclusion detection, or claim eligibility analysis. AI may contain errors, omissions, or misinterpretations of complex insurance language.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) miss important exclusions or limitations, (2) misinterpret policy language, (3) fail to identify all coverage gaps, (4) extract incomplete claim requirements, (5) misunderstand deductible or limit structures. Always verify AI output against original policy documents and consult professionals.",
-      professionalAdviceWarning: "NOT INSURANCE ADVICE: This tool does NOT provide insurance advice, claim counseling, or professional services. Do NOT make insurance decisions based solely on our analysis. Always consult: (1) licensed insurance agents for coverage questions, (2) insurance brokers for policy comparisons, (3) claims adjusters for claim guidance, (4) attorneys for coverage disputes. Insurance policies are legal contracts - professional guidance is essential for understanding your rights and obligations.",
-      liabilityLimitation: "We are not responsible for: (1) claim denials due to missed exclusions, (2) coverage disputes or gaps, (3) financial losses from misunderstood policy terms, (4) denied claims based on eligibility misinterpretation, (5) premium or deductible miscalculations, (6) uncovered losses. Use this tool for preliminary review only - not as a replacement for professional insurance services.",
-      externalLinks: "Our service may link to third-party insurance resources, agent directories, or claims services. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Insurance Document Analyzer is a document analysis tool,  not an insurance agent, broker, or claims adjuster. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy of coverage identification, exclusion detection, or claim eligibility analysis. AI may contain errors, omissions, or misinterpretations of complex insurance language.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:  miss important exclusions or limitations,   misinterpret policy language,   fail to identify all coverage gaps,   extract incomplete claim requirements,   misunderstand deductible or limit structures. Always verify AI output against original policy documents and consult professionals.",
+      professionalAdviceWarning: "   This tool does  not provide insurance advice, claim counseling, or professional services. Do  not make insurance decisions based solely on our analysis. Always consult:  licensed insurance agents for coverage questions,   insurance brokers for policy comparisons,   claims adjusters for claim guidance,   attorneys for coverage disputes. Insurance policies are legal contracts - professional guidance is essential for understanding your rights and obligations.",
+      liabilityLimitation: "We are  not responsible for:  claim denials due to missed exclusions,   coverage disputes or gaps,   financial losses from misunderstood policy terms,   denied claims based on eligibility misinterpretation,   premium or deductible miscalculations,   uncovered losses. Use this tool for preliminary review only -  not as a replacement for professional insurance services.",
+      externalLinks: "Our service may link to third-party insurance resources, agent directories, or claims services. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -1041,7 +1079,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Complete confidentiality - documents immediately deleted after processing",
       ],
-      commitment: "We are committed to your privacy and informed insurance decisions. However, this tool is NOT a substitute for professional insurance advice. ALWAYS consult licensed insurance agents, brokers, and professionals for coverage questions and claim guidance. We prioritize your security - insurance documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
+      commitment: "We are committed to your privacy and informed insurance decisions. However, this tool is  not a substitute for professional insurance advice.  always consult licensed insurance agents, brokers, and professionals for coverage questions and claim guidance. We prioritize your security - insurance documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive information.",
     },
   },
 
@@ -1051,29 +1089,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Education Document Analyzer, we respect your privacy and understand the sensitive nature of academic documents. This policy explains how we handle your information when you use our free academic document analysis service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+        
+         
         "Document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered academic document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
+        
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your academic document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits. We comply with FERPA (Family Educational Rights and Privacy Act) principles for student privacy.",
-      dataSharing: "We do NOT sell, rent, or share your academic documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your academic document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
+      dataStorage: "Your academic document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We comply with FERPA (Family Educational Rights and Privacy Act) principles for student privacy.",
+      dataSharing: "We do  not sell, rent, or share your academic documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your academic document content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no document content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store document content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -1081,17 +1119,17 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Education Document Analyzer (education.yappdf.ai), a free AI-powered academic document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Education Document Analyzer analyzes academic transcripts, certificates, and research papers to provide summaries, plagiarism detection, and grade mapping. The service is 100% free with daily usage limits (1 document per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Education Document Analyzer analyzes academic transcripts, certificates, and research papers to provide summaries, plagiarism detection, and grade mapping.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate academic document analysis purposes",
-        "Respect the daily upload limit (1 document per day)",
+        
         "Ensure you have legal right to upload and analyze the documents",
-        "Understand this service provides analysis, NOT academic counseling or plagiarism adjudication",
+        "Understand this service provides analysis,  not academic counseling or plagiarism adjudication",
         "Verify all AI analysis with professors and academic advisors",
-        "Do not share your account or attempt to bypass usage limits",
-        "Do not upload documents for cheating or academic dishonesty",
+         
+        "Do  not upload documents for cheating or academic dishonesty",
       ],
       prohibitedUses: [
         "Uploading forged or fraudulent academic documents",
@@ -1099,13 +1137,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on plagiarism detection as authoritative adjudication",
         "Uploading documents you don't have permission to analyze",
       ],
       intellectualProperty: "All AI analysis and summaries generated by our service are provided for your personal educational use. You retain ownership of your uploaded documents. We claim no rights to your academic documents or research. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides document analysis only, NOT academic counseling or plagiarism adjudication. We are not responsible for academic decisions, grade disputes, or plagiarism accusations based on our analysis. We are not liable for: (1) errors in AI analysis, (2) incorrect grade calculations or conversions, (3) plagiarism false positives or false negatives, (4) academic consequences, (5) grade disputes, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO ACADEMIC COUNSELING: This service is for informational purposes only. It does NOT constitute academic counseling, plagiarism adjudication, or professional educational services. Always consult professors, academic advisors, and institution policies. We make no guarantees about analysis accuracy, plagiarism detection completeness, or grade calculations. Use at your own risk.",
+      limitationOfLiability: "This service provides document analysis only,  not academic counseling or plagiarism adjudication. We are  not responsible for academic decisions, grade disputes, or plagiarism accusations based on our analysis. We are  not liable for:  errors in AI analysis,   incorrect grade calculations or conversions,   plagiarism false positives or false negatives,   academic consequences,   grade disputes,   data breaches beyond our control.  ",
+      disclaimer: "NO ACADEMIC COUNSELING: This service is for informational purposes only. It does  not constitute academic counseling, plagiarism adjudication, or professional educational services. Always consult professors, academic advisors, and institution policies. We make no guarantees about analysis accuracy, plagiarism detection completeness, or grade calculations. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -1134,17 +1172,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for academic document analysis. The AI extracts grades, summarizes research, identifies plagiarism patterns, and converts grade systems. Documents are immediately deleted after analysis.",
-      security: "Your academic documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "Maximum file size is 2MB and up to 3 pages. Only text-based PDFs are supported. This tool cannot provide academic counseling, serve as authoritative plagiarism detection, or replace professors. Always verify results with academic advisors.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Education Document Analyzer is a document analysis tool, NOT an academic advisor, professor, or plagiarism detection authority. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy of grade calculations, GPA conversions, or plagiarism detection. AI may contain errors, omissions, or misinterpretations of academic documents.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) miscalculate GPAs or credit hours, (2) miss plagiarism instances (false negatives), (3) flag innocent similarities as plagiarism (false positives), (4) misinterpret grading scales, (5) incorrectly summarize research findings. Always verify AI output against original documents and consult academic professionals.",
-      professionalAdviceWarning: "NOT ACADEMIC COUNSELING: This tool does NOT provide academic counseling, career advice, or authoritative plagiarism adjudication. Do NOT make academic decisions based solely on our analysis. Always consult: (1) professors for research and academic guidance, (2) academic advisors for degree planning, (3) institution plagiarism detection services for authoritative checks, (4) registrars for official transcript interpretations. Academic integrity and success require professional guidance from your institution.",
-      liabilityLimitation: "We are not responsible for: (1) academic consequences from plagiarism detection errors, (2) grade disputes or miscalculations, (3) degree planning mistakes, (4) academic dishonesty accusations, (5) research misinterpretations, (6) credit transfer failures. Use this tool for preliminary review only - not as a replacement for institutional academic services.",
-      externalLinks: "Our service may link to third-party academic resources, plagiarism detection services, or educational platforms. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Education Document Analyzer is a document analysis tool,  not an academic advisor, professor, or plagiarism detection authority. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy of grade calculations, GPA conversions, or plagiarism detection. AI may contain errors, omissions, or misinterpretations of academic documents.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:  miscalculate GPAs or credit hours,   miss plagiarism instances (false negatives),   flag innocent similarities as plagiarism (false positives),   misinterpret grading scales,   incorrectly summarize research findings. Always verify AI output against original documents and consult academic professionals.",
+      professionalAdviceWarning: "This tool does  not provide academic counseling, career advice, or authoritative plagiarism adjudication. Do  not make academic decisions based solely on our analysis. Always consult:  professors for research and academic guidance,   academic advisors for degree planning,   institution plagiarism detection services for authoritative checks,   registrars for official transcript interpretations. Academic integrity and success require professional guidance from your institution.",
+      liabilityLimitation: "We are  not responsible for:  academic consequences from plagiarism detection errors,   grade disputes or miscalculations,   degree planning mistakes,   academic dishonesty accusations,   research misinterpretations,   credit transfer failures. Use this tool for preliminary review only -  not as a replacement for institutional academic services.",
+      externalLinks: "Our service may link to third-party academic resources, plagiarism detection services, or educational platforms. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -1185,7 +1231,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Free daily usage with clear limits",
         "FERPA-compliant privacy with immediate document deletion",
       ],
-      commitment: "We are committed to student privacy and academic integrity. However, this tool is not a substitute for professional academic counseling or authoritative plagiarism detection. Always consult professors, academic advisors, and your institution's official services for academic decisions. We prioritize your privacy - academic documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive educational records.",
+      commitment: "We are committed to student privacy and academic integrity. However, this tool is  not a substitute for professional academic counseling or authoritative plagiarism detection. Always consult professors, academic advisors, and your institution's official services for academic decisions. We prioritize your privacy - academic documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive educational records.",
     },
   },
 
@@ -1195,29 +1241,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Business Document Analyzer, we respect your privacy and understand the sensitive nature of business documents. This policy explains how we handle your information when you use our free business document analysis service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+        
+         
         "Document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered business document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
+        "",
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your business document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
-      dataSharing: "We do NOT sell, rent, or share your business documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your business document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
+      dataStorage: "Your business document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking.",
+      dataSharing: "We do  not sell, rent, or share your business documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your business document content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no document content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store document content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -1225,16 +1271,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Business Document Analyzer (business.yappdf.ai), a free AI-powered business document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Business Document Analyzer analyzes business reports, proposals, and audit PDFs to extract KPIs, analyze tone, and identify action points. The service is 100% free with daily usage limits (1 document per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Business Document Analyzer analyzes business reports, proposals, and audit PDFs to extract KPIs, analyze tone, and identify action points.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate business document analysis purposes",
-        "Respect the daily upload limit (1 document per day)",
+        
         "Ensure you have legal right to upload and analyze the documents",
-        "Understand this service provides analysis, NOT business consulting or strategic advice",
+        "Understand this service provides analysis,  not business consulting or strategic advice",
         "Verify all AI analysis with business professionals and advisors",
-        "Do not share your account or attempt to bypass usage limits",
+         
       ],
       prohibitedUses: [
         "Uploading confidential documents without proper authorization",
@@ -1242,13 +1288,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on output as professional business consulting or strategic advice",
         "Uploading documents you don't have permission to analyze",
       ],
       intellectualProperty: "All AI analysis and summaries generated by our service are provided for your business use. You retain ownership of your uploaded documents. We claim no rights to your business documents. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides document analysis only, NOT business consulting or strategic advice. We are not responsible for business decisions, strategic failures, or financial losses based on our analysis. We are not liable for: (1) errors in AI analysis, (2) incorrect KPI extraction, (3) misinterpreted tone or sentiment, (4) missed action items, (5) business failures, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO BUSINESS CONSULTING: This service is for informational purposes only. It does NOT constitute business consulting, strategic advice, or professional services. Always consult business advisors, consultants, and professionals. We make no guarantees about analysis accuracy, KPI completeness, or business outcomes. Use at your own risk.",
+      limitationOfLiability: "This service provides document analysis only,  not business consulting or strategic advice. We are  not responsible for business decisions, strategic failures, or financial losses based on our analysis. We are  not liable for:  errors in AI analysis,   incorrect KPI extraction,   misinterpreted tone or sentiment,   missed action items,   business failures,   data breaches beyond our control.  ",
+      disclaimer: "NO BUSINESS CONSULTING: This service is for informational purposes only. It does  not constitute business consulting, strategic advice, or professional services. Always consult business advisors, consultants, and professionals. We make no guarantees about analysis accuracy, KPI completeness, or business outcomes. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -1277,17 +1323,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for business document analysis. The AI extracts KPIs, identifies action items, analyzes tone, and summarizes findings. Documents are immediately deleted after analysis.",
-      security: "Your business documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide business consulting, replace advisors, or make decisions for you. AI may make mistakes - always consult business professionals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Business Document Analyzer is a document analysis tool, NOT a business consultant, strategist, or advisor. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy of KPI extraction, tone analysis, or action item identification. AI may contain errors, omissions, or misinterpretations of business documents.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) miss important KPIs or metrics, (2) misinterpret document tone or sentiment, (3) fail to identify all action items, (4) extract incomplete financial data, (5) misunderstand business context. Always verify AI output against original documents and consult professionals.",
-      professionalAdviceWarning: "NOT BUSINESS CONSULTING: This tool does NOT provide business consulting, strategic advice, or professional services. Do NOT make business decisions based solely on our analysis. Always consult: (1) business consultants for strategic advice, (2) financial advisors for financial decisions, (3) auditors for audit reviews, (4) industry experts for specialized guidance. Business success requires professional strategic planning and expert advice.",
-      liabilityLimitation: "We are not responsible for: (1) business failures from decisions based on our analysis, (2) missed opportunities or risks, (3) financial losses, (4) strategic mistakes, (5) misinterpreted KPIs or metrics, (6) incomplete action item identification. Use this tool for preliminary review only - not as a replacement for professional business consulting.",
-      externalLinks: "Our service may link to third-party business resources, consulting services, or business tools. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Business Document Analyzer is a document analysis tool,  not a business consultant, strategist, or advisor. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy of KPI extraction, tone analysis, or action item identification. AI may contain errors, omissions, or misinterpretations of business documents.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:  miss important KPIs or metrics,   misinterpret document tone or sentiment,   fail to identify all action items,   extract incomplete financial data,   misunderstand business context. Always verify AI output against original documents and consult professionals.",
+      professionalAdviceWarning: " This tool does  not provide business consulting, strategic advice, or professional services. Do  not make business decisions based solely on our analysis. Always consult:  business consultants for strategic advice,   financial advisors for financial decisions,   auditors for audit reviews,   industry experts for specialized guidance. Business success requires professional strategic planning and expert advice.",
+      liabilityLimitation: "We are  not responsible for:  business failures from decisions based on our analysis,   missed opportunities or risks,   financial losses,   strategic mistakes,   misinterpreted KPIs or metrics,   incomplete action item identification. Use this tool for preliminary review only -  not as a replacement for professional business consulting.",
+      externalLinks: "Our service may link to third-party business resources, consulting services, or business tools. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -1328,7 +1382,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Enterprise-grade privacy - documents immediately deleted after processing",
       ],
-      commitment: "We are committed to business privacy and data security. However, this tool is NOT a substitute for professional business consulting or strategic advice. ALWAYS consult business advisors, consultants, and professionals for strategic decisions. We prioritize your security - business documents are processed in real-time in encrypted memory and immediately discarded to protect your confidential business information.",
+      commitment: "We are committed to business privacy and data security. However, this tool is  not a substitute for professional business consulting or strategic advice.  always consult business advisors, consultants, and professionals for strategic decisions. We prioritize your security - business documents are processed in real-time in encrypted memory and immediately discarded to protect your confidential business information.",
     },
   },
 
@@ -1338,29 +1392,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Invoice Data Extractor, we respect your privacy and understand the sensitive nature of invoice and receipt data. This policy explains how we handle your information when you use our free invoice data extraction service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+        
+         
         "Document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered invoice data extraction",
-        "To enforce daily usage limits (1 document per day per user)",
+        
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your invoice and receipt content is never permanently stored. Documents are processed in real-time, data is extracted, and documents are immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
-      dataSharing: "We do NOT sell, rent, or share your invoice data with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your invoice content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
+      dataStorage: "Your invoice and receipt content is never permanently stored. Documents are processed in real-time, data is extracted, and documents are immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking.",
+      dataSharing: "We do  not sell, rent, or share your invoice data with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your invoice content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no document content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store document content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -1368,16 +1422,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Invoice Data Extractor (invoice.yappdf.ai), a free AI-powered invoice and receipt data extraction tool. By using this service, you agree to these terms.",
-      serviceDescription: "Invoice Data Extractor analyzes invoices and receipts to extract vendor information, amounts, dates, taxes, and line items in Excel-ready format. The service is 100% free with daily usage limits (1 document per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Invoice Data Extractor analyzes invoices and receipts to extract vendor information, amounts, dates, taxes, and line items in Excel-ready format.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate invoice data extraction purposes",
-        "Respect the daily upload limit (1 document per day)",
+        
         "Ensure you have legal right to upload and analyze the documents",
-        "Understand this service provides data extraction, NOT accounting advice",
+        "Understand this service provides data extraction,  not accounting advice",
         "Verify all extracted data against original documents",
-        "Do not share your account or attempt to bypass usage limits",
+         
       ],
       prohibitedUses: [
         "Uploading fraudulent or forged invoices",
@@ -1385,13 +1439,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on output as certified accounting records",
         "Uploading documents you don't have permission to analyze",
       ],
       intellectualProperty: "All AI-extracted data and analysis generated by our service are provided for your business use. You retain ownership of your uploaded documents. We claim no rights to your invoices or receipts. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides data extraction only, NOT accounting advice. We are not responsible for accounting errors, tax filing mistakes, or financial decisions based on extracted data. We are not liable for: (1) errors in data extraction, (2) incorrect amounts or calculations, (3) missed line items or taxes, (4) accounting mistakes, (5) tax penalties, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO ACCOUNTING ADVICE: This service is for informational purposes only. It does NOT constitute accounting advice, bookkeeping services, or tax preparation. Always verify extracted data against original documents and consult accountants for financial record-keeping. We make no guarantees about extraction accuracy or completeness. Use at your own risk.",
+      limitationOfLiability: "This service provides data extraction only,  not accounting advice. We are  not responsible for accounting errors, tax filing mistakes, or financial decisions based on extracted data. We are  not liable for:  errors in data extraction,   incorrect amounts or calculations,   missed line items or taxes,   accounting mistakes,   tax penalties,   data breaches beyond our control.  ",
+      disclaimer: "This service is for informational purposes only. It does  not constitute accounting advice, bookkeeping services, or tax preparation. Always verify extracted data against original documents and consult accountants for financial record-keeping. We make no guarantees about extraction accuracy or completeness. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -1420,17 +1474,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for invoice and receipt data extraction. The AI identifies structured data, preserves decimal precision, and formats output for easy use. Documents are immediately deleted after extraction.",
-      security: "Your invoices are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After extraction, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only (no handwritten invoices). This tool cannot provide accounting advice, replace bookkeeping, or ensure tax compliance. AI may make mistakes - always verify extracted data against originals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Invoice Data Extractor is a data extraction tool, NOT an accountant, bookkeeper, or tax professional. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy of data extraction, amount calculations, or tax identification. AI may contain errors, omissions, or misinterpretations.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) misread amounts or decimal places, (2) miss line items, (3) incorrectly identify tax amounts, (4) fail to extract all vendor information, (5) misinterpret invoice formats. Always verify ALL extracted data against original documents.",
-      professionalAdviceWarning: "NOT ACCOUNTING ADVICE: This tool does NOT provide accounting advice, bookkeeping services, or tax preparation. Do NOT rely on extracted data as certified accounting records. Always: (1) verify all extracted data manually, (2) consult accountants for bookkeeping, (3) use professional tax software for tax filing, (4) maintain original invoice records. Accurate financial record-keeping requires professional accounting services.",
-      liabilityLimitation: "We are not responsible for: (1) accounting errors from incorrect data extraction, (2) tax penalties from missed amounts, (3) financial losses from calculation errors, (4) audit failures from incomplete records, (5) payment disputes from wrong amounts. Use this tool as a preliminary extraction aid only - not as a replacement for professional accounting.",
-      externalLinks: "Our service may link to third-party accounting software, bookkeeping services, or invoice tools. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Invoice Data Extractor is a data extraction tool,  not an accountant, bookkeeper, or tax professional. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy of data extraction, amount calculations, or tax identification. AI may contain errors, omissions, or misinterpretations.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:  misread amounts or decimal places,   miss line items,   incorrectly identify tax amounts,   fail to extract all vendor information,   misinterpret invoice formats. Always verify all extracted data against original documents.",
+      professionalAdviceWarning: "This tool does  not provide accounting advice, bookkeeping services, or tax preparation. Do  not rely on extracted data as certified accounting records. Always:  verify all extracted data manually,   consult accountants for bookkeeping,   use professional tax software for tax filing,   maintain original invoice records. Accurate financial record-keeping requires professional accounting services.",
+      liabilityLimitation: "We are  not responsible for  accounting errors from incorrect data extraction,   tax penalties from missed amounts,   financial losses from calculation errors,   audit failures from incomplete records,   payment disputes from wrong amounts. Use this tool as a preliminary extraction aid only -  not as a replacement for professional accounting.",
+      externalLinks: "Our service may link to third-party accounting software, bookkeeping services, or invoice tools. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -1471,7 +1533,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Complete privacy - documents immediately deleted after processing",
       ],
-      commitment: "We are committed to data accuracy and privacy. However, this tool is NOT a substitute for professional accounting or bookkeeping services. ALWAYS verify extracted data against original documents and consult accountants for financial record-keeping. We prioritize your security - invoices are processed in real-time in encrypted memory and immediately discarded to protect your sensitive financial data.",
+      commitment: "We are committed to data accuracy and privacy. However, this tool is  not a substitute for professional accounting or bookkeeping services.  always verify extracted data against original documents and consult accountants for financial record-keeping. We prioritize your security - invoices are processed in real-time in encrypted memory and immediately discarded to protect your sensitive financial data.",
     },
   },
 
@@ -1481,29 +1543,29 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       lastUpdated: "October 28, 2025",
       introduction: "At Compliance Document Analyzer, we respect your privacy and understand the sensitive nature of compliance and regulatory documents. This policy explains how we handle your information when you use our free compliance document analysis service.",
       dataCollection: [
-        "Email address and name (via Google Sign-In)",
-        "Profile picture (via Google Sign-In)",
+        
+         
         "Document file names and sizes (not the content)",
         "Usage statistics (number of documents analyzed, timestamps)",
-        "IP address and browser information (for security)",
+         
       ],
       dataUsage: [
         "To provide AI-powered compliance document analysis",
-        "To enforce daily usage limits (1 document per day per user)",
+        
         "To prevent abuse and ensure fair usage",
         "To communicate important service updates",
         "To analyze aggregate usage patterns (anonymized)",
       ],
-      dataStorage: "Your compliance document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking. We use Firebase Firestore for user authentication and usage limits.",
-      dataSharing: "We do NOT sell, rent, or share your compliance documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your compliance document content. Metadata may be shared with: Google (for authentication), Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
+      dataStorage: "Your compliance document content is never permanently stored. Documents are processed in real-time, analyzed, and immediately deleted from memory. Only metadata (filename, size, upload timestamp) is stored for usage tracking.",
+      dataSharing: "We do  not sell, rent, or share your compliance documents with third parties. Document content is sent to Anthropic's Claude API for AI analysis (covered under their privacy policy and data processing agreement). No human at YapPDF.ai ever sees your compliance document content. Metadata may be shared with:   Anthropic (for AI processing - content only, immediately deleted), and service providers (for infrastructure, no document content).",
       userRights: [
-        "Access your account data anytime",
-        "Delete your account and associated metadata",
+         
+         
         "Request data export (metadata only, no document content is stored)",
         "Opt out of analytics (contact us)",
         "Be informed of data breaches affecting your account",
       ],
-      cookies: "We use essential cookies for authentication (Firebase), session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may not function properly.",
+      cookies: "We use essential cookies for session management, and security. No tracking or advertising cookies. You can disable cookies, but the service may  not function properly.",
       gdprCompliance: "For EU users: You have the right to access, rectify, erase, restrict processing, data portability, and object to processing under GDPR. Contact us at support@yappdf.ai for requests. Since we don't store document content, deletion requests apply to account metadata only.",
       contactInfo: "For privacy questions or data requests, email support@yappdf.ai with subject 'Privacy Request'.",
     },
@@ -1511,16 +1573,16 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     terms: {
       lastUpdated: "October 28, 2025",
       introduction: "These Terms of Service govern your use of Compliance Document Analyzer (compliance.yappdf.ai), a free AI-powered compliance and regulatory document analysis tool. By using this service, you agree to these terms.",
-      serviceDescription: "Compliance Document Analyzer analyzes compliance policies, audits, and regulatory documents to detect missing clauses, summarize requirements, and identify review areas. The service is 100% free with daily usage limits (1 document per day). Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
+      serviceDescription: "Compliance Document Analyzer analyzes compliance policies, audits, and regulatory documents to detect missing clauses, summarize requirements, and identify review areas.     Analysis is powered by Anthropic's Claude 3.5 Haiku AI model.",
       userResponsibilities: [
-        "Provide accurate information during signup",
-        "Keep your Google account credentials secure",
+        
+        
         "Use the service only for legitimate compliance document analysis purposes",
-        "Respect the daily upload limit (1 document per day)",
+        
         "Ensure you have legal right to upload and analyze the documents",
-        "Understand this service provides analysis, NOT legal advice or compliance certification",
+        "Understand this service provides analysis,  not legal advice or compliance certification",
         "Verify all findings with compliance professionals and auditors",
-        "Do not share your account or attempt to bypass usage limits",
+         
       ],
       prohibitedUses: [
         "Uploading confidential documents without proper authorization",
@@ -1528,13 +1590,13 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "Attempting to reverse-engineer, hack, or exploit the service",
         "Uploading malware, viruses, or malicious code",
         "Using automated tools to scrape or abuse the service",
-        "Sharing accounts or usage limits with others",
+         
         "Relying on output as compliance certification or legal approval",
         "Uploading documents you don't have permission to analyze",
       ],
       intellectualProperty: "All AI analysis and findings generated by our service are provided for your compliance review. You retain ownership of your uploaded documents. We claim no rights to your compliance documents. Our service, branding, and technology are protected by intellectual property laws.",
-      limitationOfLiability: "This service provides document analysis only, NOT legal advice or compliance certification. We are not responsible for regulatory penalties, audit failures, or compliance violations based on our analysis. We are not liable for: (1) errors in gap analysis, (2) missed compliance risks, (3) incorrect framework interpretations, (4) regulatory penalties, (5) audit failures, (6) data breaches beyond our control. Maximum liability is $100 or amount paid (whichever is less).",
-      disclaimer: "NO COMPLIANCE CERTIFICATION: This service is for informational purposes only. It does NOT constitute legal advice, compliance certification, or regulatory approval. Always consult compliance professionals, auditors, and legal counsel. We make no guarantees about analysis accuracy, completeness, or regulatory compliance. Use at your own risk.",
+      limitationOfLiability: "This service provides document analysis only,  not legal advice or compliance certification. We are  not responsible for regulatory penalties, audit failures, or compliance violations based on our analysis. We are  not liable for:  errors in gap analysis,   missed compliance risks,   incorrect framework interpretations,   regulatory penalties,   audit failures,   data breaches beyond our control.  ",
+      disclaimer: "NO COMPLIANCE CERTIFICATION: This service is for informational purposes only. It does  not constitute legal advice, compliance certification, or regulatory approval. Always consult compliance professionals, auditors, and legal counsel. We make no guarantees about analysis accuracy, completeness, or regulatory compliance. Use at your own risk.",
       termination: "We may suspend or terminate your access for violating these terms, abusing the service, or for any reason with notice. You may delete your account anytime. Upon termination, your data will be deleted within 30 days.",
       governingLaw: "These terms are governed by the laws of the United States. Disputes will be resolved in US courts. If any provision is invalid, the rest remains in effect.",
       changes: "We may update these terms with notice. Continued use after changes means you accept the new terms. Check this page regularly for updates.",
@@ -1563,17 +1625,25 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         },
       ],
       technicalDetails: "We use Groq's LLaMA model for compliance and regulatory document analysis. The AI identifies policy gaps, compares against standard frameworks, and prioritizes findings by severity. Documents are immediately deleted after analysis.",
-      security: "Your compliance documents are transmitted via HTTPS encryption and processed in secure, isolated memory. Documents are never stored on disk. After analysis, all document content is immediately and permanently deleted.",
-      limitations: "2MB max file size, 3 pages max, text-based PDFs only. This tool cannot provide legal advice, guarantee regulatory approval, or replace professional compliance audits. AI may make mistakes - always consult compliance professionals.",
+      security: [
+        "Your PDFs are securely handled and never permanently stored.",
+         "All data transmission is encrypted using HTTPS.",
+         "We follow industry best practices for data security.",
+      ],
+      limitations: [
+        "File size limit: Maximum 2MB",
+        "Page limit: Up to 3 pages per PDF",
+        "Supported files: Text-based PDFs only (no scanned images)",
+      ]
     },
 
     disclaimer: {
-      introduction: "Compliance Document Analyzer is a document analysis tool, NOT a compliance auditor, legal advisor, or regulatory authority. This disclaimer explains the limitations of our service.",
-      noWarranty: "This service is provided 'as-is' without warranties of any kind. We do not guarantee accuracy of gap analysis, red flag identification, or compliance framework interpretation. AI may contain errors, omissions, or misinterpretations of regulatory requirements.",
-      accuracyLimitation: "While we strive for accuracy, our AI may: (1) miss critical compliance gaps, (2) incorrectly flag compliant sections, (3) misinterpret regulatory requirements, (4) fail to identify all red flags, (5) provide incomplete framework comparisons. Always verify all findings with compliance professionals and conduct formal audits.",
-      professionalAdviceWarning: "NOT COMPLIANCE CERTIFICATION: This tool does NOT provide legal advice, compliance certification, or regulatory approval. Do NOT rely on this analysis for regulatory submissions or audit attestations. Always consult: (1) compliance professionals for gap assessments, (2) auditors for certification audits, (3) legal counsel for regulatory interpretations, (4) industry experts for sector-specific requirements. Regulatory compliance requires professional audits and legal guidance.",
-      liabilityLimitation: "We are not responsible for: (1) regulatory penalties from missed gaps, (2) audit failures, (3) compliance violations, (4) legal consequences from incorrect analysis, (5) financial losses from non-compliance, (6) reputational damage. Use this tool for preliminary review only - not as a replacement for professional compliance audits.",
-      externalLinks: "Our service may link to third-party compliance resources, audit services, or regulatory databases. We are not responsible for external content, services, or privacy practices. Review their terms before use.",
+      introduction: "Compliance Document Analyzer is a document analysis tool,  not a compliance auditor, legal advisor, or regulatory authority. This disclaimer explains the limitations of our service.",
+      noWarranty: "This service is provided   without warranties of any kind. We do  not guarantee accuracy of gap analysis, red flag identification, or compliance framework interpretation. AI may contain errors, omissions, or misinterpretations of regulatory requirements.",
+      accuracyLimitation: "While we strive for accuracy, our AI may:  miss critical compliance gaps,   incorrectly flag compliant sections,   misinterpret regulatory requirements,   fail to identify all red flags,   provide incomplete framework comparisons. Always verify all findings with compliance professionals and conduct formal audits.",
+      professionalAdviceWarning: "NOT COMPLIANCE CERTIFICATION: This tool does  not provide legal advice, compliance certification, or regulatory approval. Do  not rely on this analysis for regulatory submissions or audit attestations. Always consult:  compliance professionals for gap assessments,   auditors for certification audits,   legal counsel for regulatory interpretations,   industry experts for sector-specific requirements. Regulatory compliance requires professional audits and legal guidance.",
+      liabilityLimitation: "We are  not responsible for:  regulatory penalties from missed gaps,   audit failures,   compliance violations,   legal consequences from incorrect analysis,   financial losses from non-compliance,   reputational damage. Use this tool for preliminary review only -  not as a replacement for professional compliance audits.",
+      externalLinks: "Our service may link to third-party compliance resources, audit services, or regulatory databases. We are  not responsible for external content, services, or privacy practices. Review their terms before use.",
     },
 
     contact: {
@@ -1614,7 +1684,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         "100% free with daily usage limits",
         "Complete confidentiality - documents immediately deleted after processing",
       ],
-      commitment: "We are committed to regulatory privacy and data security. However, this tool is NOT a substitute for professional compliance audits or legal advice. ALWAYS consult compliance professionals, auditors, and legal counsel for regulatory guidance and certification. We prioritize your security - compliance documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive regulatory information.",
+      commitment: "We are committed to regulatory privacy and data security. However, this tool is  not a substitute for professional compliance audits or legal advice.  always consult compliance professionals, auditors, and legal counsel for regulatory guidance and certification. We prioritize your security - compliance documents are processed in real-time in encrypted memory and immediately discarded to protect your sensitive regulatory information.",
     },
   },
 };

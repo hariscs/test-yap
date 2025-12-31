@@ -101,28 +101,38 @@ export default function HowItWorks() {
                                     Security
                                 </h3>
                             </div>
-                            <div
-                                className="text-base leading-relaxed [&_strong]:font-semibold"
-                                style={{ color: COLORS.textSecondary }}
-                                dangerouslySetInnerHTML={{ __html: legalContent.howItWorks.security }}
-                            />
+                            <ul
+        className="list-disc space-y-2 pl-5 text-base"
+        style={{ color: COLORS.textSecondary }}
+      >
+        {legalContent.howItWorks.security.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
                         </div>
 
-                        {/* Limitations Card */}
                         <div className="h-full p-8 rounded-xl bg-white/80 backdrop-blur-sm border border-gray-200 shadow-lg">
-                            <div className="flex items-center gap-3 mb-6">
-                                <Zap className="w-6 h-6" style={{ color: COLORS.accent }} />
-                                <h3 className="text-2xl font-bold font-display" style={{ color: COLORS.textPrimary }}>
-                                    Limitations
-                                </h3>
-                            </div>
-                            <div
-                                className="text-base leading-relaxed [&_strong]:font-semibold"
-                                style={{ color: COLORS.textSecondary }}
-                                dangerouslySetInnerHTML={{ __html: legalContent.howItWorks.limitations }}
-                            />
-                        </div>
-                    </div>
+      <div className="flex items-center gap-3 mb-6">
+        <Zap className="w-6 h-6" style={{ color: COLORS.accent }} />
+        <h3
+          className="text-2xl font-bold font-display"
+          style={{ color: COLORS.textPrimary }}
+        >
+          Limitations
+        </h3>
+      </div>
+
+      <ul
+        className="list-disc space-y-2 pl-5 text-base"
+        style={{ color: COLORS.textSecondary }}
+      >
+        {legalContent.howItWorks.limitations.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+</div>
                 </div>
             </section>
 

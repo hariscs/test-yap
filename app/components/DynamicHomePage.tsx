@@ -909,7 +909,7 @@ export default function DynamicHomePage() {
                     },
                     {
                       question: 'Do I need to create an account to use YapPDF.ai?',
-                      answer: 'No account is required for basic usage. You can upload a PDF and start chatting instantly without providing any personal information. However, creating a free account unlocks additional benefits such as higher daily usage limits, session history, and access to premium features as they become available.'
+                      answer: 'No account is required for basic usage. You can upload a PDF and start chatting instantly without providing any personal information.'
                     },
                     {
                       question: 'What makes YapPDF.ai different from other PDF tools?',
