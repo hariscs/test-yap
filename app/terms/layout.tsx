@@ -1,30 +1,10 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { SITE_CONFIG } from '@/lib/constants';
-import { getCanonicalUrl } from '@/lib/toolConfigs';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const hostname =
-    headersList.get('x-forwarded-host') ||
-    headersList.get('host') ||
-    'www.yappdf.ai';
-
-  let subdomainId = 'general';
-  const parts = hostname.split('.');
-  if (parts.length >= 3) {
-    const firstPart = parts[0];
-    if (firstPart && firstPart !== 'www') {
-      subdomainId = firstPart;
-    }
-  }
-
-  const canonicalUrl = getCanonicalUrl(subdomainId, '/terms');
-
-  return {
+export const metadata: Metadata = {
   title: `Terms of Service - ${SITE_CONFIG.name}`,
-   description: `Review the Terms of Service for ${SITE_CONFIG.name} to understand the rules, limitations, and conditions for using our AI-powered PDF chat and document analysis platform.`,
-   keywords: [
+  description: `Review the Terms of Service for ${SITE_CONFIG.name} to understand the rules, limitations, and conditions for using our AI-powered PDF chat and document analysis platform.`,
+  keywords: [
     'YapPDF terms of service',
     'AI PDF terms',
     'chat with PDF terms',
@@ -35,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
     title: `Terms of Service - ${SITE_CONFIG.name}`,
-     description: `Terms and conditions for using ${SITE_CONFIG.name}, an AI-powered PDF chat and document analysis platform.`,
-    url: canonicalUrl,
+    description: `Terms and conditions for using ${SITE_CONFIG.name}, an AI-powered PDF chat and document analysis platform.`,
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -55,10 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: `${SITE_CONFIG.name} terms of service for using our free tool.`,
     images: [SITE_CONFIG.logo],
   },
-  alternates: {
-    canonical: canonicalUrl,
-  },
-  };
 }
 
 export default function TermsLayout({

@@ -1,30 +1,11 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { SITE_CONFIG } from '@/lib/constants';
-import { getCanonicalUrl } from '@/lib/toolConfigs';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const hostname =
-    headersList.get('x-forwarded-host') ||
-    headersList.get('host') ||
-    'www.yappdf.ai';
-
-  let subdomainId = 'general';
-  const parts = hostname.split('.');
-  if (parts.length >= 3) {
-    const firstPart = parts[0];
-    if (firstPart && firstPart !== 'www') {
-      subdomainId = firstPart;
-    }
-  }
-
-  const canonicalUrl = getCanonicalUrl(subdomainId, '/how-it-works');
-
-  return {
+export const metadata: Metadata = {
   title: `How it Works - ${SITE_CONFIG.name}`,
   description: `Learn how ${SITE_CONFIG.name} lets you chat with PDFs, analyze documents, summarize content, and extract insights using AI in seconds.`,
-  keywords: [ 'how YapPDF works',
+  keywords: [
+    'how YapPDF works',
     'chat with PDF',
     'AI PDF reader',
     'PDF document analysis',
@@ -32,12 +13,12 @@ export async function generateMetadata(): Promise<Metadata> {
     'AI document assistant',
     'analyze PDF with AI',
     'PDF insights',
-    'intelligent PDF reader',],
+    'intelligent PDF reader',
+  ],
   authors: [{ name: `${SITE_CONFIG.name} Team` }],
   openGraph: {
-    title: `How It Works – AI-Powered PDF Chat |  ${SITE_CONFIG.name}`,
+    title: `How It Works – AI-Powered PDF Chat | ${SITE_CONFIG.name}`,
     description: `Learn how to securely redact PDFs with ${SITE_CONFIG.name}.`,
-    url: canonicalUrl,
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -56,10 +37,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: `Learn how to securely redact PDFs with ${SITE_CONFIG.name}.`,
     images: [SITE_CONFIG.logo],
   },
-  alternates: {
-    canonical: canonicalUrl,
-  },
-  };
 }
 
 export default function HowItWorksLayout({
