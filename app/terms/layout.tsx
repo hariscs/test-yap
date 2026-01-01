@@ -1,7 +1,27 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { SITE_CONFIG } from '@/lib/constants';
+import { getCanonicalUrl } from '@/lib/toolConfigs';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const hostname =
+    headersList.get('x-forwarded-host') ||
+    headersList.get('host') ||
+    'www.yappdf.ai';
+
+  let subdomainId = 'general';
+  const parts = hostname.split('.');
+  if (parts.length >= 3) {
+    const firstPart = parts[0];
+    if (firstPart && firstPart !== 'www') {
+      subdomainId = firstPart;
+    }
+  }
+
+  const canonicalUrl = getCanonicalUrl(subdomainId, '/terms');
+
+  return {
   title: `Terms of Service - ${SITE_CONFIG.name}`,
    description: `Review the Terms of Service for ${SITE_CONFIG.name} to understand the rules, limitations, and conditions for using our AI-powered PDF chat and document analysis platform.`,
    keywords: [
@@ -16,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Terms of Service - ${SITE_CONFIG.name}`,
      description: `Terms and conditions for using ${SITE_CONFIG.name}, an AI-powered PDF chat and document analysis platform.`,
-    url: `${SITE_CONFIG.url}/terms`,
+    url: canonicalUrl,
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -36,9 +56,10 @@ export const metadata: Metadata = {
     images: [SITE_CONFIG.logo],
   },
   alternates: {
-    canonical: `${SITE_CONFIG.url}/terms`,
+    canonical: canonicalUrl,
   },
-};
+  };
+}
 
 export default function TermsLayout({
   children,

@@ -1,7 +1,27 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { SITE_CONFIG } from '@/lib/constants';
+import { getCanonicalUrl } from '@/lib/toolConfigs';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const hostname =
+    headersList.get('x-forwarded-host') ||
+    headersList.get('host') ||
+    'www.yappdf.ai';
+
+  let subdomainId = 'general';
+  const parts = hostname.split('.');
+  if (parts.length >= 3) {
+    const firstPart = parts[0];
+    if (firstPart && firstPart !== 'www') {
+      subdomainId = firstPart;
+    }
+  }
+
+  const canonicalUrl = getCanonicalUrl(subdomainId, '/contact');
+
+  return {
   title: `Contact Us - ${SITE_CONFIG.name}`,
   description: `Contact ${SITE_CONFIG.name} for questions, suggestions, bug reports, or partnership opportunities.`,
   keywords: [ 'contact YapPDF',
@@ -15,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Contact Us - ${SITE_CONFIG.name}`,
     description: `Get in touch with ${SITE_CONFIG.name} for support, feedback, or partnership opportunities.`,
-    url: `${SITE_CONFIG.url}/contact`,
+    url: canonicalUrl,
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -35,9 +55,10 @@ export const metadata: Metadata = {
     images: [SITE_CONFIG.logo],
   },
   alternates: {
-    canonical: `${SITE_CONFIG.url}/contact`,
+    canonical: canonicalUrl,
   },
-};
+  };
+}
 
 export default function ContactLayout({
   children,

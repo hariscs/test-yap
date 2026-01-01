@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { Inter, Poppins, Space_Grotesk } from 'next/font/google';
+import { headers } from 'next/headers';
 import './globals.css';
 import LayoutWrapper from './components/LayoutWrapper';
 import { AuthProvider } from '@/lib/contexts/AuthContext';
 import { SITE_CONFIG } from '@/lib/constants';
+import { getToolConfigFromHostname, getCanonicalUrl } from '@/lib/toolConfigs';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,81 +26,102 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.url),
-  title: {
-    default: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
-    template: `%s | ${SITE_CONFIG.name}`,
-  },
-  description: SITE_CONFIG.description,
-  keywords: [
-    'PDF chat',
-    'PDF AI',
-    'AI PDF reader',
-    'document analysis',
-    'PDF summarizer',
-    'legal document analyzer',
-    'resume reviewer',
-    'invoice extractor',
-    'chat with PDF',
-    'AI document assistant',
-    'PDF conversation',
-    'intelligent PDF reader',
-  ],
-  authors: [{ name: SITE_CONFIG.name }],
-  creator: SITE_CONFIG.name,
-  publisher: SITE_CONFIG.name,
-  icons: {
-    icon: [
-      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const hostname =
+    headersList.get('x-forwarded-host') ||
+    headersList.get('host') ||
+    'www.yappdf.ai';
+
+  // Parse subdomain from hostname
+  let subdomainId = 'general';
+  const parts = hostname.split('.');
+  if (parts.length >= 3) {
+    const firstPart = parts[0];
+    if (firstPart && firstPart !== 'www') {
+      subdomainId = firstPart;
+    }
+  }
+
+  const toolConfig = getToolConfigFromHostname(hostname);
+  const canonicalUrl = getCanonicalUrl(subdomainId, '/');
+
+  return {
+    metadataBase: new URL(canonicalUrl),
+    title: {
+      default: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
+      template: `%s | ${SITE_CONFIG.name}`,
+    },
+    description: SITE_CONFIG.description,
+    keywords: [
+      'PDF chat',
+      'PDF AI',
+      'AI PDF reader',
+      'document analysis',
+      'PDF summarizer',
+      'legal document analyzer',
+      'resume reviewer',
+      'invoice extractor',
+      'chat with PDF',
+      'AI document assistant',
+      'PDF conversation',
+      'intelligent PDF reader',
     ],
-    apple: [
-      { url: '/apple-icon.png', sizes: '500x500', type: 'image/png' },
-    ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    authors: [{ name: SITE_CONFIG.name }],
+    creator: SITE_CONFIG.name,
+    publisher: SITE_CONFIG.name,
+    icons: {
+      icon: [
+        { url: '/icon.png', sizes: '512x512', type: 'image/png' },
+      ],
+      apple: [
+        { url: '/apple-icon.png', sizes: '500x500', type: 'image/png' },
+      ],
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  alternates: {
-    canonical: SITE_CONFIG.url,
-  },
-  openGraph: {
-    title: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
-    description: SITE_CONFIG.description,
-    url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.name,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: SITE_CONFIG.name + ' - Chat with your PDFs using AI',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_CONFIG.name + ' - AI-Powered PDF Chat',
-    description: SITE_CONFIG.description,
-    images: ['/og-image.png'],
-    creator: '@yappdf',
-  },
-  verification: {
-    // Add your verification codes when available
-    // google: 'your-google-verification-code',
-    // yandex: 'your-yandex-verification-code',
-  },
-};
+    },
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
+      description: SITE_CONFIG.description,
+      url: canonicalUrl,
+      siteName: SITE_CONFIG.name,
+      images: [
+        {
+          url: '/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: SITE_CONFIG.name + ' - Chat with your PDFs using AI',
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: SITE_CONFIG.name + ' - AI-Powered PDF Chat',
+      description: SITE_CONFIG.description,
+      images: ['/og-image.png'],
+      creator: '@yappdf',
+    },
+    verification: {
+      // Add your verification codes when available
+      // google: 'your-google-verification-code',
+      // yandex: 'your-yandex-verification-code',
+    },
+  };
+}
 
 export default function RootLayout({
   children,

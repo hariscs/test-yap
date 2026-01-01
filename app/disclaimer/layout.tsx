@@ -1,7 +1,27 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { SITE_CONFIG } from '@/lib/constants';
+import { getCanonicalUrl } from '@/lib/toolConfigs';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const hostname =
+    headersList.get('x-forwarded-host') ||
+    headersList.get('host') ||
+    'www.yappdf.ai';
+
+  let subdomainId = 'general';
+  const parts = hostname.split('.');
+  if (parts.length >= 3) {
+    const firstPart = parts[0];
+    if (firstPart && firstPart !== 'www') {
+      subdomainId = firstPart;
+    }
+  }
+
+  const canonicalUrl = getCanonicalUrl(subdomainId, '/disclaimer');
+
+  return {
   title: `Disclaimer - ${SITE_CONFIG.name}`,
   description: `${SITE_CONFIG.name} disclaimer. YapPDF.ai provides AI-powered PDF chat and document analysis for informational purposes only.`,
   keywords: ['YapPDF disclaimer',
@@ -14,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Disclaimer - ${SITE_CONFIG.name}`,
     description: `${SITE_CONFIG.name}  AI-powered PDF chat and document analysis are provided for informational use only.`,
-    url: `${SITE_CONFIG.url}/disclaimer`,
+    url: canonicalUrl,
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -34,9 +54,10 @@ export const metadata: Metadata = {
     images: [SITE_CONFIG.logo],
   },
   alternates: {
-    canonical: `${SITE_CONFIG.url}/disclaimer`,
+    canonical: canonicalUrl,
   },
-};
+  };
+}
 
 export default function DisclaimerLayout({
   children,
