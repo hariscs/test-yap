@@ -243,7 +243,7 @@ export const generalArticles: Article[] = [
     seoTitle: 'Maximising Research Efficiency with an AI PDF Analyzer Tool| YapPDF.ai',
     seoDescription: 'Unlock the full potential of your documents with a professional-grade AI PDF analyser tool. Learn how to transform static files into interactive data sources for research, legal work, and business.',
     seoKeywords: ['AI PDF reader', 'PDF understanding AI', 'smart PDF reading', 'AI document comprehension', 'PDF summarization', 'intelligent PDF analysis', 'semantic PDF search', 'AI PDF assistant', 'document intelligence', 'PDF AI tools'],
-    featuredImage: '/images/article.jpg',
+    featuredImage: '/images/AI PDF Analyzer Tool.jpg',
     sections: [
       {
         content: `
