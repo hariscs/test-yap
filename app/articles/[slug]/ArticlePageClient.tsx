@@ -19,9 +19,19 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
   const [tocItems, setTocItems] = useState<TOCItem[]>([]);
   const [readingProgress, setReadingProgress] = useState(0);
 
-  // Extract table of contents from article HTML (only h2 main headings)
+  // Extract table of contents from article sections or HTML
   useEffect(() => {
-    if (article?.content) {
+    if (article?.sections) {
+      // Extract from sections array
+      const items: TOCItem[] = article.sections
+        .filter(section => section.heading)
+        .map(section => ({
+          id: section.heading!.id,
+          label: section.heading!.text,
+        }));
+      setTocItems(items);
+    } else if (article?.content) {
+      // Fallback: extract from HTML content
       const parser = new DOMParser();
       const doc = parser.parseFromString(article.content, 'text/html');
       const headings = doc.querySelectorAll('h2');
@@ -128,6 +138,35 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
           <div className="grid lg:grid-cols-[1fr_300px] gap-8">
             {/* Main Article Content */}
             <article className="min-w-0">
+              {/* Featured Image */}
+              {article.featuredImage ? (
+                <div className="mb-8 mt-8 px-4 sm:px-0">
+                  <img
+                    src={article.featuredImage}
+                    alt={article.title}
+                    className="w-full rounded-lg shadow-lg"
+                    style={{ maxWidth: '750px', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', margin: '0 auto' }}
+                  />
+                </div>
+              ) : (() => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(article.content, 'text/html');
+                const featuredImg = doc.querySelector('img.featured-image');
+                if (featuredImg) {
+                  return (
+                    <div className="mb-8 mt-8 px-4 sm:px-0">
+                      <img
+                        src={featuredImg.getAttribute('src') || ''}
+                        alt={featuredImg.getAttribute('alt') || article.title}
+                        className="w-full rounded-lg shadow-lg"
+                        style={{ maxWidth: '600px', height: 'auto', aspectRatio: '21 / 9', objectFit: 'cover', margin: '0 auto' }}
+                      />
+                    </div>
+                  );
+                }
+                return null;
+              })()}
+
               {/* Category Badge */}
               <div className="mb-6">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200">
@@ -164,13 +203,43 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
               </header>
 
               {/* Article Content */}
-              <div
-                className="prose prose-lg max-w-none article-body"
-                style={{
-                  color: COLORS.textSecondary,
-                }}
-                dangerouslySetInnerHTML={{ __html: article.content }}
-              />
+              {article.sections ? (
+                <div className="prose prose-lg max-w-none prose-img:my-0 article-body" style={{ color: COLORS.textSecondary }}>
+                  {article.sections.map((section, index) => (
+                    <div key={index}>
+                      {section.heading && (
+                        <h2 id={section.heading.id} className="scroll-mt-24">
+                          {section.heading.text}
+                        </h2>
+                      )}
+                      {section.image && (
+                        <div style={{ width: '100%', maxWidth: '800px', margin: '2rem auto', display: 'block', clear: 'both', overflow: 'hidden' }}>
+                          <img
+                            src={section.image}
+                            alt={section.imageAlt || section.heading?.text || 'Article image'}
+                            style={{
+                              aspectRatio: '16 / 9',
+                              width: '100%',
+                              height: 'auto',
+                              display: 'block',
+                              borderRadius: '0.75rem',
+                              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                              objectFit: 'cover',
+                            }}
+                          />
+                        </div>
+                      )}
+                      <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className="prose prose-lg max-w-none prose-img:my-0 article-body"
+                  style={{ color: COLORS.textSecondary }}
+                  dangerouslySetInnerHTML={{ __html: article.content }}
+                />
+              )}
             </article>
 
             {/* Sidebar - Table of Contents */}
@@ -214,7 +283,6 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
           margin-top: 3rem;
           margin-bottom: 1.5rem;
           padding-bottom: 0.75rem;
-          border-bottom: 2px solid #e5e7eb;
           color: ${COLORS.textPrimary};
           scroll-margin-top: 100px;
         }
@@ -334,10 +402,100 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
           color: ${COLORS.textSecondary};
         }
 
+        .article-body .image-container {
+          margin: 2rem 0;
+          padding: 0;
+          clear: both;
+          display: block;
+          position: relative;
+        }
+
+        .article-body .image-container img {
+          border-radius: 0.75rem;
+          margin: 0 auto;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+          max-width: 800px;
+          width: 100%;
+          height: auto;
+          display: block;
+          vertical-align: middle;
+        }
+
         .article-body img {
           border-radius: 0.75rem;
-          margin: 2rem 0;
+          margin: 0 auto;
           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+          max-width: 800px;
+          width: 100%;
+          height: auto;
+          display: block;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+        }
+
+        /* Hide featured image and section images in article body since they're displayed separately */
+        .article-body img.featured-image,
+        .article-body img.section-image {
+          display: none;
+        }
+
+        /* Mobile responsive styles */
+        @media (max-width: 768px) {
+          .article-body h2 {
+            font-size: 1.5rem !important;
+          }
+
+          .article-body h3 {
+            font-size: 1.25rem !important;
+          }
+
+          .article-body p {
+            font-size: 1rem !important;
+            line-height: 1.6 !important;
+          }
+
+          .article-body ul,
+          .article-body ol {
+            font-size: 1rem !important;
+          }
+
+          .article-body li {
+            font-size: 1rem !important;
+          }
+
+          .article-body img:not(.featured-image):not(.section-image) {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            display: block !important;
+            margin: 1.5rem auto !important;
+            border-radius: 0.5rem !important;
+            aspect-ratio: 16 / 9 !important;
+            object-fit: cover !important;
+            clear: both !important;
+            float: none !important;
+          }
+
+          .article-body img.featured-image,
+          .article-body img.section-image {
+            display: none !important;
+          }
+
+          .article-body .image-container {
+            margin: 1.5rem 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            overflow: hidden;
+          }
+
+          .article-body .image-container img {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            display: block !important;
+            margin: 0 !important;
+            object-fit: cover;
+          }
         }
 
         /* Smooth scrolling for anchor links */

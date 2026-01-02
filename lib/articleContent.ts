@@ -18,6 +18,17 @@ import { businessArticles } from './articles/business';
 import { invoiceArticles } from './articles/invoice';
 import { complianceArticles } from './articles/compliance';
 
+// Article section type for structured content
+export interface ArticleSection {
+  heading?: {
+    id: string;
+    text: string;
+  };
+  image?: string;
+  imageAlt?: string;
+  content: string;
+}
+
 // Article type definition
 export interface Article {
   id: string;
@@ -28,7 +39,9 @@ export interface Article {
   readTime: string;
   publishedDate: string;
   author: string;
-  content: string; // Full HTML content
+  content: string; // Full HTML content (for backwards compatibility)
+  featuredImage?: string;
+  sections?: ArticleSection[]; // Structured sections to prevent layout shift
   seoTitle: string;
   seoDescription: string;
   seoKeywords: string[];
