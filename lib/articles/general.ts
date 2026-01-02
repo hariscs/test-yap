@@ -254,7 +254,7 @@ export const generalArticles: Article[] = [
       },
       {
         heading: { id: 'what-is-ai-pdf-analyzer', text: 'What is an AI PDF Analyzer Tool?' },
-        image: '/images/AI PDF Analyzer Tool2.jpg',
+        image: '/images/AI-PDF-Analyzer-Tool.jpg',
         imageAlt: 'AI PDF Analyzer Tool',
         content: `
           <p>The simplest way to think about an AI PDF analyzer tool is as a layer of software between you and a static document. It reduces large language models to read text the way a human does, yet at a pace that is impossible for our biological brains to match.</p>
