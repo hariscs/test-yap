@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { BookOpen, Clock, Calendar, ArrowLeft, User } from 'lucide-react';
 import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
 import { getArticleBySlug, type Article } from '@/lib/articleContent';
@@ -14,6 +15,7 @@ interface TOCItem {
 }
 
 export default function ArticlePageClient({ slug }: { slug: string }) {
+  const router = useRouter();
   const [toolConfig, setToolConfig] = useState<ToolConfig | null>(null);
   const [article, setArticle] = useState<Article | null>(null);
   const [tocItems, setTocItems] = useState<TOCItem[]>([]);
@@ -261,15 +263,17 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
               <p className="mb-6" style={{ color: COLORS.textSecondary }}>
                 Try {toolConfig.name} and get instant AI-powered insights from your PDFs.
               </p>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105"
+              <button
+                onClick={() => {
+                  window.location.href = '/';
+                }}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105 cursor-pointer"
               >
                 Get Started Free
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
-              </Link>
+              </button>
             </div>
           </footer>
         </div>
