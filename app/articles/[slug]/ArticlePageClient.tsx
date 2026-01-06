@@ -183,9 +183,10 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
                   {article.title}
                 </h1>
 
-                <p className="text-xl leading-relaxed mb-8" style={{ color: COLORS.textSecondary }}>
+                {/* Removed excerpt display - seoDescription is used for meta tags only */}
+                {/* <p className="text-xl leading-relaxed mb-8" style={{ color: COLORS.textSecondary }}>
                   {article.excerpt}
-                </p>
+                </p> */}
 
                 {/* Meta Information */}
                 <div className="flex flex-wrap items-center gap-6 text-sm font-medium" style={{ color: COLORS.textSecondary }}>
