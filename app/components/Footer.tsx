@@ -323,9 +323,8 @@ export default function Footer() {
               © {currentYear} {SITE_CONFIG.name}. All rights reserved.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-500">
-              <span>Made with</span>
               <Sparkles className="w-4 h-4 text-purple-400 animate-pulse" />
-              <span>and AI</span>
+              <span>Chat with PDF using AI</span>
             </div>
           </div>
         </div>
