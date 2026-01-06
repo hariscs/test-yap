@@ -147,7 +147,7 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
                     src={article.featuredImage}
                     alt={article.title}
                     className="w-full rounded-lg shadow-lg"
-                    style={{ maxWidth: '750px', height: 'auto', aspectRatio: '20 / 9', objectFit: 'cover', margin: '0 auto' }}
+                    style={{ maxWidth: '750px', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', margin: '0 auto' }}
                   />
                 </div>
               ) : (() => {
