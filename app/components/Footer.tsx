@@ -62,7 +62,7 @@ export default function Footer() {
               {SITE_CONFIG.tagline}
             </p>
             <p className="text-gray-500 text-sm max-w-md leading-relaxed mb-6">
-              Transform your PDFs into intelligent conversations. Upload any document and get instant AI-powered insights.
+              Chat with PDFs to get instant insights and summaries.
             </p>
 
             {/* Social Links */}

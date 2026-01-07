@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.yappdf.ai'),
   title: {
     default: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
-    template: `%s | ${SITE_CONFIG.name}`,
+    template: `%s`,
   },
   description: SITE_CONFIG.description,
   keywords: [
@@ -69,26 +69,12 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
-    description: SITE_CONFIG.description,
-    url: 'https://www.yappdf.ai',
     siteName: SITE_CONFIG.name,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: SITE_CONFIG.name + ' - Chat with your PDFs using AI',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_CONFIG.name + ' - AI-Powered PDF Chat',
-    description: SITE_CONFIG.description,
-    images: ['/og-image.png'],
     creator: '@yappdf',
   },
   verification: {
