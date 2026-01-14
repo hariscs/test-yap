@@ -46,14 +46,10 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           '/*.json$',
           // Note: We removed /*.xml$ to avoid blocking sitemap.xml
           // Most XML files are in _next/ or api/ which are already blocked
-          '/*.svg$',
-          '/*.png$',
-          '/*.jpg$',
-          '/*.jpeg$',
-          '/*.webp$',
-          '/*.ico$',
           '/_next/',
           '/api/',
+          '/private/',
+          '/admin/',
         ],
       },
     ],

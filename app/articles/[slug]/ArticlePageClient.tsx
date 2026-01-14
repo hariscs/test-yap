@@ -3,10 +3,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Script from 'next/script';
 import { BookOpen, Clock, Calendar, ArrowLeft, User } from 'lucide-react';
 import { getToolConfigClient, type ToolConfig } from '@/lib/toolConfigs';
 import { getArticleBySlug, type Article } from '@/lib/articleContent';
 import { COLORS, GRADIENTS } from '@/lib/constants';
+import { getCanonicalUrl, getBaseUrl } from '@/lib/siteConfig';
 import TableOfContents from '@/components/TableOfContents';
 
 interface TOCItem {
@@ -114,24 +116,95 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
     );
   }
 
-  return (
-    <main
-      className="min-h-screen pt-16 relative overflow-hidden"
-      style={{ backgroundColor: COLORS.background }}
-    >
-      {/* Reading Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-1 bg-gray-200 z-50">
-        <div
-          className="h-full bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-150"
-          style={{ width: `${readingProgress}%` }}
-        />
-      </div>
+  // Generate JSON-LD schema for SEO
+  const canonicalUrl = getCanonicalUrl(toolConfig.id, `/articles/${slug}`);
+  const baseUrl = getBaseUrl(toolConfig.id);
+  const imageUrl = article.featuredImage ? `${baseUrl}${article.featuredImage}` : undefined;
 
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className={`absolute top-20 left-10 w-72 h-72 bg-gradient-to-br ${GRADIENTS.orbPurple} rounded-full blur-3xl animate-float`}></div>
-        <div className={`absolute top-40 right-10 w-96 h-96 bg-gradient-to-br ${GRADIENTS.orbBlue} rounded-full blur-3xl animate-float-delayed`}></div>
-      </div>
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.excerpt,
+    image: imageUrl,
+    author: {
+      '@type': 'Organization',
+      name: article.author,
+      url: baseUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'YapPDF.ai',
+      url: 'https://www.yappdf.ai',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.yappdf.ai/logo.png',
+      },
+    },
+    datePublished: article.publishedDate,
+    dateModified: article.publishedDate,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: baseUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Articles',
+        item: `${baseUrl}/articles`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  return (
+    <>
+      {/* JSON-LD Schema Markup for SEO */}
+      <Script
+        id="article-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
+      <main
+        className="min-h-screen pt-16 relative overflow-hidden"
+        style={{ backgroundColor: COLORS.background }}
+      >
+        {/* Reading Progress Bar */}
+        <div className="fixed top-0 left-0 right-0 h-1 bg-gray-200 z-50">
+          <div
+            className="h-full bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-150"
+            style={{ width: `${readingProgress}%` }}
+          />
+        </div>
+
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className={`absolute top-20 left-10 w-72 h-72 bg-gradient-to-br ${GRADIENTS.orbPurple} rounded-full blur-3xl animate-float`}></div>
+          <div className={`absolute top-40 right-10 w-96 h-96 bg-gradient-to-br ${GRADIENTS.orbBlue} rounded-full blur-3xl animate-float-delayed`}></div>
+        </div>
 
       {/* Container with Sidebar Layout */}
       <div className="relative z-10">
@@ -508,6 +581,7 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
           scroll-behavior: smooth;
         }
       `}</style>
-    </main>
+      </main>
+    </>
   );
 }

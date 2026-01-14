@@ -124,3 +124,17 @@ export function getAllArticleSlugs(): Array<{ toolId: string; slug: string }> {
 export function getAllToolIds(): string[] {
   return Object.keys(ARTICLE_CONTENT);
 }
+
+/**
+ * Get the tool/subdomain ID for a specific article slug
+ * Searches across all subdomains to find which one contains the article
+ */
+export function getToolIdBySlug(slug: string): string | null {
+  for (const [toolId, content] of Object.entries(ARTICLE_CONTENT)) {
+    const article = content.articles.find(a => a.slug === slug);
+    if (article) {
+      return toolId;
+    }
+  }
+  return null;
+}
