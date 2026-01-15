@@ -7163,8 +7163,7 @@ export const generalArticles: Article[] = [
       },
       {
         heading: { id: 'create-pdf-guide', text: 'How to Make Your Own Credit Report Explanation PDF Guide' },
-        image: '/images/credit2.jpg',
-        imageAlt: 'Creating Your Credit Report PDF Guide',
+         
         content: `
           <p>The personal reference document has proven very useful in recent years. I take notes on everything in each report, including the dates when items will fall off, and dispute the disputed items.</p>
 
@@ -7250,8 +7249,7 @@ export const generalArticles: Article[] = [
       },
       {
         heading: { id: 'what-ai-does', text: 'What AI Accounting Document Analysis Actually Does' },
-        image: '/images/accounting.jpg',
-        imageAlt: 'AI Accounting Document Analysis',
+         
         content: `
           <p>At its core, this technology reads and interprets financial documents the way a trained accountant would, except it processes hundreds or thousands of documents in the time it would take a person to handle a handful.</p>
 
