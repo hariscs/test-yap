@@ -26,7 +26,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.yappdf.ai'),
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
     default: SITE_CONFIG.name + ' - AI-Powered PDF Chat & Document Analysis',
     template: `%s`,
@@ -55,6 +55,9 @@ export const metadata: Metadata = {
     ],
     apple: [
       { url: '/apple-icon.png', sizes: '500x500', type: 'image/png' },
+    ],
+    other: [
+      { rel: 'icon', url: '/favicon.ico' },
     ],
   },
   robots: {
