@@ -11,7 +11,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const hostname =
     headersList.get('x-forwarded-host') ||  // Cloudflare, Vercel, most reverse proxies
     headersList.get('host') ||               // Standard HTTP host header
-    'www.yappdf.ai';                         // Fallback
+    'yappdf.ai';                             // Fallback
 
   // Parse subdomain from hostname
   let subdomainId = 'general';

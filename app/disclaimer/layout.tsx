@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/disclaimer',
+  },
   title: `Disclaimer - ${SITE_CONFIG.name}`,
   description: `${SITE_CONFIG.name} disclaimer. YapPDF.ai provides AI-powered PDF chat and document analysis for informational purposes only.`,
   keywords: [
@@ -19,7 +22,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.logo,
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
         width: 500,
         height: 500,
         alt: SITE_CONFIG.name,
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `Disclaimer - ${SITE_CONFIG.name}`,
     description: `${SITE_CONFIG.name} disclaimer and legal information.`,
-    images: [SITE_CONFIG.logo],
+    images: [`${SITE_CONFIG.url}${SITE_CONFIG.logo}`],
   },
 }
 

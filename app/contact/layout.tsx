@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/contact',
+  },
   title: `Contact Us - ${SITE_CONFIG.name}`,
   description: `Contact ${SITE_CONFIG.name} for questions, suggestions, bug reports, or partnership opportunities.`,
   keywords: [
@@ -20,7 +23,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.logo,
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
         width: 500,
         height: 500,
         alt: SITE_CONFIG.name,
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `Contact Us - ${SITE_CONFIG.name}`,
     description: `Get in touch with ${SITE_CONFIG.name} for questions, suggestions, or partnerships.`,
-    images: [SITE_CONFIG.logo],
+    images: [`${SITE_CONFIG.url}${SITE_CONFIG.logo}`],
   },
 }
 

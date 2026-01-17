@@ -18,8 +18,8 @@ export interface SubdomainConfig {
 export const SUBDOMAIN_CONFIGS: Record<string, SubdomainConfig> = {
   general: {
     id: 'general',
-    subdomain: 'www',
-    url: 'https://www.yappdf.ai',
+    subdomain: '',
+    url: 'https://yappdf.ai',
     name: 'YapPDF.ai',
   },
   legal: {

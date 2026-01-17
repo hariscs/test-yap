@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/how-it-works',
+  },
   title: `How it Works - ${SITE_CONFIG.name}`,
   description: `Learn how ${SITE_CONFIG.name} lets you chat with PDFs, analyze documents, summarize content, and extract insights using AI in seconds.`,
   keywords: [
@@ -22,7 +25,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.logo,
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
         width: 500,
         height: 500,
         alt: SITE_CONFIG.name,
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `How It Works – AI-Powered PDF Chat | ${SITE_CONFIG.name}`,
     description: `Learn how to securely redact PDFs with ${SITE_CONFIG.name}.`,
-    images: [SITE_CONFIG.logo],
+    images: [`${SITE_CONFIG.url}${SITE_CONFIG.logo}`],
   },
 }
 

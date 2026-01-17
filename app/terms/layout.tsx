@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/terms',
+  },
   title: `Terms of Service - ${SITE_CONFIG.name}`,
   description: `Review the Terms of Service for ${SITE_CONFIG.name} to understand the rules, limitations, and conditions for using our AI-powered PDF chat and document analysis platform.`,
   keywords: [
@@ -19,7 +22,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.logo,
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
         width: 500,
         height: 500,
         alt: SITE_CONFIG.name,
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `Terms of Service - ${SITE_CONFIG.name}`,
     description: `${SITE_CONFIG.name} terms of service for using our free tool.`,
-    images: [SITE_CONFIG.logo],
+    images: [`${SITE_CONFIG.url}${SITE_CONFIG.logo}`],
   },
 }
 

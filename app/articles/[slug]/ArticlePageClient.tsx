@@ -135,10 +135,10 @@ export default function ArticlePageClient({ slug }: { slug: string }) {
     publisher: {
       '@type': 'Organization',
       name: 'YapPDF.ai',
-      url: 'https://www.yappdf.ai',
+      url: 'https://yappdf.ai',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.yappdf.ai/logo.png',
+        url: 'https://yappdf.ai/yap-logo.png',
       },
     },
     datePublished: article.publishedDate,

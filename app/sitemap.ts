@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const hostname =
     headersList.get('x-forwarded-host') ||  // Cloudflare, Vercel, most reverse proxies
     headersList.get('host') ||               // Standard HTTP host header
-    'www.yappdf.ai';                         // Fallback
+    'yappdf.ai';                             // Fallback
 
   // Parse subdomain from hostname
   let subdomainId = 'general';

@@ -9,18 +9,24 @@ export default function CanonicalTag() {
     const pathname = window.location.pathname;
 
     // Parse subdomain
-    let subdomain = 'www';
+    let canonicalUrl: string;
     const parts = hostname.split('.');
 
     if (parts.length >= 2 && !hostname.includes('localhost')) {
       const firstPart = parts[0];
-      if (firstPart && firstPart !== 'www' && parts.length >= 3) {
-        subdomain = firstPart;
-      }
-    }
 
-    // Build canonical URL
-    const canonicalUrl = `https://${subdomain}.yappdf.ai${pathname}`;
+      // If it's a subdomain (not www, not main domain)
+      if (firstPart && firstPart !== 'www' && parts.length >= 3 && firstPart !== 'yappdf') {
+        // Subdomain: https://subdomain.yappdf.ai/path
+        canonicalUrl = `https://${firstPart}.yappdf.ai${pathname}`;
+      } else {
+        // Main domain or www: https://yappdf.ai/path (no www)
+        canonicalUrl = `https://yappdf.ai${pathname}`;
+      }
+    } else {
+      // Localhost or fallback
+      canonicalUrl = `https://yappdf.ai${pathname}`;
+    }
 
     // Update or create canonical link
     let canonicalLink = document.querySelector('link[rel="canonical"]');

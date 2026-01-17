@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/privacy',
+  },
   title: `Privacy Policy - ${SITE_CONFIG.name}`,
   description: `Read ${SITE_CONFIG.name}'s Privacy Policy to understand how we handle your data, documents, and personal information when using our AI-powered PDF chat and analysis tools.`,
   keywords: [
@@ -20,7 +23,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.logo,
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
         width: 500,
         height: 500,
         alt: SITE_CONFIG.name,
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `Privacy Policy - ${SITE_CONFIG.name}`,
     description: `Understand how ${SITE_CONFIG.name} handles data, documents, and privacy when using AI-powered PDF chat.`,
-    images: [SITE_CONFIG.logo],
+    images: [`${SITE_CONFIG.url}${SITE_CONFIG.logo}`],
   },
 }
 
