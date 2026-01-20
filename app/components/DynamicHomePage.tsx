@@ -418,6 +418,75 @@ export default function DynamicHomePage() {
     }
   };
 
+  // FAQ Schema for SEO
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this a free PDF analyzer with no signup required?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, it is a completely free AI PDF analyzer tool with no signup required. Upload and chat with files up to 2MB and 3 pages instantly. We believe everyone should have access to AI-powered document analysis regardless of budget."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AI safe for document analysis? What about data privacy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, when done right. We use cloud-based PDF analysis with strong security. Files are processed in isolated sessions with encrypted transmission. Documents are never stored permanently or shared. Session data clears automatically when you close your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between text-based and scanned PDF files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Text-based PDFs contain selectable text you can highlight and copy. Scanned PDFs are images of documents without selectable text. Our tool works best with text-based files as we can extract text from PDF accurately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I summarize large PDF documents quickly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload your file and ask for a summary. Common questions include: Summarize this document, What are the key points, Explain the main findings, or What are the conclusions. Our AI reads the complete content and provides instant, accurate summaries."
+        }
+      }
+    ]
+  };
+
+  // HowTo Schema for SEO
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Chat with PDF Using AI",
+    "description": "Learn how to upload and analyze PDF documents using AI-powered document analysis in 3 simple steps",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Upload Your File",
+        "text": "Drag and drop or click to browse. Free tier supports files up to 2MB and 3 pages.",
+        "position": 1
+      },
+      {
+        "@type": "HowToStep",
+        "name": "AI Processing",
+        "text": "Our system analyzes your document using natural language processing and extracts text accurately for intelligent Q&A.",
+        "position": 2
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Ask Questions",
+        "text": "Enter the chat interface and ask anything. Get instant answers with relevant information and source references.",
+        "position": 3
+      }
+    ],
+    "totalTime": "PT15S"
+  };
+
   return (
     <>
       {/* Structured Data for SEO */}
@@ -425,6 +494,20 @@ export default function DynamicHomePage() {
         id="structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+
+      {/* FAQ Schema for SEO */}
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      {/* HowTo Schema for SEO */}
+      <Script
+        id="howto-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
       <main
@@ -628,7 +711,7 @@ export default function DynamicHomePage() {
                   How YapPDF.ai Works
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  YapPDF.ai is a free AI tool that runs in your web browser and changes how you work with PDF files. Just upload your PDF and ask questions in plain English.
+                  A free, no-signup tool that runs in your browser. Upload any document and get instant answers using AI-powered analysis.
                 </p>
               </div>
 
@@ -638,22 +721,22 @@ export default function DynamicHomePage() {
                   <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-lg flex items-center justify-center flex-shrink-0">1</div>
                     <div>
-                      <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>Upload PDF</h4>
-                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Drag and drop your pdf file or click to browse. Upload PDFs up to 2MB and 3 pages with our free tier.</p>
+                      <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>Upload Your File</h4>
+                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Drag and drop or click to browse. Free tier supports files up to 2MB and 3 pages.</p>
                     </div>
                   </div>
                   <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-lg flex items-center justify-center flex-shrink-0">2</div>
                     <div>
                       <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>AI Processing</h4>
-                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>The AI analyzes your document, including text,  extraction and semantic mapping.</p>
+                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Our system analyzes your document using natural language processing and extracts text accurately for intelligent Q&A.</p>
                     </div>
                   </div>
                   <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-lg flex items-center justify-center flex-shrink-0">3</div>
                     <div>
                       <h4 className="font-display font-bold text-base mb-2" style={{ color: COLORS.textPrimary }}>Ask Questions</h4>
-                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Enter the chat interface and ask any question. The AI answers with relevant information from your PDF with references.</p>
+                      <p className="font-inter text-sm" style={{ color: COLORS.textSecondary }}>Enter the chat interface and ask anything. Get instant answers with relevant information and source references.</p>
                     </div>
                   </div>
                 </div>
@@ -675,10 +758,10 @@ export default function DynamicHomePage() {
                   Built for Everyone
                 </span>
                 <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-6" style={{ color: COLORS.textPrimary }}>
-                  Who Benefits from YapPDF.ai
+                  Who Benefits
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Whether you're a student, professional, or business owner, YapPDF.ai helps you extract insights from documents faster than ever.
+                  Whether you're a student, professional, or business owner, extract insights from complex documents faster than traditional methods allow.
                 </p>
               </div>
 
@@ -720,7 +803,7 @@ export default function DynamicHomePage() {
                  Free AI Tools for Every Document Type
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Each tool is optimized with domain-specific knowledge to provide more relevant and AI assistance for that document category.
+                  Each tool is optimized with domain-specific knowledge to provide more relevant assistance for that document category.
                 </p>
               </div>
 
@@ -827,7 +910,7 @@ export default function DynamicHomePage() {
                   Practical Use Cases
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  See how people use YapPDF.ai to save time and and extract insights from PDFs.
+                  See how people use our tool to save time and extract insights from documents.
                 </p>
               </div>
 
@@ -880,44 +963,44 @@ export default function DynamicHomePage() {
                 <div className="space-y-3">
                   {[
                     {
-                      question: 'Is YapPDF.ai completely free to use?',
-                      answer: 'Yes, YapPDF.ai is completely free AI PDF tool and no mandatory premium plan for basic usage. You can upload a PDF files and chat with it instantly without signing up. The free tier supports PDF files up to 2MB and 3 pages. We believe everyone should have access to AI-powered document analysis tools regardless of their budget.'
+                      question: 'Is this a free PDF analyzer with no signup required?',
+                      answer: 'Yes, it is a completely free AI PDF analyzer tool with no signup required. Upload and chat with files up to 2MB and 3 pages instantly. We believe everyone should have access to AI-powered document analysis regardless of budget.'
                     },
                     {
-                      question: 'How does YapPDF.ai protect my document privacy?',
-                      answer: 'Your privacy is protected through multiple measures. Documents are processed in a secure, browser-based session and are not permanently stored on our servers. All data transmission use encrypted HTTPS connections. Your uploaded files are automatically deleted when your session ends or when you close your browser. We never share documents with third parties or use them for advertising or AI training.'
+                      question: 'Is AI safe for document analysis? What about data privacy?',
+                      answer: 'Yes, when done right. We use cloud-based PDF analysis with strong security. Files are processed in isolated sessions with encrypted transmission. Documents are never stored permanently or shared. Session data clears automatically when you close your browser. For highly sensitive documents, consult your organization\'s policies before uploading.'
                     },
                     {
-                      question: 'What file formats and sizes does YapPDF.ai support?',
-                      answer: 'YapPDF.ai currently supports PDF files only. The free tier accepts files up to 2MB in size with a maximum of 3 pages. The tool works best with text-based PDFs that contain selectable text rather than scanned images. If your PDF is larger or has more pages, consider splitting it into smaller sections.'
+                      question: 'What is the difference between text-based and scanned PDF files?',
+                      answer: 'Text-based PDFs contain selectable text you can highlight and copy. Scanned PDFs are images of documents without selectable text. Our tool works best with text-based files as we can extract text from PDF accurately. For scanned documents, the accuracy of AI PDF tools depends on image quality and OCR capabilities.'
                     },
                     {
-                      question: 'How accurate are the AI responses about my document?',
-                      answer: 'YapPDF.ai uses advanced AI technology to analyze and understand your documents with high accuracy. The AI reads the complete content of your PDF and provides answers based directly on what is written in the document. However, like any AI system, it may occasionally misinterpret complex formatting or ambiguous language. We recommend verifying critical information against the original document.'
+                      question: 'How does PDF data extraction work? Is it accurate?',
+                      answer: 'Our system uses natural language processing to extract text accurately from your document. The AI reads the complete content and builds a semantic understanding. Accuracy is high for well-formatted files, but complex layouts or formatting may occasionally cause misinterpretation. Always verify critical information against the original.'
                     },
                     {
-                      question: 'Does YapPDF.ai work on mobile devices and tablets?',
-                      answer: 'Yes, YapPDF.ai is fully responsive  and mobile-friendly. It works seamlessly on smartphones, tablets, laptops, and desktop computers. The interface automatically adjusts to your screen size for optimal usability. You can upload PDFs directly from your device storage, cloud storage apps, or email attachments. No app installation is required since YapPDF.ai runs entirely in your web browser.'
-                    },
-                    { 
-                      question: 'Can I use YapPDF.ai for confidential business or legal documents?',
-                      answer: 'YapPDF.ai is a secure, privacy-first AI PDF tool suitable for general business and legal document analysis. Documents are processed in isolated sessions, transmitted over encrypted connections, and not stored permanently. However, for highly sensitive documents involving classified information or documents subject to specific regulatory requirements, you should consult your organization\'s data handling policies before uploading.'
+                      question: 'Can I upload PDF and get summary on mobile devices?',
+                      answer: 'Yes, fully responsive and mobile-friendly. Works seamlessly on smartphones, tablets, and desktops. The interface adjusts to your screen size automatically. Upload files from device storage, cloud apps, or email attachments. No app installation required - runs entirely in your browser.'
                     },
                     {
-                      question: 'What types of questions can I ask about my PDF?',
-                      answer: 'You can ask virtually any question about your PDF content using YapPDF.ai AI-powered document assistant. Common questions include generating summaries of specific sections, locating particular information like dates or names, explaining technical terms or jargon, comparing different parts of the document, and identifying key points. Simply type your question as you would ask a colleague who has read the document.'
+                      question: 'Is this AI tool for confidential documents safe to use?',
+                      answer: 'Yes, for general business and legal document analysis. Files are processed in isolated sessions with encrypted connections and never stored permanently. However, for highly classified documents or those with specific regulatory requirements, consult your organization\'s data handling policies first.'
                     },
                     {
-                      question: 'Do I need to create an account to use YapPDF.ai?',
-                      answer: 'No account is required for basic usage. You can upload a PDF and start chatting instantly without providing any personal information.'
+                      question: 'How can I summarize large PDF documents quickly?',
+                      answer: 'Upload your file and ask for a summary. Common questions include: "Summarize this document", "What are the key points?", "Explain the main findings", or "What are the conclusions?" Our AI reads the complete content and provides instant, accurate summaries tailored to your specific questions.'
                     },
                     {
-                      question: 'What makes YapPDF.ai different from other PDF tools?',
-                      answer: 'Unlike traditional PDF readers that only display content, YapPDF.ai understands your document and can answer questions about it. Unlike basic search functions that find keywords, our AI comprehends context and provides meaningful answers. We also offer specialized tools tailored for specific document types including legal contracts, medical reports, financial statements, and other professional document types.'
+                      question: 'Do I need an account? Is this a no signup PDF analyzer?',
+                      answer: 'No account required. This is a true no signup PDF analyzer - upload and start chatting instantly without providing any personal information. One of the best AI PDF tools online for quick, anonymous document analysis.'
                     },
                     {
-                      question: 'How long does it take to process a PDF document?',
-                      answer: 'Processing time depends on the file size and complexity of your PDF, but most documents are ready for chat within 5 to 15 seconds. Smaller files with simple text typically process faster. You will see a progress indicator during upload and processing so you know exactly when your document is ready.'
+                      question: 'What makes this different from other best AI PDF tools online?',
+                      answer: 'Unlike traditional readers that only display content, we understand your document using AI-powered PDF analysis. Unlike basic search functions that find keywords, our system comprehends context with natural language processing for documents. We also offer specialized tools for legal contracts, medical reports, financial statements, and more.'
+                    },
+                    {
+                      question: 'What are common problems with PDF analysis and how do you solve them?',
+                      answer: 'Common problems include: slow processing (we process in 5-15 seconds), poor accuracy with complex PDFs (we use advanced extraction), difficulty with scanned documents (we explain limitations), and security concerns (isolated sessions, encrypted transmission). Our AI handles complex document structures better than basic tools.'
                     },
                   ].map((faq, idx) => (
                     <div

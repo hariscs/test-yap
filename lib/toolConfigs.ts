@@ -136,9 +136,9 @@ Answer in 2-3 sentences max. Be direct.`,
       responseGuidelines: 'Answer in 2-3 sentences max. Be direct.',
     },
 
-    metaTitle: 'YapPDF.ai - Chat with Your PDFs Using AI | Free PDF AI Tool',
-    metaDescription: 'Upload any PDF and interact with it using smart AI. Get instant summaries, ask questions, and extract key insights quickly. Free to use, no signup required.',
-    metaKeywords: 'PDF chat, AI PDF reader, PDF analyzer, document AI, PDF questions, free PDF tool',
+    metaTitle: 'Free AI PDF Analyzer - Chat with PDF Documents | No Signup Required',
+    metaDescription: 'AI-powered PDF analysis tool. Upload and chat with documents, extract text accurately, summarize large PDFs instantly. Cloud-based, secure, no signup. Best free AI PDF tool online.',
+    metaKeywords: 'ai powered pdf analysis, free pdf analyzer, no signup pdf analyzer, extract text from pdf accurately, summarize large pdf document, best ai pdf tools online, cloud based pdf analysis',
   },
 
   // Legal Clause Finder (legal.yappdf.ai)
@@ -251,9 +251,9 @@ IMPORTANT: This is AI analysis, not legal advice. Users should consult licensed 
       responseGuidelines: 'Provide precise, professional answers in 2-3 sentences. Focus on specific clauses and legal terms.',
     },
 
-    metaTitle: 'Summarize legal documents - AI-Powered Contract Analysis | YapPDF',
-    metaDescription: 'Find specific clauses in legal documents instantly. AI analyzes contracts,  Summarize legal documents,identifies terms, and explains obligations in plain English. Free tool for legal professionals.',
-    metaKeywords: 'legal clause finder,free legal advice,legal contract review, legal document AI, clause search, legal tech, AI contract analysis',
+    metaTitle: 'NDA Checker & Contract Analysis Tool - Identify Risks in Contract PDF | Legal AI',
+    metaDescription: 'NDA checker and AI contract analysis tool. Identify risks in contract PDFs, NDA review, legal clause detection, contract summary generation. Free for legal professionals.',
+    metaKeywords: 'nda checker, nda contract analysis ai, nda review tool, ai contract analysis tool, identify risks in contract pdf, contract summary ai tool, legal risk detection ai, legal clause finder',
   },
 
   // Medical Document Analyzer (medical.yappdf.ai)
@@ -368,9 +368,9 @@ CRITICAL: This is educational information only, NOT medical advice. Users should
       responseGuidelines: 'Explain medical information clearly and compassionately in 2-3 sentences. Always remind users to consult healthcare professionals.',
     },
 
-    metaTitle: 'Medical Document Analyzer - Understand Lab Results & Medical Reports | YapPDF',
-    metaDescription: 'Use our AI-powered medical document analyzer to understand your medical reports instantly. Translate medical jargon, Summaries medical report, and highlight key findings in plain language. Free tool for patients.',
-    metaKeywords: 'medical document analyzer, ai medical records summary, medical report analyzer, health document reader, patient education tool',
+    metaTitle: 'AI Medical Report Analyzer - Analyze Medical Report PDF & Lab Results Summary',
+    metaDescription: 'Analyze medical report PDFs with AI. Lab report explanation, medical test results summary, patient history PDF analysis. AI healthcare document review tool. Free for patients.',
+    metaKeywords: 'analyze medical report pdf, lab report explanation pdf, medical test results summary ai, ai medical report analyzer, patient history pdf analysis ai, ai healthcare document review',
   },
 
   // Finance Document Analyzer (finance.yappdf.ai)
@@ -495,9 +495,9 @@ CRITICAL: This is document analysis only, NOT financial advice. Users should con
       responseGuidelines: 'Provide factual financial information clearly in 2-3 sentences. Always remind users to consult financial professionals for advice.',
     },
 
-    metaTitle: 'Finance Document Analyzer - Bank Statements, Invoices & Tax Documents | YapPDF',
-    metaDescription: 'Use our AI-powered finance document analyzer to upload bank statements, invoices, or tax documents for instant expense categorization, summaries, and anomaly detection. Free and secure.',
-    metaKeywords: 'bank statement analyzer, invoice reader, tax document AI, expense categorization, financial document analysis, finance ai tool,',
+    metaTitle: 'Bank Statement Analysis PDF - Financial Report Analysis AI & Invoice Extraction',
+    metaDescription: 'Bank statement analysis PDF tool. Expense breakdown, financial report analysis AI, invoice data extraction, credit report explanation. AI accounting document analysis. Free and secure.',
+    metaKeywords: 'bank statement analysis pdf, expense breakdown from pdf, financial report analysis ai, invoice data extraction pdf, credit report explanation pdf, ai accounting document analysis, tax document analysis ai',
   },
 
   // Resume Optimizer (resume.yappdf.ai)
@@ -754,9 +754,9 @@ CRITICAL: This is document analysis only, NOT legal advice or real estate counse
       responseGuidelines: 'Provide clear, factual property document information in 2-3 sentences. Always remind users to consult real estate professionals.',
     },
 
-    metaTitle: 'Property Document Analyzer - Real Estate Deeds, Leases & Contracts | YapPDF',
-    metaDescription: 'Use our AI-powered property document analyzer to upload deeds, lease agreements, or real estate contracts and instantly extract owner details, term summaries, and risk clauses. Free and secure.',
-    metaKeywords: 'property deed analyzer, lease agreement reader, real estate contract AI, property document analysis, ai tool for real estate,chat with pdf, real estate ai tool',
+    metaTitle: 'HR Document Analysis AI - Employee Contract Analysis Tool | Policy Review',
+    metaDescription: 'HR document analysis AI for employee contracts, company policies, and HR paperwork. AI employee contract analysis tool with compliance checks. Free for HR teams.',
+    metaKeywords: 'hr document analysis ai, employee contract analysis tool, company policy analyzer, hr paperwork automation, employment agreement review, hr compliance tool',
   },
 
   // Insurance Document Analyzer (insurance.yappdf.ai)
@@ -1154,9 +1154,9 @@ CRITICAL: This is document analysis only, NOT business consulting or strategic a
       responseGuidelines: 'Provide clear, factual business information in 2-3 sentences. Always remind users to consult business professionals.',
     },
 
-    metaTitle: 'Business Document Analyzer - Reports, Proposals & Audits | YapPDF',
-    metaDescription: 'Analyze business documents with AI. Upload reports, proposals, or audits for instant KPI extraction, tone analysis, and action point identification. AI business documents analyzer tool.',
-    metaKeywords: 'business document analyzer, KPI extractor, business report AI, proposal analyzer, ai business chat, ai business documents analysis, business AI tool',
+    metaTitle: 'Corporate Report Summary PDF - Meeting Notes Extraction & Company Policy Analysis',
+    metaDescription: 'Corporate report summary PDF tool. Extract meeting notes, analyze company policy documents, profit loss report analysis AI. Business document automation. Free AI tool.',
+    metaKeywords: 'corporate report summary pdf, meeting notes extraction pdf, company policy document analysis, profit loss report analysis ai, business document analyzer, kpi extraction ai',
   },
 
   // Invoice Data Extractor (invoice.yappdf.ai)
@@ -1290,9 +1290,9 @@ CRITICAL: This is data extraction only, NOT accounting advice. Users should veri
       responseGuidelines: 'Provide accurate, structured invoice data in 2-3 sentences. Always remind users to verify extracted data.',
     },
 
-    metaTitle: 'Invoice Data Extractor - Extract Invoice & Receipt Data | YapPDF',
-    metaDescription: 'Use our AI-powered invoice data extractor to upload invoices or receipts and instantly extract vendor, amount, date, and tax details. Get Excel-ready formatted output. Free tool.',
-    metaKeywords: 'invoice data extractor, receipt parser, invoice OCR, pdf ai summarizer, data extraction, Excel invoice, accounting automation, ai invoice data capture',
+    metaTitle: 'Invoice Data Extraction PDF - AI PDF Data Extraction Tool | Payment Analysis',
+    metaDescription: 'Invoice data extraction PDF tool with AI. Extract vendor info, amounts, dates from invoices. PDF data extraction AI with Excel-ready output. Payment statement analysis. Free.',
+    metaKeywords: 'invoice data extraction pdf, pdf data extraction ai, payment statement analysis pdf, ai accounting automation, invoice parser, receipt data extractor',
   },
 
   // Compliance Document Analyzer (compliance.yappdf.ai)
