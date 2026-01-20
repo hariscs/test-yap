@@ -50,6 +50,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           '/api/',
           '/private/',
           '/admin/',
+          '/cdn-cgi/', 
         ],
       },
     ],
