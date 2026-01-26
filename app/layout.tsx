@@ -5,6 +5,7 @@ import LayoutWrapper from './components/LayoutWrapper';
 import CanonicalTag from './components/CanonicalTag';
 import { AuthProvider } from '@/lib/contexts/AuthContext';
 import { SITE_CONFIG } from '@/lib/constants';
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -133,6 +134,7 @@ export default function RootLayout({
           <LayoutWrapper>{children}</LayoutWrapper>
         </AuthProvider>
       </body>
+      <GoogleAnalytics gaId="G-TNB4JQNDSF" />
     </html>
   );
 }
