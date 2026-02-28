@@ -636,7 +636,7 @@ export default function DynamicHomePage() {
                   Why Choose {toolConfig.name}?
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  With advanced artificial intelligence, you can get the most data driven insights from your PDF files.
+                  YapPDF.ai uses advanced artificial intelligence to analyze your PDF and present information in a simple, understandable way.
                 </p>
               </div>
 
@@ -711,7 +711,7 @@ export default function DynamicHomePage() {
                   How YapPDF.ai Works
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  A free, no-signup tool that runs in your browser. Upload any document and get instant answers using AI-powered analysis.
+                  Using YapPDF.ai takes only a few seconds. The process is designed to be simple and intuitive.
                 </p>
               </div>
 
@@ -761,7 +761,7 @@ export default function DynamicHomePage() {
                   Who Benefits
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Whether you're a student, professional, or business owner, extract insights from complex documents faster than traditional methods allow.
+                  YapPDF.ai is designed for anyone who works with documents regularly. If you use PDFs, this tool saves time.
                 </p>
               </div>
 
@@ -803,7 +803,7 @@ export default function DynamicHomePage() {
                  Free AI Tools for Every Document Type
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Each tool is optimized with domain-specific knowledge to provide more relevant assistance for that document category.
+                  Each tool is designed for a specific type of document, helping users extract insights quickly without technical knowledge or manual searching.
                 </p>
               </div>
 
@@ -864,7 +864,7 @@ export default function DynamicHomePage() {
                   Privacy and Security
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  Your documents are processed securely and never stored permanently.
+                  Your privacy is important. Files are handled using encrypted connections, processed securely, with no permanent storage of PDF content.
                 </p>
               </div>
 
@@ -910,7 +910,7 @@ export default function DynamicHomePage() {
                   Practical Use Cases
                 </h2>
                 <p className="font-inter text-lg leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  See how people use our tool to save time and extract insights from documents.
+                  See how professionals, students, and businesses use YapPDF.ai to understand documents faster and with less effort.
                 </p>
               </div>
 
